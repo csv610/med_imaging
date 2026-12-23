@@ -6,7 +6,7 @@ Artificial intelligence (AI) is rapidly entering clinical radiology. It is not a
 
 
 \section*{1. Will AI Replace My Radiologist?}
-If you are a patient, the short answer is: \textbf{no}. AI in radiology is designed to assist radiologists, not replace them. Here is what AI can do:
+If you are a patient, the answer depends on the authorized intended use. AI in radiology is designed to assist radiologists, not replace them. Here is what AI can do:
 \begin{itemize}
     \item \textbf{Triage}: Flag potentially critical findings (e.g., pneumothorax, intracranial hemorrhage) so that a radiologist sees them first.
     \item \textbf{Detection}: Highlight areas of concern that a radiologist should examine more closely.
@@ -14,7 +14,7 @@ If you are a patient, the short answer is: \textbf{no}. AI in radiology is desig
     \item \textbf{Quality assurance}: Identify when an image is suboptimal and needs to be repeated.
 \end{itemize}
 
-AI does not understand clinical context, patient history, or the nuances of individual cases. It cannot take responsibility for a diagnosis. Every AI output must be reviewed and confirmed by a qualified radiologist before it influences patient care.
+Some AI systems incorporate clinical history, but their reliable use of context remains limited. It cannot take responsibility for a diagnosis. Oversight depends on intended use and applicable clinical governance; some narrowly defined autonomous systems exist.
 
 \begin{pearlbox}[AI is a tool, not a colleague]
 Think of AI as a very fast, very thorough assistant that highlights things you should look at. It does not make decisions; it helps you make better, faster decisions. The radiologist remains the clinician of record.
@@ -62,7 +62,7 @@ The most common approach in medical imaging. The algorithm is trained on a large
 The algorithm finds patterns in unlabelled data. For example, clustering algorithms might group CT images into subtypes of lung disease without being told what the diseases are. Useful for discovering new imaging biomarkers.
 
 \subsection*{Semi-Supervised and Self-Supervised Learning}
-Hybrid approaches that combine small amounts of labeled data with large amounts of unlabelled data, which is particularly relevant in medical imaging where expert labelling is expensive and time-consuming.
+Semi-supervised learning combines labeled and unlabeled data. Self-supervised learning derives training targets from the data itself, for example by predicting masked image regions.
 
 \subsection*{Training, Validation, and Test Sets}
 \begin{itemize}
@@ -117,7 +117,7 @@ In the United States, most AI radiology tools are regulated by the FDA as Softwa
 In the EU, AI tools are regulated under the Medical Device Regulation (MDR) 2017/745. In the UK, the MHRA oversees AI regulation. Each jurisdiction has its own requirements for clinical evidence, post-market surveillance, and quality management.
 
 \begin{warnbox}[FDA clearance does not mean ``proven'']
-FDA clearance means the device is safe and reasonably effective for its intended use in the studied population. It does not guarantee performance in your specific clinical setting, patient population, or scanner type. Always evaluate external validation data and local performance.
+FDA 510(k) clearance establishes substantial equivalence to a legally marketed predicate for the intended use; De Novo authorization and PMA approval are distinct pathways. It does not guarantee performance in your specific clinical setting, patient population, or scanner type. Always evaluate external validation data and local performance.
 \end{warnbox}
 
 
@@ -132,7 +132,7 @@ FDA clearance means the device is safe and reasonably effective for its intended
 \hline
 \textbf{Application} & \textbf{What it does} & \textbf{Limitations} \\
 \hline
-Bone fracture detection & Highlights fractures on X-ray and CT, especially subtle ones. & Misses are rare but false positives on normal variants are common. \\
+Bone fracture detection & Highlights fractures on X-ray and CT, especially subtle ones. & Both missed fractures and false alarms occur; rates vary by device and population. \\
 \hline
 Chest X-ray triage & Detects pneumothorax, tube misplacement, large pleural effusion. & Can miss subtle findings; should not replace radiologist review. \\
 \hline
@@ -207,7 +207,7 @@ Training data bias & If the training set underrepresents certain demographics (a
 \end{table}
 
 \begin{pearlbox}[AI does not know what it does not know]
-A deep learning model will always produce an output, even for an image that is nothing like its training data (e.g., an X-ray of a hand submitted to a chest X-ray triage tool). It may produce a confident but completely wrong prediction. Human oversight is essential.
+A deep learning model may produce an output, even for an image that is nothing like its training data (e.g., an X-ray of a hand submitted to a chest X-ray triage tool). It may produce a confident but completely wrong prediction. Human oversight is essential.
 \end{pearlbox}
 
 
@@ -218,7 +218,7 @@ A deep learning model will always produce an output, even for an image that is n
     \item \textbf{Intended use clarity}: Define exactly what the AI tool is designed to detect and in which population.
     \item \textbf{External validation}: Test the tool on your local population and scanner before deployment.
     \item \textbf{Clinical integration}: Embed AI outputs into the existing workflow (e.g., PACS worklist, reporting platform) so they are visible but do not disrupt reading.
-    \item \textbf{Human oversight}: A qualified radiologist must review all AI outputs and retains responsibility for the final report.
+    \item \textbf{Human oversight}: Define oversight and accountability according to the authorized intended use and clinical workflow.
     \item \textbf{Monitoring}: Track performance over time (monitor for drift, false-positive rates, user satisfaction).
     \item \textbf{Version control}: Maintain records of which version of the AI tool is deployed and when updates occur.
     \item \textbf{Incident reporting}: Report adverse events involving AI through the same channels used for other medical device incidents.
@@ -230,5 +230,81 @@ A deep learning model will always produce an output, even for an image that is n
 \begin{pearlbox}[The future is augmented intelligence]
 The most effective use of AI in radiology is not replacement but augmentation: combining the speed and consistency of algorithms with the judgment, context, and adaptability of human clinicians. The goal is to make the radiologist better, faster, and more accurate---not redundant.
 \end{pearlbox}
+
+\section*{8. Foundation models and multimodal AI}
+
+Foundation models are trained on broad datasets and adapted to multiple tasks. Vision transformers use attention to relate image patches; convolutional networks use learned filters. Multimodal systems combine images with text or other inputs. Research models such as MedGemma are not automatically authorized clinical devices. Check the exact checkpoint, supported modalities, input format, license and evaluation evidence. A single MRI slice is not equivalent to an entire examination with multiple sequences.
+
+\section*{9. Report generation and localization}
+
+Generative AI can draft reports but may invent findings, omit disease, confuse left and right, or misstate measurements. Fluency does not establish accuracy. Localization may use bounding boxes, segmentation masks or series and slice identifiers. Heatmaps show associations with model output, not proof of correct reasoning. Compare locations with independent expert annotations. A written explanation is not proof of internal reasoning.
+
+\section*{10. Scientific evaluation}
+
+True positives (TP) and true negatives (TN) are correct predictions; false positives (FP) and false negatives (FN) are false alarms and missed findings.
+
+\[\mathrm{Sensitivity}=\frac{TP}{TP+FN},\qquad \mathrm{Specificity}=\frac{TN}{TN+FP}.\]
+
+\[\mathrm{PPV}=\frac{TP}{TP+FP},\qquad \mathrm{NPV}=\frac{TN}{TN+FN}.\]
+
+In a hypothetical group of 100 patients, 20 have disease. If AI detects 18 and incorrectly flags eight unaffected patients, sensitivity and specificity are both 90 percent, but positive predictive value is about 69 percent. Predictive values depend on prevalence. Thresholds change the balance of false alarms and missed findings. Calibration compares predicted probabilities with observed frequencies. Confidence intervals quantify sampling uncertainty.
+
+For segmentation, the Dice coefficient measures overlap between predicted region A and reference region B:
+
+\[\mathrm{Dice}=\frac{2|A\cap B|}{|A|+|B|}.\]
+
+Overlap alone does not establish clinical utility. Report evaluation should score findings, laterality, location, severity, omissions and unsupported assertions. Text similarity is insufficient: adding or removing a negation can reverse a diagnosis. Reference reports may contain errors; independent expert adjudication can strengthen the reference standard.
+
+\section*{11. Clinical evidence and research experiments}
+
+Separate patients, not just images, between training and test sets. External validation uses independent populations; local evaluation checks the intended clinical setting. Test different scanners, protocols and demographic groups. Prospective studies and reader studies can assess whether AI improves decisions, time to treatment and patient outcomes. Compare clinicians with and without AI, not merely AI against a single report. Record uncertainty, exclusions, model versions and failures.
+
+A pilot of 10--20 de-identified MRI examinations can identify failure modes but cannot establish general clinical safety. Include normal and abnormal cases, preserve relevant sequences where supported, and compare generated reports with expert references. Score localization separately. Automated language-model evaluators also require validation.
+
+\section*{12. Privacy, fairness and security}
+
+Images and reports may contain identifying metadata, embedded text and recognizable anatomy. Research requires appropriate authorization and validated de-identification. Avoid uploading identifiable scans to unapproved services. Evaluate retention, access control, encryption and third-party processing. Monitor subgroup performance and investigate disparities. Automation bias means accepting a machine suggestion despite contrary evidence. Provide escalation, correction and downtime procedures.
+
+\section*{13. Regulation and accountability}
+
+Authorization applies to a defined device and intended use, not every application of its underlying model. In India, the Central Drugs Standard Control Organisation (CDSCO) administers medical device regulation under applicable Medical Devices Rules; software classification depends on intended purpose. Consult current official guidance. Track model updates, incidents and performance drift. Patient information, consent and access rights depend on applicable law and clinical or research context.
+
+\section*{14. Frequently asked patient questions}
+
+\begin{itemize}
+
+\item Does an AI alert mean cancer? No; it requires interpretation in context.
+
+\item Does a negative AI result exclude disease? No; tools can miss abnormalities and may target only one condition.
+
+\item Can AI interpret an MRI screenshot? A screenshot omits other slices, sequences and metadata.
+
+\item Can AI improve image quality? Some systems reduce noise or accelerate scans, but processing may obscure or introduce features.
+
+\item Can I ask whether AI was used? Yes; ask what role it played and who is responsible for the final interpretation.
+
+\item Can a chatbot provide a clinical second opinion? It may explain terminology, but research or consumer AI does not replace a qualified clinical interpretation.
+
+\end{itemize}
+
+\section*{Selected references}
+
+\begin{itemize}
+
+\item FDA. Artificial Intelligence-Enabled Medical Devices. \url{https://www.fda.gov}
+
+\item CDSCO. Medical device regulatory information. \url{https://cdsco.gov.in}
+
+\item Mongan J, Moy L, Kahn CE Jr. CLAIM. Radiology: Artificial Intelligence, 2020;2:e200029.
+
+\item Vasey B et al. DECIDE-AI. Nature Medicine, 2022;28:924--933.
+
+\item Liu X et al. CONSORT-AI. Nature Medicine, 2020;26:1364--1374.
+
+\item WHO. Ethics and governance of artificial intelligence for health, 2021.
+
+\item Google. MedGemma documentation. \url{https://developers.google.com/health-ai-developer-foundations/medgemma}
+
+\end{itemize}
 
 \clearpage
