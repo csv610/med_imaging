@@ -8,13 +8,13 @@ Different quantities describe radiation energy deposition, biological effect, an
 \begin{itemize}
     \item \textbf{Absorbed dose (gray, Gy):} Energy deposited per unit mass of tissue ($1\text{ Gy} = 1\text{ J/kg}$). Relevant to tissue-level thresholds such as skin injury in prolonged fluoroscopy.
     \item \textbf{Equivalent dose (sievert, Sv):} Absorbed dose weighted by a radiation weighting factor ($w_R = 1$ for diagnostic X-rays, gamma rays, and beta particles).
-    \item \textbf{Effective dose (millisievert, mSv):} Whole-body weighted sum of organ equivalent doses using tissue weighting factors ($w_T$). Effective dose allows rough population-level comparisons across examinations (for example, against average annual natural background radiation of $\approx 3\text{ mSv}$), but it is \emph{not} a patient-specific risk metric.
-    \item \textbf{CT scanner output metrics:} Volumetric CT dose index ($\text{CTDI}_{\text{vol}}$, in mGy) reflects average radiation output per slice within a standard phantom, and dose--length product ($\text{DLP} = \text{CTDI}_{\text{vol}} \times \text{scan length}$, in $\text{mGy}\cdot\text{cm}$) reflects total exam output.
+    \item \textbf{Effective dose (millisievert, mSv):} Whole-body weighted sum of organ equivalent doses using tissue weighting factors ($w_T$). Effective dose allows rough population-level comparisons across examinations (for example, against average annual natural background radiation worldwide of approximately 2.4 mSv (with substantial geographic variation)), but it is \emph{not} a patient-specific risk metric.
+    \item \textbf{CT scanner output metrics:} Volumetric CT dose index ($\text{CTDI}_{\text{vol}}$, in mGy) is a standardized scanner output index measured using a reference phantom, not the absorbed dose to an individual patient, and dose--length product ($\text{DLP} = \text{CTDI}_{\text{vol}} \times \text{scan length}$, in $\text{mGy}\cdot\text{cm}$) reflects total exam output.
 \end{itemize}
 
 \section{Biological Effects: Deterministic vs.\ Stochastic}
 \begin{itemize}
-    \item \textbf{Deterministic (tissue reaction) effects:} Occur only above a threshold dose, with severity increasing with dose (e.g., erythema, epilation, dermal necrosis, or cataract formation). In diagnostic imaging, deterministic skin injury is primarily a concern during prolonged, complex fluoroscopically guided interventions.
+    \item \textbf{Deterministic (tissue reaction) effects:} Generally occur above a dose threshold that varies with tissue and individual susceptibility, with severity increasing with dose (e.g., erythema, epilation, dermal necrosis, or cataract formation). In diagnostic imaging, deterministic skin injury is primarily a concern during prolonged, complex fluoroscopically guided interventions.
     \item \textbf{Stochastic effects:} Probabilistic effects (chiefly radiation-induced carcinogenesis and, theoretically, heritable effects) whose probability increases with dose without an established threshold, while severity does not depend on dose. Regulatory frameworks conservatively apply the linear no-threshold (LNT) model for radiation protection at low doses.
 \end{itemize}
 
@@ -22,7 +22,7 @@ Different quantities describe radiation energy deposition, biological effect, an
 For CT, optimization strategies include automated tube current modulation, size-adapted tube potential (kVp), iterative or deep-learning-assisted reconstruction, limiting scan length to the clinical region of interest, and avoiding unnecessary multiphase acquisitions. Campaigns such as \emph{Image Gently} (pediatrics) and \emph{Image Wisely} (adults) promote protocol standardization.
 
 \begin{itemize}
-    \item \textbf{Pregnancy and children:} Clinically justified imaging must not be withheld solely because of pregnancy or young age. When diagnostically suitable, prefer non-ionizing alternatives (ultrasound or MRI). When ionizing imaging is required, optimize the protocol; most diagnostic examinations outside direct pelvic/abdominal CT or prolonged pelvic fluoroscopy deliver fetal doses well below deterministic thresholds.
+    \item \textbf{Pregnancy and children:} Clinically justified imaging must not be withheld solely because of pregnancy or young age. When diagnostically suitable, prefer non-ionizing alternatives (ultrasound or MRI). When ionizing imaging is required, optimize the protocol; fetal exposure depends on the body region, protocol and gestational stage. Even examinations involving the abdomen or pelvis may be justified; individualized dose assessment is appropriate when exposure is substantial.
     \item \textbf{Radiation vs.\ contrast risk:} Iodinated contrast reactions and post-contrast acute kidney injury are pharmacological/physiological risks of contrast media, distinct from ionizing radiation risk, and are managed separately (see Chapter~\ref{ch:ch06_contrast_agents}).
 \end{itemize}
 
@@ -40,6 +40,8 @@ Table~\ref{tab:radiation_doses} lists typical adult effective-dose ranges for co
 \textbf{Imaging Study} & \textbf{Approximate Effective Dose (mSv)} \\
 \midrule
 \endhead
+Dental intraoral radiograph & approximately 0.005 \\
+Screening mammography (both breasts) & approximately 0.3--0.4 \\
 Extremity radiograph & 0.001--0.01 \\
 Chest radiograph & 0.02--0.1 \\
 CT head & 1.5--2.5 \\
@@ -54,8 +56,87 @@ PET/CT (whole-body FDG) & 14--25 \\
 \bottomrule
 \end{longtable}
 
+\section{Understanding ionizing radiation}
+Ionizing radiation carries enough energy to remove electrons from atoms. X-rays and gamma rays are electromagnetic radiation; some radioactive substances also emit particles. A CT scanner produces X-rays electrically and stops producing them when the exposure ends. Nuclear medicine instead introduces a radioactive tracer, which emits radiation until it decays or is eliminated. Neither ordinary X-ray imaging nor CT makes the patient radioactive. MRI and ultrasound use different physical principles and have their own safety considerations.
+
+Natural radiation comes from cosmic rays, radioactive minerals, radon in air and naturally occurring radionuclides in the body. Exposure varies with altitude, geology and housing. The worldwide average is about 2.4 mSv per year, not a universal personal dose. Comparing an examination with background exposure provides perspective but does not establish identical biological risk.
+
+\section{What radiation does to cells}
+Radiation can damage DNA directly or indirectly through reactive molecules formed when radiation interacts with water. Cells repair much of this damage; some cells die, and occasionally a surviving cell retains a mutation. Cancer may develop years later through multiple biological steps. A mutation does not necessarily lead to cancer.
+
+At the low doses typical of diagnostic imaging, the additional cancer risk for an individual is difficult to measure directly. Epidemiological evidence, including studies of childhood CT, supports taking exposure seriously. The linear no-threshold model is used as a prudent protection framework, not as proof that a particular small exposure will cause cancer. Age at exposure, organs exposed, sex, dose and underlying health influence risk. A relative increase in risk is not the same as an absolute increase: for example, a hypothetical 10 percent relative increase in a baseline risk of 1 percent would raise it to 1.1 percent, not 11 percent. This example is arithmetic, not an estimate for any scan.
+
+\section{Interpreting dose measurements}
+For a tissue, equivalent dose is expressed as
+\[
+H_T=\sum_R w_R D_{T,R}.
+\]
+Effective dose combines tissue equivalent doses:
+\[
+E=\sum_T w_T H_T.
+\]
+The weighting factors represent reference-population radiation detriment; they do not encode an individual patient's age, medical history or exact anatomy. Millisieverts and milligrays therefore cannot generally be interchanged. A fetal absorbed dose is ordinarily expressed in mGy, not maternal effective dose in mSv.
+
+CTDI and DLP are useful for protocol comparison. Size-specific dose estimates (SSDE) adjust scanner output for patient size but are not exact organ doses. Fluoroscopy systems may report cumulative reference air kerma and kerma-area product; neither is identical to peak skin dose. Mammography uses mean glandular dose, an estimate of energy absorbed by breast glandular tissue. Nuclear medicine records administered activity in becquerels (often MBq), which measures decays per second, not absorbed dose. Dose depends on the tracer, distribution and clearance.
+
+\section{Repeated examinations and clinical decisions}
+There is no universal safe number of CT scans per year or lifetime. Each examination should be justified by the clinical question and optimized. Previous examinations should be reviewed to avoid unnecessary duplication, but a needed scan should not be refused solely because a patient has already received radiation. Effective doses may be added approximately for broad exposure comparisons, not to calculate a precise personal cancer probability. Occupational and public dose limits are not limits on justified medical exposures of patients.
+
+For example, suspected internal bleeding after trauma may require urgent CT because delay could be far more dangerous than the radiation exposure. In other situations, ultrasound, MRI, observation or review of existing images may provide the necessary answer. Low-dose CT is useful for selected indications but is not suitable for every diagnostic task.
+
+\section{Protection across imaging modalities}
+\begin{itemize}
+\item Radiography: correct positioning, collimation (restricting the beam to the region of interest), appropriate exposure and avoidance of unnecessary repeats.
+\item Mammography: appropriate compression reduces tissue thickness and motion and can improve image quality while reducing dose.
+\item CT: adjust technique to patient size and clinical task, restrict scan length and phases, and use validated reconstruction methods. Excessively low exposure can obscure disease.
+\item Fluoroscopy: use pulsed imaging, appropriate pulse rates, collimation and last-image hold; minimize unnecessary acquisitions. Prolonged procedures may require dose tracking and skin follow-up.
+\item Nuclear medicine: select the appropriate tracer and administered activity, optimize acquisition and avoid unnecessary additional CT phases.
+\end{itemize}
+Diagnostic reference levels (DRLs) are benchmarks for typical examinations in groups of patients. Repeatedly exceeding them prompts investigation and optimization; they are not individual dose limits. Unusually low values also merit review if diagnostic quality is inadequate. Medical physicists, radiologists and technologists collaborate on protocol review, equipment testing and dose audits.
+
+\section{Pregnancy and children}
+Tell staff if pregnancy is possible. Fetal risk depends on absorbed dose and stage of development. At fetal doses below about 50 mGy, developmental abnormalities, growth restriction and pregnancy loss have not been demonstrated to increase from diagnostic exposure; this does not mean cancer risk is zero. Most routine examinations deliver much less fetal dose, particularly when the uterus is outside the primary beam. Higher or uncertain exposures warrant individualized assessment by a medical physicist and the treating team. An exposure alone is not a reason to assume fetal harm. Ultrasound and MRI may be preferred when they answer the question adequately.
+
+Children are generally more sensitive to radiation and have more remaining years in which late effects might develop. Pediatric protocols should be tailored to size and indication rather than copied from adult protocols. Preparation and immobilization when appropriate can reduce motion-related repeats.
+
+\section{Shielding and occupational protection}
+Routine gonadal or fetal contact shielding is no longer recommended by many professional organizations for most diagnostic X-ray examinations: it may obscure anatomy, interfere with automatic exposure control or cause repeat imaging. Local regulations and examination-specific policies apply. This is distinct from shielding used by staff during fluoroscopy.
+
+Staff protection uses time, distance and shielding: reduce unnecessary time near radiation, increase distance where practical, and use protective barriers, aprons, thyroid shields and eyewear as appropriate. Personal dosimeters monitor occupational exposure. Facilities follow national regulations, training requirements and quality assurance programs. In India, the Atomic Energy Regulatory Board (AERB) regulates radiation safety.
+
+\section{Nuclear medicine and precautions after imaging}
+A tracer's physical half-life is the time for its activity to fall by half through radioactive decay. Biological clearance removes tracer from the body; both processes influence how long activity remains. Instructions depend on the specific tracer and administered activity. Some patients are advised to drink fluids if medically permitted, urinate regularly, or temporarily limit prolonged close contact with infants or pregnant people. Breastfeeding interruption, if needed, is tracer-specific. Ask the nuclear medicine team for written instructions. Therapeutic radionuclide procedures may require substantially different precautions.
+
+\section{Practical questions for patients}
+\begin{itemize}
+\item Does radiation stay in my body after CT or X-rays? No. External diagnostic X-rays do not make you radioactive. Nuclear medicine tracers temporarily remain in the body.
+\item Can I feel radiation? Diagnostic radiation itself is not felt. Warmth during a contrast injection is a separate effect.
+\item Why was my scan repeated? Motion, positioning, incomplete coverage or a new clinical question may require another acquisition.
+\item Is MRI always safer? It avoids ionizing radiation but may not answer the same question and has implant, heating and other safety considerations.
+\item Can I request my dose record? Yes. Ask the facility what dose metrics were recorded and how to interpret them. Keep prior reports and images to avoid unnecessary duplication.
+\item What if I develop skin changes after a lengthy fluoroscopic intervention? Follow the discharge instructions and contact the treating team for unexpected redness, pain, blistering or hair loss in the exposed region.
+\end{itemize}
+
+\section{Glossary}
+\begin{description}
+\item[ALARA] As low as reasonably achievable, consistent with the diagnostic task.
+\item[Ionizing radiation] Radiation capable of removing electrons from atoms.
+\item[Justification] Establishing that expected benefits outweigh potential harms.
+\item[Optimization] Selecting an exposure and technique that provide adequate diagnostic information without unnecessary radiation.
+\item[Tissue reaction] Injury whose likelihood and severity increase above a tissue-dependent dose range.
+\item[Stochastic effect] A probabilistic effect, principally cancer in radiation protection.
+\end{description}
+
 \section*{References}
 \begin{enumerate}
   \item International Atomic Energy Agency (IAEA). \textit{Radiation Protection of Patients (RPOP)}. \url{https://www.iaea.org/resources/rpop}
   \item American College of Radiology (ACR). \textit{ACR Appropriateness Criteria} and \textit{Image Wisely / Image Gently}. \url{https://www.acr.org}
+  \item RadiologyInfo (ACR and RSNA). Radiation Dose from X-Ray and CT Exams. \url{https://www.radiologyinfo.org/en/info/safety-xray}
+  \item ICRP Publication 135. Diagnostic Reference Levels in Medical Imaging (2017).
+  \item ICRP Publication 103. The 2007 Recommendations of the International Commission on Radiological Protection.
+  \item UNSCEAR. Sources, Effects and Risks of Ionizing Radiation. \url{https://www.unscear.org}
+  \item Image Gently Alliance. \url{https://www.imagegently.org}
+  \item Image Wisely. \url{https://www.imagewisely.org}
+  \item AAPM. Position statement on patient gonadal and fetal shielding (PP 32-A).
+  \item Atomic Energy Regulatory Board, India. \url{https://www.aerb.gov.in}
 \end{enumerate}
