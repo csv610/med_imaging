@@ -213,7 +213,7 @@ A critical diagnostic pitfall in clinical neuroimaging is the \textbf{T2 Shine-T
         S(b) = S_{\text{proton}} \cdot \exp\left( -\frac{TE}{T_2} \right) \cdot \exp\left( -b \cdot \text{ADC} \right)
     \end{equation}
     \item If a biological lesion has an exceptionally long $T_2$ relaxation time (e.g., vasogenic edema, subacute infarction, epidermoid cyst, multiple sclerosis plaques), the term $\exp(-TE / T_2)$ remains very large. This elevated T2 signal can overwhelm the diffusion attenuation term, making the lesion appear \textbf{bright on the trace DWI image even when diffusion is completely normal or elevated}.
-    \item \textbf{The Diagnostic Rule of ADC Mapping:} A bright lesion on trace DWI represents \textbf{true restricted diffusion if and only if it is corresponding dark (hypointense) on the quantitative ADC map}. If the lesion is bright on both DWI and ADC, the finding is artifactual T2 shine-through.
+    \item \textbf{Using ADC with DWI:} High DWI signal together with corresponding low ADC supports true diffusion restriction; high signal on both DWI and ADC often reflects T2 shine-through. Interpret the pattern with the anatomical sequences and clinical findings, because restricted diffusion is not specific to acute infarction and mixed signal effects can occur.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -245,7 +245,7 @@ A critical diagnostic pitfall in clinical neuroimaging is the \textbf{T2 Shine-T
 
 \subsection{Hyperacute Ischemic Stroke and the DWI-FLAIR Mismatch Paradigm}
 
-DWI is the most sensitive imaging modality for the detection of acute cerebral ischemia:
+DWI is highly sensitive for acute cerebral ischemia, but sensitivity is not perfect and varies with lesion size, location, timing, and acquisition. A negative early DWI does not exclude stroke, particularly for small or posterior-circulation infarcts:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Cellular Pathophysiology of Cytotoxic Edema:}
     \begin{itemize}
@@ -253,19 +253,18 @@ DWI is the most sensitive imaging modality for the detection of acute cerebral i
         \item Oxidative phosphorylation ceases, depleting cellular adenosine triphosphate (ATP).
         \item The energy-dependent \textbf{$\text{Na}^+/\text{K}^+$-ATPase membrane pumps fail}, allowing massive unregulated influx of sodium ($\text{Na}^+$), chloride, and water from the extracellular space into the intracellular compartment.
         \item Neurons and astrocytes swell dramatically (\textbf{cytotoxic edema}). The extracellular space contracts by $> 50\%$, and tortuosity increases exponentially.
-        \item Because water molecules trapped inside swollen cells and compressed interstitial channels experience severe physical restriction, \textbf{ADC drops precipitously by $30\text{ to }50\%$ within 3 to 15 minutes of arterial occlusion}.
+        \item Because water molecules trapped inside swollen cells and compressed interstitial channels experience severe physical restriction, ADC often decreases substantially early after ischemia, although the magnitude and timing vary with tissue, perfusion, lesion location, and acquisition; these changes should not be treated as a precise clock.
     \end{itemize}
     \item \textbf{The DWI-FLAIR Mismatch:}
     \begin{itemize}
-        \item \textbf{DWI becomes intensely positive within minutes} of ischemic onset.
-        \item Conventional T2-weighted Fluid-Attenuated Inversion Recovery (FLAIR) requires 4.5 to 6 hours for sufficient net water accumulation to cause visible hyperintensity.
-        \item \textbf{Clinical Utility:} In patients presenting with ``wake-up stroke'' or unknown time of symptom onset, a \textbf{Positive DWI combined with a Negative FLAIR} confirms that the ischemic stroke occurred within the prior \textbf{$4.5\,\text{hour}$ therapeutic window}, qualifying the patient for intravenous thrombolysis (alteplase / tenecteplase) and mechanical thrombectomy.
+        \item DWI may show ischemic changes early, while corresponding FLAIR signal can develop later; the timing varies and the mismatch does not date an infarct precisely.
+        \item \textbf{Clinical Utility:} In selected patients with wake-up stroke or unknown onset, a DWI-positive/FLAIR-negative mismatch can support eligibility for intravenous thrombolysis under applicable guideline and protocol criteria. It does not by itself establish eligibility for thrombolysis or mechanical thrombectomy; thrombectomy decisions require separate clinical and vascular or perfusion assessment.
     \end{itemize}
     \item \textbf{Temporal Evolution of ADC (Pseudonormalization):}
     \begin{itemize}
-        \item ADC reaches its absolute minimum nadir at \textbf{48 to 72 hours} post-stroke.
-        \item Between \textbf{7 to 10 days}, cell membrane lysis and tissue cavitation begin. As cellular barriers disintegrate, water mobility increases, causing the ADC value to return to baseline—a phenomenon termed \textbf{ADC pseudonormalization}.
-        \item Beyond 2 weeks (chronic phase), tissue liquefaction results in unrestricted free diffusion, causing permanent \textbf{elevated ADC (bright on ADC, dark on DWI)}.
+        \item ADC commonly reaches a low point during the first several days, but the timing and degree vary by lesion and patient.
+        \item Over roughly the next one to two weeks, ADC may rise toward normal (pseudonormalization) as tissue injury evolves; timing varies, and DWI signal may remain elevated because of T2 effects.
+        \item In chronic infarcts, ADC is often elevated as tissue injury evolves, though appearance depends on lesion age and tissue changes.
     \end{itemize}
 \end{enumerate}
 
@@ -273,7 +272,7 @@ DWI is the most sensitive imaging modality for the detection of acute cerebral i
 
 In neuro-oncology, water diffusion correlates inversely with tumor cellularity:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Tumor Cellularity and Nuclear-to-Cytoplasmic Ratio:} Densely cellular tumors with high nuclear-to-cytoplasmic ratios (e.g., primary CNS lymphoma, medulloblastoma, high-grade glioblastoma) severely compress the extracellular space, producing marked diffusion restriction (low ADC, typically $< 0.8 \times 10^{-3}\,\text{mm}^2/\text{s}$).
+    \item \textbf{Tumor Cellularity and Nuclear-to-Cytoplasmic Ratio:} Densely cellular tumors with high nuclear-to-cytoplasmic ratios (e.g., primary CNS lymphoma, medulloblastoma, high-grade glioblastoma) severely compress the extracellular space, which may produce low ADC. Reported thresholds vary by tumor type, tissue region, acquisition, and analysis method, so no single ADC cutoff reliably grades all tumors.
     \item \textbf{Differentiating Ring-Enhancing Lesions:}
     \begin{itemize}
         \item \textbf{Pyogenic Brain Abscess:} The central necrotic cavity contains thick, viscous pus composed of viable and dead polymorphonuclear leukocytes, bacteria, and proteinaceous debris, causing profound diffusion restriction (\textbf{bright on DWI, dark on ADC}).
@@ -345,14 +344,14 @@ The diffusion rate parallel to the axonal bundle:
 \begin{equation}
     \lambda_\parallel = \lambda_1
 \end{equation}
-A reduction in $\lambda_\parallel$ serves as a sensitive biomarker for \textbf{primary axonal injury} or transection.
+A reduction in $\lambda_\parallel$ can accompany axonal injury, but it is not specific for axonal damage or transection and is affected by other tissue changes and acquisition factors.
 
 \subsubsection{Radial (Perpendicular) Diffusivity (\texorpdfstring{$\lambda_\perp$}{lambda perp})}
 The average diffusion rate perpendicular to the axonal bundle:
 \begin{equation}
     \lambda_\perp = \frac{\lambda_2 + \lambda_3}{2}
 \end{equation}
-Because intact myelin sheaths severely restrict water diffusion perpendicular to the axon, an increase in $\lambda_\perp$ serves as a specific biomarker for \textbf{demyelination} (e.g., in multiple sclerosis or dysmyelinating leukodystrophies).
+An increase in $\lambda_\perp$ can be associated with demyelination, but it is not specific: axonal injury, inflammation, edema, fiber orientation dispersion, and other microstructural changes can also alter radial diffusivity.
 
 \subsubsection{Fractional Anisotropy (FA)}
 Fractional Anisotropy is the most widely utilized quantitative metric in diffusion imaging. It quantifies the degree of directional preference of water diffusion on a normalized dimensionless scale from 0 to 1:
@@ -424,7 +423,7 @@ The \textbf{Fiber Assignment by Continuous Tracking (FACT)} algorithm treats the
 \end{enumerate}
 
 \subsubsection{Probabilistic Tractography}
-Deterministic tractography follows a single discrete trajectory and cannot model uncertainty. \textbf{Probabilistic tractography} samples from a posterior probability distribution of fiber orientations at each step using Monte Carlo algorithms, running thousands of probabilistic streamlines per voxel. The output represents a quantitative probability connection map, identifying collateral pathways and tracing fibers through pathological peritumoral edema.
+Deterministic tractography follows a single discrete trajectory and cannot model uncertainty. \textbf{Probabilistic tractography} samples from a posterior probability distribution of fiber orientations at each step using Monte Carlo algorithms, running thousands of probabilistic streamlines per voxel. The output is a model-dependent map of sampled streamline paths. Its values are not direct probabilities or strengths of anatomical connections, and edema or other pathology can degrade orientation estimates and make pathways less reliable.
 
 \subsection{The Crossing-Fiber Problem and Advanced Reconstruction (HARDI / CSD)}
 
