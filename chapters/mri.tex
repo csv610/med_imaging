@@ -247,7 +247,7 @@ Local susceptibility variations produce rapid spin dephasing and signal cancella
 
 \subsection{Hemodynamics, Flow, and Perfusion}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Time-of-Flight (TOF) Flow Voids}: In standard spin-echo imaging, blood flowing rapidly through an imaged slice leaves the slice between the $90^\circ$ excitation and the $180^\circ$ refocusing pulse. Because flowing spins fail to receive both pulses, they yield no echo, creating an intrinsic black \textbf{flow void} that confirms vessel patency.
+    \item \textbf{Time-of-Flight (TOF) Flow Voids}: In standard spin-echo imaging, blood flowing rapidly through an imaged slice leaves the slice between the $90^\circ$ excitation and the $180^\circ$ refocusing pulse. Because flowing spins fail to receive both pulses, they yield no echo, creating an intrinsic black \textbf{flow void} that is often seen with rapid flow in patent vessels. A flow void alone does not confirm patency, because appearance also depends on flow speed, direction, sequence, and technical factors.
     \item \textbf{Blood-Oxygen-Level-Dependent (BOLD) Signal}: Deoxyhemoglobin is paramagnetic, whereas oxyhemoglobin is diamagnetic. Functional MRI (fMRI) exploits neurovascular coupling: active neural networks receive an oversupply of oxygenated blood, decreasing local deoxyhemoglobin concentration, reducing microscopic field distortion, and prolonging $T_2^*$, which increases local signal intensity during cortical activation.
     \item \textbf{Arterial Spin Labeling (ASL)}: Inverts the magnetization of incoming arterial blood protons in the neck to map absolute quantitative tissue perfusion (in $\text{mL}/100\text{g}/\text{min}$) completely without intravenous contrast.
 \end{itemize}
@@ -326,7 +326,7 @@ $\bullet$ Focal liver lesions (HCC vs. hemangioma vs. FNH)\newline
 $\bullet$ MRCP for choledocholithiasis, biliary strictures, and sclerosing cholangitis\newline
 $\bullet$ Pancreatic cystic neoplasms (IPMN)\newline
 $\bullet$ Iron overload (hemochromatosis) & 
-$\bullet$ Hepatocyte-specific contrast (gadoxetate) proves functioning hepatocytes.\newline
+$\bullet$ Hepatobiliary uptake of gadoxetate supports the presence of functioning hepatocytes, interpreted with other imaging findings.\newline
 $\bullet$ MRCP visualizes ductal anatomy non-invasively, avoiding the pancreatitis risks of diagnostic ERCP. \\
 \midrule
 \textbf{Pelvis (Prostate, Rectum, Gynecology)} & 
@@ -336,15 +336,14 @@ $\bullet$ Deep infiltrating pelvic endometriosis\newline
 $\bullet$ Uterine fibroids, adenomyosis\newline
 $\bullet$ Cervical/endometrial cancer myometrial invasion & 
 $\bullet$ mpMRI accurately guides targeted transrectal or transperineal prostate biopsies.\newline
-$\bullet$ Tissue characterization detects subendocardial scar, interstitial amyloid, and myocardial edema without catheterization. \\
+$\bullet$ High soft-tissue contrast helps assess pelvic tumors, local extension, and treatment response. \\
 \midrule
 \textbf{Breast Imaging} & 
 $\bullet$ High-risk screening (BRCA1/2 mutations)\newline
 $\bullet$ Occult primary with axillary lymphadenopathy\newline
 $\bullet$ Neoadjuvant chemotherapy monitoring\newline
 $\bullet$ Silicone implant rupture evaluation & 
-$\bullet$ Highest sensitivity ($>95\%$) for invasive carcinoma in dense fibroglandular breast tissue.\newline
-$\bullet$ Unmatched sensitivity for demyelinating plaques. \\
+$\bullet$ High sensitivity for breast cancer in selected settings, including high-risk screening; false-positive findings can occur, and MRI does not replace mammography for routine population screening. \\
 \bottomrule
 \caption{Comprehensive breakdown of MRI indications across major organ systems.}
 \label{tab:mri_clinical_indications}
@@ -418,8 +417,8 @@ Following intravenous gadolinium injection, enhancement patterns reveal underlyi
 \begin{itemize}
     \item \textbf{Smooth, Thin Ring Enhancement}: Classic for resolving hematoma or chronic abscess capsule with collagen deposition.
     \item \textbf{Thick, Irregular, Nodular Ring Enhancement}: Highly suggestive of aggressive necrotic malignancy such as Glioblastoma Multiforme (GBM) or brain metastases.
-    \item \textbf{Dural Tail Sign}: Enhancing thickening of the adjacent dura mater tapering away from a mass, pathognomonic for intracranial \textbf{meningioma}.
-    \item \textbf{Leptomeningeal Enhancement}: Smooth or nodular enhancement tracing into cerebral sulci and cerebellar folia, diagnostic of infectious meningitis or leptomeningeal carcinomatosis.
+    \item \textbf{Dural Tail Sign}: Enhancing thickening of the adjacent dura mater tapering away from a mass, often associated with intracranial \textbf{meningioma}, but not specific; it can occur with other tumors and inflammatory conditions.
+    \item \textbf{Leptomeningeal Enhancement}: Smooth or nodular enhancement tracing into cerebral sulci and cerebellar folia, can occur with infectious meningitis or leptomeningeal carcinomatosis and should be interpreted with other clinical and imaging findings.
 \end{itemize}
 
 \begin{notebox}[The Differential of Ring-Enhancing Lesions]
@@ -473,9 +472,9 @@ The static magnetic field is \textbf{always active (24/7/365)}, even when the sc
 \subsection{Implant Safety Classifications}
 In accordance with ASTM International standard F2503, all medical devices and implants are classified into one of three standardized categories:
 \begin{itemize}
-    \item \textbf{MR Safe} (Green Square): The item is entirely non-metallic, non-conducting, and non-magnetic (e.g., plastic, silicone). Poses no known hazard in any MR environment.
-    \item \textbf{MR Conditional} (Yellow Triangle): The item may safely enter the MR scanner only under strictly defined conditions (specified field strength, spatial gradient, SAR limits, and positioning parameters). Examples include MR-conditional cardiac pacemakers, artificial heart valves, and orthopedic fixation devices.
-    \item \textbf{MR Unsafe} (Red Circle with Diagonal Slash): The item contains ferromagnetic components and presents immediate danger. Examples include older non-conditional cardiac pacemakers, ferromagnetic cerebral aneurysm clips, and external fixators.
+    \item \textbf{MR Safe} (Green Square): The item poses no known hazards in any MR environment. This classification is based on tested safety, not simply on whether the item contains metal.
+    \item \textbf{MR Conditional} (Yellow Triangle): The item has been shown to be safe only when specified conditions are met, such as field strength, spatial gradient, RF limits, and positioning. Many implants and devices, including some cardiac devices and orthopedic hardware, fall in this category; verify the exact model and conditions.
+    \item \textbf{MR Unsafe} (Red Circle with Diagonal Slash): The item is known to pose unacceptable hazards in the MR environment. Do not infer this label solely from a device type or from an unknown MR status; devices without clear labeling require specialist review.
 \end{itemize}
 
 \subsection{The American College of Radiology (ACR) Four Safety Zones}
@@ -484,20 +483,20 @@ To enforce access control, the ACR delineates four physical zones in every MRI f
     \item \textbf{Zone I}: Public areas freely accessible to all hospital visitors (corridors, general waiting rooms).
     \item \textbf{Zone II}: Interface zone between public areas and the controlled MRI environment. Patients are screened, greeted, and supervised by MR personnel.
     \item \textbf{Zone III}: Restricted access area under strict visual control of qualified MR personnel. Only thoroughly screened patients and MR-credentialed staff may enter. Non-MR personnel can be injured by loose ferromagnetic objects.
-    \item \textbf{Zone IV}: The MR scanner magnet room itself. Strict protocols apply; emergency personnel (firefighters, code teams) must never enter with equipment unless the magnetic field has been quenched.
+    \item \textbf{Zone IV}: The MR scanner room itself. Emergency personnel and equipment may enter only under the facility's MR emergency procedures, after appropriate screening or use of MR-safe or MR-conditional equipment. Quenching is not a routine prerequisite for emergency response and should be considered only under established protocols.
 \end{itemize}
 
 \subsection{Gadolinium Safety and Nephrogenic Systemic Fibrosis (NSF)}
-Gadolinium-based contrast agents (GBCAs) are generally safer than iodinated CT contrast media, with acute anaphylactoid reaction rates under $0.05\%$. However, two clinical concerns require careful management:
+Acute reactions to gadolinium-based contrast agents (GBCAs) are uncommon. Agent selection and use should be based on the indication, the patient's history, and current safety guidance. Two concerns require particular attention:
 \begin{enumerate}
-    \item \textbf{Nephrogenic Systemic Fibrosis (NSF)}: In patients with severe renal failure (eGFR $< 30\text{ mL/min}/1.73\text{m}^2$) or end-stage hepatorenal syndrome, prolonged retention of unstable linear GBCAs allows toxic free gadolinium ions to dissociate (transmetallation), triggering disabling systemic fibrosis of the skin and visceral organs. Modern practice uses stable \textbf{macrocyclic chelates} (e.g., gadobutrol, gadoterate meglumine), which have virtually eliminated new cases of NSF worldwide.
+    \item \textbf{Nephrogenic Systemic Fibrosis (NSF)}: NSF has been associated mainly with exposure to higher-risk GBCA groups in patients with acute kidney injury or severe renal impairment. Current guidance classifies agents by NSF risk: Group I agents carry the greatest risk and are avoided in at-risk patients; Group II agents, which include macrocyclic agents and selected linear agents, have a very low observed risk. When contrast is clinically indicated in severe renal impairment, agent choice and dosing should follow current guidance; low eGFR alone is not a reason to withhold every GBCA.
     \item \textbf{Gadolinium Brain and Bone Retention}: Trace amounts of gadolinium remain detectable in the globus pallidus and dentate nucleus of patients receiving repeated doses over lifetime monitoring, even with normal renal function. Although extensive studies have found no associated neurotoxicity or clinical illness, GBCAs are reserved for cases with clear clinical indication.
 \end{enumerate}
 
 \subsection{Pregnancy and Lactation}
 Standard 1.5\,T and 3.0\,T MRI has not demonstrated teratogenic, mutagenic, or acoustic risks to the developing fetus. MRI without contrast is considered safe during all three trimesters when clinically justified.
 
-In contrast, \textbf{gadolinium contrast crosses the placenta} into fetal circulation, enters fetal urine, and is swallowed back into the fetal amniotic fluid, increasing the risk of dissociation. Consequently, gadolinium is avoided during pregnancy unless absolutely essential for maternal survival. Breastfeeding after GBCA administration is considered safe; less than $0.04\%$ of maternal dose enters breast milk, of which the infant absorbs less than $1\%$ through the GI tract.
+In contrast, \textbf{gadolinium contrast crosses the placenta} into fetal circulation, enters fetal urine, and is swallowed back into the fetal amniotic fluid, increasing the risk of dissociation. Routine gadolinium use is avoided during pregnancy because fetal risk is uncertain. It may be considered when the information is clinically critical, cannot reasonably be obtained without contrast, and the expected diagnostic benefit outweighs the potential risk after discussion with the referring clinician and patient. Breastfeeding after GBCA administration is considered safe; less than $0.04\%$ of maternal dose enters breast milk, of which the infant absorbs less than $1\%$ through the GI tract.
 
 % =========================================================================
 \section{Comparative Synthesis: MRI vs. CT vs. Ultrasound}
