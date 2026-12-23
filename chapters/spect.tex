@@ -21,12 +21,12 @@ Some listed examinations are usually performed with planar imaging; they are inc
 
 While anatomical medical imaging traces its origins to Wilhelm Conrad Röntgen's discovery of X-rays in 1895, functional nuclear imaging emerged from the discovery of natural radioactivity by Henri Becquerel (1896) and the pioneering tracer principle formulated by Hungarian physical chemist \textbf{George de Hevesy} in 1923 (for which he received the 1943 Nobel Prize in Chemistry). De Hevesy demonstrated that minute, non-toxic quantities of radioactive isotopes could be used to track biological pathways in living organisms without perturbing underlying physiology.
 
-The instrumentation that established clinical nuclear medicine was invented in 1957 by American electrical engineer and biophysicist \textbf{Hal O. Anger} at the Donner Laboratory of the University of California, Berkeley. Anger invented the **scintillation camera** (the \textbf{Anger Camera}), which utilized a large, continuous sodium iodide scintillation crystal coupled to a hexagonal array of photomultiplier tubes (PMTs) and a resistor-based analog spatial computing network. The Anger camera recorded two-dimensional planar distributions of gamma-emitting radionuclides in real time.
+The instrumentation that established clinical nuclear medicine was invented in 1957 by American electrical engineer and biophysicist \textbf{Hal O. Anger} at the Donner Laboratory of the University of California, Berkeley. Anger invented the \textbf{scintillation camera} (the \textbf{Anger Camera}), which utilized a large, continuous sodium iodide scintillation crystal coupled to a hexagonal array of photomultiplier tubes (PMTs) and a resistor-based analog spatial computing network. The Anger camera recorded two-dimensional planar distributions of gamma-emitting radionuclides in real time.
 
 The transition from 2D planar scintigraphy to three-dimensional tomographic imaging occurred in the 1960s and 1970s:
 \begin{itemize}[leftmargin=*]
     \item \textbf{David Kuhl and Roy Edwards} (1963) at the University of Pennsylvania constructed the ``Mark IV'' scanner, creating the first mechanical single-photon emission computed tomography device by mechanically translating and rotating radiation detectors around the patient's head.
-    \item \textbf{John Keyes} (1977) and \textbf{Ronald Jaszczak} (1979) mounted Anger scintillation cameras on rotating gantry rings, enabling the acquisition of hundreds of angular projection views that could be reconstructed into cross-sectional axial, coronal, and sagittal slices using filtered back-projection algorithms, establishing modern **SPECT**.
+    \item \textbf{John Keyes} (1977) and \textbf{Ronald Jaszczak} (1979) mounted Anger scintillation cameras on rotating gantry rings, enabling the acquisition of hundreds of angular projection views that could be reconstructed into cross-sectional axial, coronal, and sagittal slices using filtered back-projection algorithms, establishing modern \textbf{SPECT}.
     \item \textbf{Technetium-99m ($^{99m}\text{Tc}$)} was developed at Brookhaven National Laboratory in 1958 by Powell Richards and Walter Tucker, who recognized that its ideal gamma emission energy ($140.5\text{ keV}$) and $6\text{-hour}$ half-life matched the physical characteristics of NaI(Tl) crystals. The invention of the commercial $^{99}\text{Mo}/^{99m}\text{Tc}$ radionuclide generator (the ``Moly Cow'') provided a reliable on-site supply of diagnostic radioactivity for hospitals worldwide.
     \item \textbf{Hybrid SPECT/CT}: In the late 1990s and early 2000s, clinical SPECT systems integrated an in-line X-ray CT scanner within the same gantry. CT provides two transformative advantages: precise structural localization of radiotracer uptake and patient-specific transmission attenuation correction ($\mu$-maps), transforming qualitative scintigraphy into an accurate diagnostic modality.
     \item \textbf{Solid-State Cadmium-Zinc-Telluride (CZT) Detectors}: Since 2008, room-temperature semiconductor CZT cameras have replaced bulky PMTs, enabling direct conversion of gamma rays to electrical charge, superior energy resolution ($<5\%$), and dedicated multi-pinhole cardiac systems that acquire scans in minutes.
@@ -37,7 +37,7 @@ The transition from 2D planar scintigraphy to three-dimensional tomographic imag
 % =========================================================================
 
 \subsection{Radionuclide Decay Mechanisms: Isomeric Transition and Electron Capture}
-Unlike Positron Emission Tomography (PET), which relies on beta-plus ($\beta^+$) decay producing two antiparallel $511\text{ keV}$ annihilation photons, SPECT utilizes radionuclides that emit a **single, direct monoenergetic gamma ($\gamma$) photon** per nuclear disintegration.
+Unlike PET, which detects pairs of $511\text{ keV}$ annihilation photons in coincidence, SPECT detects individual photons emitted by the administered radionuclide. Depending on the radionuclide and decay scheme, a disintegration may produce a gamma photon, multiple cascade photons, conversion electrons, or characteristic X-rays.
 
 SPECT radionuclides decay via two nuclear pathways:
 \begin{enumerate}[leftmargin=*]
@@ -49,7 +49,7 @@ SPECT radionuclides decay via two nuclear pathways:
     \begin{itemize}
         \item Monoenergetic $140.5\text{ keV}$ gamma photon: High enough to penetrate tissue with low attenuation, but low enough to be stopped efficiently by a thin $9.5\text{ mm}$ NaI(Tl) crystal.
         \item Physical half-life $T_{1/2} = 6.01\text{ hours}$: Long enough to synthesize radiopharmaceuticals and complete delayed imaging, yet short enough to limit patient radiation dose.
-        \item Pure gamma emission: Zero particulate alpha or beta emissions (preventing unnecessary absorbed patient dose).
+        \item The principal imaging emission is the $140.5\text{ keV}$ gamma photon. Internal conversion and atomic relaxation also produce electrons; $^{99m}\text{Tc}$ does not undergo alpha or beta-minus decay in this transition.
     \end{itemize}
     \item \textbf{Electron Capture (EC)}: A proton-rich nucleus absorbs an inner atomic orbital electron (usually from the K-shell), converting a nuclear proton into a neutron while emitting a neutrino:
     \begin{equation}
@@ -86,13 +86,13 @@ Table~\ref{tab:spect_spect_isotopes} catalogs primary physical properties of cli
 \end{table}
 
 \subsection{The $^{99}\text{Mo}/^{99m}\text{Tc}$ Radionuclide Generator System}
-The clinical utility of $^{99m}\text{Tc}$ relies on the commercial **Molybdenum-99/Technetium-99m Generator** (see Figure~\ref{fig:spect_moly_generator}).
+The clinical utility of $^{99m}\text{Tc}$ relies on the commercial \textbf{Molybdenum-99/Technetium-99m generator} (see Figure~\ref{fig:spect_moly_generator}).
 \begin{enumerate}
     \item Fission product \textbf{Molybdenum-99} ($^{99}\text{Mo}$, $T_{1/2} = 66.0\text{ hours}$) is loaded onto an anion-exchange chromatography column packed with acidic aluminum oxide ($\text{Al}_2\text{O}_3$). $^{99}\text{Mo}$ binds firmly as molybdate ($^{99}\text{MoO}_4^{2-}$).
     \item $^{99}\text{Mo}$ undergoes $\beta^-$ decay (with an $87\%$ branching ratio) to generate daughter \textbf{$^{99m}\text{Tc}$}.
     \item Technetium forms the pertechnetate ion ($^{99m}\text{TcO}_4^-$), which carries only a single negative charge and binds weakly to alumina.
-    \item **Elution (``Milking the Cow'')**: Sterile isotonic saline ($0.9\%\text{ NaCl}$) is drawn through the column via an evacuated collection vial. Chloride ions displace the weakly bound $^{99m}\text{TcO}_4^-$, eluting it as sodium pertechnetate ($\text{Na}^{99m}\text{TcO}_4$), while the parent $^{99}\text{Mo}$ remains bound to the alumina.
-    \item \textbf{Transient Equilibrium}: Because the parent half-life ($66\text{ h}$) is approximately 11 times longer than the daughter ($6.0\text{ h}$), the system achieves **transient equilibrium** after approximately 23 hours ($4\text{ daughter half-lives}$), at which point $^{99m}\text{Tc}$ activity reaches maximum and the generator can be eluted daily.
+    \item \textbf{Elution (``Milking the Cow'')}: Sterile isotonic saline ($0.9\%\text{ NaCl}$) is drawn through the column via an evacuated collection vial. Chloride ions displace the weakly bound $^{99m}\text{TcO}_4^-$, eluting it as sodium pertechnetate ($\text{Na}^{99m}\text{TcO}_4$), while the parent $^{99}\text{Mo}$ remains bound to the alumina.
+    \item \textbf{Transient Equilibrium}: Because the parent half-life ($66\text{ h}$) is approximately 11 times longer than the daughter ($6.0\text{ h}$), the system achieves \textbf{transient equilibrium} after approximately 23 hours ($4\text{ daughter half-lives}$), at which point $^{99m}\text{Tc}$ activity reaches maximum and the generator can be eluted daily.
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -108,9 +108,9 @@ The clinical utility of $^{99m}\text{Tc}$ relies on the commercial **Molybdenum-
 \end{figure}
 
 \subsection{Physical Collimation: The Defining Bottleneck of SPECT}
-In PET, electronic coincidence detection localizes the Line of Response (LOR) without physical barriers. In SPECT, because each nuclear disintegration emits only a **single gamma photon** in a random direction ($4\pi$ steradians), the camera has no direct physical mechanism to determine the angle of incidence.
+In PET, electronic coincidence detection localizes the Line of Response (LOR) without physical barriers. In SPECT, individual detected photons arrive from random directions ($4\pi$ steradians), so the camera uses a physical collimator to determine their direction of incidence.
 
-To form an image, a \textbf{Physical Collimator}—a perforated slab of high-density, high-atomic-number metal (lead or tungsten alloy) containing tens of thousands of microscopic channels separated by thin lead walls (**septa**)—must be mounted directly in front of the scintillation crystal.
+To form an image, a \textbf{physical collimator}—a perforated slab of high-density, high-atomic-number metal (lead or tungsten alloy) containing many microscopic channels separated by thin lead walls (\textbf{septa})—is mounted directly in front of the scintillation crystal.
 
 \subsubsection{Collimator Mechanics and the Resolution-Sensitivity Trade-off}
 The collimator allows only photons traveling parallel to the hole axes to pass through and strike the crystal. Any photon traveling obliquely strikes a lead septum and is absorbed (see Physics Overview below).
@@ -150,11 +150,11 @@ The classical Anger gamma camera operates via a four-stage signal chain:
         X = \frac{\sum x_i S_i}{\sum S_i}, \quad Y = \frac{\sum y_i S_i}{\sum S_i}
     \end{equation}
     where $S_i$ is the signal amplitude from the $i$-th PMT located at coordinates $(x_i, y_i)$.
-    \item \textbf{Pulse-Height Analyzer (PHA)}: The total integrated signal ($Z = \sum S_i$) is proportional to the total energy deposited in the crystal. Compton scattering inside the patient reduces photon energy below $140\text{ keV}$. The PHA applies a selectable electronic window (typically a **$15\%\text{ to }20\%$ symmetrical energy window**, e.g., $140.5\text{ keV} \pm 10\% = 126\text{ to }154\text{ keV}$ for $^{99m}\text{Tc}$). Photons falling inside the window are accepted; scattered photons falling below the lower threshold are rejected.
+    \item \textbf{Pulse-Height Analyzer (PHA)}: The total integrated signal ($Z = \sum S_i$) is proportional to the total energy deposited in the crystal. Compton scattering inside the patient reduces photon energy below $140\text{ keV}$. The PHA applies a selectable electronic window (often around $15\%\text{--}20\%$; for example, a $20\%$ window centered at $140.5\text{ keV}$ spans approximately $126\text{--}155\text{ keV}$ for $^{99m}\text{Tc}$). Photons falling inside the window are accepted; many scattered photons falling below the lower threshold are rejected.
 \end{enumerate}
 
 \subsection{Solid-State Cadmium-Zinc-Telluride (CZT) Semiconductor Detectors}
-A major technological leap in SPECT instrumentation is the transition from analog NaI(Tl) PMT systems to solid-state **Cadmium-Zinc-Telluride ($\text{Cd}_{1-x}\text{Zn}_x\text{Te}$, or CZT)** semiconductor detectors:
+A major technological development in SPECT instrumentation is the use of solid-state \textbf{cadmium-zinc-telluride ($\text{Cd}_{1-x}\text{Zn}_x\text{Te}$, or CZT)} semiconductor detectors alongside NaI(Tl) PMT systems:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Direct Conversion}: CZT is a wide-bandgap semiconductor. Incoming gamma photons undergo photoelectric absorption directly within the CZT crystal, liberating electron-hole pairs without an intermediate scintillation light step. Under an applied high-voltage electric field ($\approx 1000\text{ V/cm}$), electrons drift rapidly toward micro-pixelated anode pads.
     \item \textbf{Energy Resolution}: Because CZT requires only $4.6\text{ eV}$ to create an electron-hole pair (compared to $\approx 25\text{ eV}$ per optical photon in NaI), it produces vastly higher charge carrier statistics. Energy resolution improves from $9.5\%$ in NaI(Tl) to \textbf{$<5\%$ in CZT} at $140\text{ keV}$. This narrow energy resolution eliminates Compton scatter and enables clean simultaneous dual-isotope imaging (e.g., $^{99m}\text{Tc}$ and $^{123}\text{I}$).
@@ -165,8 +165,8 @@ A major technological leap in SPECT instrumentation is the transition from analo
 To produce cross-sectional volumetric datasets:
 \begin{itemize}
     \item Dual-head gamma cameras rotate in an orbit around the patient's body, acquiring 2D planar projection views at 60 to 128 angular stops over $180^\circ$ (for cardiac imaging, spanning RAO $45^\circ$ to LPO $45^\circ$) or $360^\circ$ (for whole-body, bone, and brain imaging).
-    \item Reconstruction utilizes **3D Ordered Subset Expectation Maximization (3D-OSEM)** with resolution recovery (modeling the collimator-detector distance-dependent point spread function) and scatter correction.
-    \item **CT Attenuation Correction ($\mu$-Maps)**: In SPECT/CT, low-dose CT images are scaled to linear attenuation values at $140\text{ keV}$ ($\mu_{140}$), correcting for photon absorption within the body. Attenuation correction is essential in myocardial perfusion imaging to eliminate false-positive inferior wall defects caused by diaphragmatic attenuation in men and anterior wall defects caused by dense breast tissue attenuation in women.
+    \item Reconstruction commonly uses \textbf{ordered-subset expectation maximization (OSEM)} with resolution recovery and, when available, scatter correction.
+    \item \textbf{CT attenuation correction}: In SPECT/CT, CT data are converted to attenuation values at the radionuclide photon energy to estimate photon absorption. Attenuation correction can help reduce attenuation-related artifacts but does not eliminate all false-positive findings.
 \end{itemize}
 
 % =========================================================================
@@ -181,7 +181,7 @@ SPECT radiotracers target physiological processes through several distinct mecha
     \item \textbf{Mitochondrial Transmembrane Potential Trapping}: Lipophilic cationic complexes, specifically \textbf{$^{99m}\text{Tc}$-sestamibi} (Cardiolite, a hexakis-isobutylisonitrile complex) and \textbf{$^{99m}\text{Tc}$-tetrofosmin} (Myoview). These neutral lipophilic molecules passively diffuse across cell membranes and become trapped within the mitochondria of viable myocardial cells driven by high negative inner mitochondrial transmembrane potentials ($\Delta\Psi_m \approx -180\text{ mV}$). Myocardial retention is proportional to regional blood flow and mitochondrial viability.
     \item \textbf{Chemisorption on Hydroxyapatite}: \textbf{$^{99m}\text{Tc}$-Methylene Diphosphonate ($^{99m}\text{Tc}$-MDP)}. The diphosphonate backbone ($-\text{P}-\text{C}-\text{P}-$) adsorbs chemically onto the crystalline surface of newly forming hydroxyapatite crystals ($\text{Ca}_{10}[\text{PO}_4]_6[\text{OH}]_2$) at sites of osteoblastic bone remodeling.
     \item \textbf{Mechanical Capillary Blockade (Microembolization)}: \textbf{$^{99m}\text{Tc}$-Macroaggregated Albumin ($^{99m}\text{Tc}$-MAA)}. Human serum albumin aggregated into particles measuring $10\text{ to }90\,\mu\text{m}$ (exceeding pulmonary capillary diameter of $7\text{--}10\,\mu\text{m}$). Injected intravenously, the particles lodge transiently in the terminal precapillary arterioles of the pulmonary vascular bed, mapping regional pulmonary arterial blood flow.
-    \item \textbf{Reticuloendothelial Phagocytosis}: \textbf{$^{99m}\text{Tc}$-Sulfur Colloid}. Colloidal particles ($0.1\text{--}1.0\,\mu\text{m}$) recognized as foreign particles and phagocytosed by fixed tissue macrophages (Kupffer cells in liver $85\%$, spleen $10\%$, bone marrow $5\%$). Filtered sub-micrometer preparations ($<0.1\,\mu\text{m}$) map lymphatic drainage in **Sentinel Lymph Node (SLN)** biopsy.
+    \item \textbf{Reticuloendothelial Phagocytosis}: \textbf{$^{99m}\text{Tc}$-sulfur colloid}. Colloidal particles are taken up by macrophages, including Kupffer cells. Appropriately prepared radiocolloid can also be used for lymphoscintigraphy and sentinel lymph node mapping.
     \item \textbf{Active Hepatobiliary Excretion}: \textbf{$^{99m}\text{Tc}$-Mebrofenin / Disofenin (HIDA)}. Iminodiacetic acid derivatives that bind albumin, are transported into hepatocytes via organic anion transporting polypeptides (OATP), and are excreted unchanged into bile canaliculi, mapping gallbladder filling and cystic duct patency.
     \item \textbf{Receptor Binding}:
     \begin{itemize}
@@ -234,8 +234,8 @@ $\bullet$ Stress-induced reversible ischemia\newline
 $\bullet$ Myocardial scar vs. viable hibernating tissue\newline
 $\bullet$ Post-revascularization risk stratification\newline
 $\bullet$ ECG-gated LVEF and wall motion & 
-$\bullet$ Differentiates hemodynamically significant coronary stenoses requiring stent/CABG from non-flow-limiting anatomical lesions.\newline
-$\bullet$ $^{99m}\text{Tc}$-RBC scintigraphy detects slow arterial or venous bleeds as low as $0.05\text{--}0.1\text{ mL/min}$ (10-fold more sensitive than angiography). \\
+$\bullet$ Helps assess inducible ischemia and myocardial perfusion; findings are interpreted with symptoms, risk, and other clinical data.\newline
+$\bullet$ Gated acquisitions can also estimate left-ventricular function and regional wall motion. \\
 \midrule
 \textbf{Skeletal / Orthopedics ($^{99m}\text{Tc}$-MDP)} & 
 $\bullet$ Spondylolysis (pars interarticularis defect)\newline
@@ -250,16 +250,16 @@ $\bullet$ Detects osteoblastic response weeks before plain radiography or CT dem
 $\bullet$ Acute Pulmonary Embolism (PE) diagnosis\newline
 $\bullet$ Patients with renal failure (eGFR $<30$)\newline
 $\bullet$ Severe anaphylactoid contrast allergy\newline
-$\bullet$ Pregnancy (substantially lower breast radiation dose than CTPA) & 
-$\bullet$ First-line alternative when iodinated CT contrast is contraindicated.\newline
-$\bullet$ Diuretic challenge (furosemide) distinguishes true mechanical obstruction from non-obstructive hydronephrotic dilation. \\
+$\bullet$ Pregnancy (selected according to the clinical pathway and local protocol) &
+$\bullet$ V/Q SPECT is preferred over planar V/Q when available for most pulmonary indications; low-dose CT may improve specificity.\newline
+$\bullet$ A segmental or larger perfusion defect without a corresponding ventilation defect supports PE in the appropriate clinical context; mismatch is not unique to acute PE. \\
 \midrule
 \textbf{Neurology / Movement Disorders} & 
-$\bullet$ Parkinson's disease vs. Essential Tremor\newline
-$\bullet$ Dementia with Lewy Bodies (DLB) vs. Alzheimer's\newline
+$\bullet$ Degenerative parkinsonian syndrome vs. selected nondegenerative tremor or parkinsonism\newline
+$\bullet$ Presynaptic dopaminergic imaging as one component of DLB assessment\newline
 $\bullet$ Presurgical refractory epilepsy seizure focus (SISCOM)\newline
-$\bullet$ Brain death confirmation & 
-$\bullet$ $^{123}\text{I}$-DaTscan visualizes striatal dopaminergic loss, differentiating Parkinsonian neurodegeneration from benign essential tremor.\newline
+$\bullet$ Ancillary cerebral perfusion assessment in death by neurologic criteria &
+$\bullet$ $^{123}\text{I}$-DaTscan can help distinguish a presynaptic dopaminergic deficit from some nondegenerative causes of tremor or parkinsonism.\newline
 $\bullet$ Ictal/interictal SPECT subtraction identifies subtle cortical seizure foci for neurosurgical cure. \\
 \midrule
 \textbf{Endocrine \& Surgical Oncology} & 
@@ -276,15 +276,15 @@ $\bullet$ Post-cholecystectomy biliary leak\newline
 $\bullet$ Neonatal jaundice: Biliary Atresia vs. hepatitis\newline
 $\bullet$ Lower GI bleeding ($^{99m}\text{Tc}$-RBCs)\newline
 $\bullet$ Meckel's diverticulum & 
-$\bullet$ HIDA scan is the diagnostic gold standard for cystic duct obstruction ($>98\%$ sensitivity).\newline
-$\bullet$ Normal stress MPI confers $<1\%/\text{year}$ cardiac event rate (high negative predictive value). \\
+$\bullet$ HIDA is commonly used when acute cholecystitis remains suspected after initial assessment; it is usually performed as planar scintigraphy.\newline
+$\bullet$ Selected SPECT/CT can help localize equivocal bowel or biliary tracer activity. \\
 \midrule
 \textbf{Renal / Urology} & 
 $\bullet$ Split differential renal function ($^{99m}\text{Tc}$-MAG3)\newline
 $\bullet$ Ureteropelvic junction (UPJ) obstruction (Lasix wash)\newline
 $\bullet$ Renal cortical scarring in pediatric pyelonephritis ($^{99m}\text{Tc}$-DMSA) & 
-$\bullet$ Accurately measures individual left vs. right kidney filtration percentage.\newline
-$\bullet$ SPECT V/Q improves sensitivity ($>95\%$) and specificity over historical planar V/Q scans. \\
+$\bullet$ Renography and cortical imaging are primarily planar studies; SPECT/CT may help localize selected abnormalities.\newline
+$\bullet$ Relative renal function is estimated from tracer uptake using the method appropriate to the examination. \\
 \bottomrule
 \caption{Major clinical indications for SPECT and SPECT/CT imaging.}
 \label{tab:spect_clinical_indications}
@@ -308,11 +308,11 @@ Findings in emission tomography are reported using radiotracer uptake terms:
 Myocardial Perfusion Imaging (MPI) is the most common clinical SPECT examination. Slices are reconstructed along the intrinsic anatomical axes of the left ventricle:
 \begin{enumerate}
     \item \textbf{Short-Axis Slices}: Transverse cross-sections of the left ventricle from apex to base (doughnut appearance).
-    \item \textbf{Vertical Long-Axis Slices}: Sagittal views displaying the anterior wall, apex, and inferior wall.
-    \item \textbf{Horizontal Long-Axis Slices}: Four-chamber coronal views displaying the septum, apex, and lateral wall.
+    \item \textbf{Vertical Long-Axis Slices}: Two-chamber-oriented views displaying the anterior and inferior walls and the apex.
+    \item \textbf{Horizontal Long-Axis Slices}: Four-chamber-oriented views displaying the septal and lateral walls and the apex.
 \end{enumerate}
 
-To standardize reporting, the American Heart Association (AHA) divides the left ventricle into a **17-Segment Model** mapped onto a circular two-dimensional target known as a \textbf{Bullseye Polar Map} (see Figure~\ref{fig:spect_bullseye}).
+To standardize reporting, the American Heart Association (AHA) 17-segment model can be displayed on a circular two-dimensional bullseye polar map (see Figure~\ref{fig:spect_bullseye}).
 
 \begin{figure}[htbp]
 \centering
@@ -323,16 +323,16 @@ To standardize reporting, the American Heart Association (AHA) divides the left 
     \begin{itemize}
         \item Stress Image: Demonstrates a focal cold photopenic defect (reduced tracer delivery during exercise/adenosine).
         \item Rest Image: The defect normalizes and fills in with normal tracer activity.
-        \item \emph{Interpretation:} Flow-limiting coronary artery stenosis supplying viable myocardium; candidate for revascularization.
+        \item \emph{Interpretation:} May reflect inducible ischemia in viable myocardium. Assess image quality, attenuation, symptoms, and clinical risk before considering further evaluation or treatment.
     \end{itemize}
     \item \textbf{Fixed Myocardial Infarction / Scar}:
     \begin{itemize}
         \item Stress Image: Cold photopenic defect.
         \item Rest Image: The photopenic defect persists unchanged without replenishment.
-        \item \emph{Interpretation:} Non-viable fibrotic myocardial scar from prior completed myocardial infarction.
+        \item \emph{Interpretation:} May reflect infarct scar, although attenuation artifact and viable but hypoperfused myocardium are among the alternatives to consider.
     \end{itemize}
-    \item \textbf{Transient Ischemic Dilation (TID)}: The left ventricular cavity appears significantly larger on post-stress images compared to rest images ($\text{TID Ratio} > 1.20$).
-    \item \emph{Interpretation:} Severe, extensive subendocardial hypoperfusion, indicating multivessel balanced CAD or critical left main stenosis.
+    \item \textbf{Transient Ischemic Dilation (TID)}: The apparent post-stress left-ventricular cavity is larger than at rest. Abnormal thresholds depend on tracer, protocol, and software.
+    \item \emph{Interpretation:} TID can raise concern for extensive coronary disease, but it is not specific and should be interpreted with perfusion findings and clinical context.
 \end{itemize}
 \end{notebox}
 \caption{Diagnostic criteria for myocardial ischemia versus infarction on SPECT.}
@@ -340,42 +340,42 @@ To standardize reporting, the American Heart Association (AHA) divides the left 
 \end{figure}
 
 \subsubsection{Semiquantitative Scoring: SSS, SRS, and SDS}
-Each of the 17 segments is scored on a 5-point scale ($0 = \text{normal uptake} >75\%$; $1 = \text{mild reduction} 50\text{--}75\%$; $2 = \text{moderate reduction} 25\text{--}49\%$; $3 = \text{severe reduction} <25\%$; $4 = \text{absent uptake}$).
+Each of the 17 segments is commonly scored on a 5-point ordinal scale from 0 (normal uptake) to 4 (absent uptake). Intermediate grades describe progressively reduced uptake; visual or software-derived cutoffs vary by protocol and should not be treated as universal percentages.
 \begin{itemize}
-    \item \textbf{Summed Stress Score (SSS)}: Total score across all 17 segments on stress images. Reflects total extent of ischemic plus scarred myocardium ($\text{SSS} < 4\text{ normal}$; $4\text{--}8\text{ mild}$; $9\text{--}13\text{ moderate}$; $>13\text{ severe}$).
-    \item \textbf{Summed Rest Score (SRS)}: Total score across all segments at rest (reflects fixed scar).
-    \item \textbf{Summed Difference Score (SDS)}: $\text{SDS} = \text{SSS} - \text{SRS}$. Directly quantifies the extent of reversible ischemia. An $\text{SDS} \ge 4$ represents clinically significant inducible ischemia ($\ge 10\%$ myocardium), identifying patients who benefit from coronary revascularization.
+    \item \textbf{Summed Stress Score (SSS)}: Total score across all 17 segments on stress images; reflects the overall severity and extent of stress perfusion abnormality. Severity bands vary by reporting scheme.
+    \item \textbf{Summed Rest Score (SRS)}: Total score across all segments at rest; reflects persistent rest perfusion abnormalities, which may include scar or artifact.
+    \item \textbf{Summed Difference Score (SDS)}: $\text{SDS} = \text{SSS} - \text{SRS}$. Estimates the amount of reversible perfusion abnormality. No single SDS threshold by itself establishes a revascularization benefit; decisions require the full clinical and imaging assessment.
 \end{itemize}
 
 \subsection{Neurological SPECT: DaTscan Striatal Morphology}
 In $^{123}\text{I}$-Ioflupane (DaTscan) imaging, radiologists evaluate the shape, symmetry, and intensity of radiotracer binding to presynaptic dopamine transporters in the striatum (caudate and putamen):
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Normal DaTscan (``Two Commas'')}: Intense, symmetric tracer uptake in both the comma-shaped or crescent-shaped striatal complexes. The rounded caudate head forms the body, and the tapering putamen forms the tail.
-    \item \textbf{Abnormal DaTscan (``Two Periods / Dots'')}: Neurodegenerative parkinsonian syndromes (Parkinson's disease, Multiple System Atrophy, Progressive Supranuclear Palsy, and Dementia with Lewy Bodies) cause loss of dopaminergic neurons, typically beginning in the dorsal putamen contralateral to the clinically affected limb:
+    \item \textbf{Typical preserved pattern}: Uptake in the caudate and putamen forms comma-shaped striatal complexes. Asymmetry and shape should be assessed with age, image quality, and medication or technical factors in mind.
+    \item \textbf{Reduced striatal uptake}: Presynaptic dopaminergic loss can occur in Parkinson disease, multiple system atrophy, progressive supranuclear palsy, and dementia with Lewy bodies. A common pattern is early reduction in the posterior putamen, often contralateral to the more affected side:
     \begin{itemize}
         \item Loss of the putaminal tail, leaving only rounded, isolated uptake in the caudate heads (transforming the ``comma'' into a ``period'' or ``dot'').
         \item Asymmetric reduction progressing to complete bilateral absence of putaminal uptake.
     \end{itemize}
 \end{itemize}
 
-\begin{notebox}[The Clinical Power of DaTscan]
-A patient presenting with a resting tremor and normal DaTscan (bilateral commas intact) does not have Parkinson's disease; the diagnosis is \textbf{Essential Tremor}, psychogenic tremor, or drug-induced parkinsonism. Conversely, an abnormal DaTscan (period shape) confirms presynaptic dopaminergic neurodegeneration.
+\begin{notebox}[Interpreting DaTscan]
+DaTscan can support assessment of suspected presynaptic dopaminergic deficit and help distinguish degenerative parkinsonian syndromes from some nondegenerative causes of tremor or parkinsonism. A normal result does not by itself exclude Parkinson disease or establish another diagnosis. An abnormal result does not reliably distinguish Parkinson disease from other degenerative parkinsonian syndromes. Interpret the scan with the clinical examination and other findings.
 \end{notebox}
 
 \subsection{Pulmonary SPECT: V/Q Mismatch Criteria}
 In Ventilation/Perfusion (V/Q) scintigraphy:
 \begin{itemize}
     \item \textbf{Normal V/Q}: Homogeneous, symmetric distribution of both ventilated gas ($^{99m}\text{Tc}$-DTPA aerosol or $^{133}\text{Xe}$) and perfused micro-embolized particles ($^{99m}\text{Tc}$-MAA).
-    \item \textbf{V/Q Mismatch (Acute Pulmonary Embolism)}: A \textbf{wedge-shaped, pleural-based perfusion defect} (cold area corresponding to an occluded pulmonary artery branch) with **normal preserved ventilation** in the same segment.
-    \item \textbf{V/Q Match (Non-Embolic Parenchymal Disease)}: Matched defects where perfusion and ventilation are both reduced in the same region, typical of pneumonia, chronic obstructive pulmonary disease (COPD), or atelectasis.
+    \item \textbf{V/Q Mismatch}: A segmental or larger perfusion defect without a corresponding ventilation defect, in a distribution consistent with pulmonary vascular anatomy, supports PE. Other causes and the clinical context must also be considered.
+    \item \textbf{Matched V/Q Defects}: Ventilation and perfusion are both reduced in the same region; this can occur with parenchymal disease such as pneumonia, COPD, or atelectasis.
 \end{itemize}
 
-\subsection{Hepatobiliary Cholecystitis Signs on HIDA Scanning}
-During a $^{99m}\text{Tc}$-HIDA (Mebrofenin) examination:
+\subsection{Hepatobiliary Scintigraphy (Usually Planar)}
+Hepatobiliary scintigraphy with $^{99m}\text{Tc}$-mebrofenin or disofenin is usually performed with dynamic planar imaging. SPECT/CT may be used selectively to localize equivocal activity.
 \begin{itemize}
     \item \textbf{Normal Study}: Radiotracer clears from the blood pool into the liver within 5 minutes, opacifies the common bile duct and enters the duodenum by 20--30 minutes, and opacifies the normal gallbladder by 60 minutes.
-    \item \textbf{Acute Cholecystitis}: The liver, common bile duct, and small bowel visualize normally, but the \textbf{gallbladder fails to visualize at 60 minutes}, and remains persistently absent on delayed images at 3 to 4 hours (or 30 minutes following intravenous morphine provocation, which contracts the sphincter of Oddi). Non-visualization confirms cystic duct obstruction with $>98\%$ sensitivity.
-    \item \textbf{The Rim Sign}: A crescentic band of increased radiotracer activity in the liver parenchyma adjacent to the gallbladder fossa, indicating severe, gangrenous cholecystitis.
+    \item \textbf{Acute Cholecystitis}: Persistent gallbladder nonvisualization on delayed or protocol-directed morphine-augmented images supports cystic duct obstruction in the appropriate clinical setting. Pooled studies report sensitivity near $96\%$ and specificity near $90\%$ for acute cholecystitis; performance varies by population and protocol.
+    \item \textbf{Rim sign}: Increased activity in hepatic parenchyma adjacent to the gallbladder may be associated with severe cholecystitis; it is not by itself diagnostic of gangrene.
 \end{itemize}
 
 % =========================================================================
@@ -398,7 +398,7 @@ Table~\ref{tab:spect_spect_dosimetry} details typical clinical activities and ef
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{p{4.5cm}p{3cm}p{3cm}p{4.5cm}}
 \toprule
-\textbf{SPECT Examination} & \textbf{Administered Activity} & \textbf{Effective Dose (mSv)} & \textbf{Critical Target Organ (Highest Dose)} \\
+\textbf{Nuclear Medicine Examination} & \textbf{Administered Activity} & \textbf{Effective Dose (mSv)} & \textbf{Critical Target Organ (Highest Dose)} \\
 \midrule
 \textbf{$^{99m}\text{Tc}$-HIDA Hepatobiliary} & $185\text{ MBq } (5\text{ mCi})$ & $\approx 2.5\text{--}3.0\text{ mSv}$ & Gallbladder wall / upper large intestine. \\
 \textbf{$^{99m}\text{Tc}$-MAA Perfusion Lung} & $150\text{ MBq } (4\text{ mCi})$ & $\approx 1.5\text{--}2.0\text{ mSv}$ & Lungs ($0.065\text{ mGy/MBq}$). \\
@@ -413,16 +413,16 @@ Table~\ref{tab:spect_spect_dosimetry} details typical clinical activities and ef
 \label{tab:spect_spect_dosimetry}
 \end{table}
 
-\subsection{Essential Radiopharmacy Quality Control}
-Before an eluted radiopharmaceutical can be injected into a patient, it must undergo three mandatory regulatory quality control tests:
+\subsection{Radiopharmacy Quality Control}
+Radiopharmacy quality-control requirements depend on the radiopharmaceutical, preparation method, product labeling, validated local procedures, and applicable regulations. For a $^{99}\text{Mo}/^{99m}\text{Tc}$ generator, each elution must be evaluated for radionuclidic purity and molybdenum breakthrough; additional radiochemical or chemical purity tests are product- and protocol-dependent.
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Radionuclidic Purity (Molybdenum Breakthrough Test)}: Evaluates the presence of unwanted radioactive contaminants (specifically $^{99}\text{Mo}$ breakthrough in $^{99m}\text{Tc}$ eluate). Because $^{99}\text{Mo}$ has a $66\text{-hour}$ half-life and emits beta particles, it adds substantial radiation dose without diagnostic value. Regulatory limit (NRC and USP):
     \begin{equation}
         \text{Breakthrough Ratio} \le 0.15\text{ kBq of }^{99}\text{Mo per } 1\text{ MBq of }^{99m}\text{Tc} \quad (0.15\,\mu\text{Ci } ^{99}\text{Mo}/\text{mCi } ^{99m}\text{Tc})
     \end{equation}
     Measured by placing the eluate vial in a thick lead shield inside a dose calibrator; the shield absorbs all $140\text{ keV}$ gamma rays of technetium while allowing energetic $740\text{--}780\text{ keV}$ photons of molybdenum to penetrate and be measured.
-    \item \textbf{Radiochemical Purity}: Evaluates whether the $^{99m}\text{Tc}$ atom is bound to the intended chemical ligand (e.g., MDP or sestamibi) rather than existing as unwanted chemical impurities (such as free pertechnetate, $^{99m}\text{TcO}_4^-$, or hydrolyzed reduced technetium, $\text{TcO}_2$). Tested using instant thin-layer chromatography (ITLC). Regulatory standard requires **$\ge 90\%\text{ to }95\%$ radiochemical purity**. Free pertechnetate manifests as unwanted physiological uptake in the thyroid, stomach, and salivary glands.
-    \item \textbf{Chemical Purity (Aluminum Breakthrough)}: Tests for chemical leakage of non-radioactive aluminum ions ($\text{Al}^{3+}$) from the alumina chromatography column. Measured using colorimetric indicator paper. Regulatory limit: **$<10\,\mu\text{g of Aluminum per mL of eluate}$**. Excess aluminum causes agglutination of red blood cells and colloidal precipitation, causing liver uptake on bone scans.
+    \item \textbf{Radiochemical purity}: When required for the product or preparation, assesses whether the radionuclide is in the intended chemical form (for example, checking for free pertechnetate or hydrolyzed reduced technetium). Testing method and acceptance limit are product-specific.
+    \item \textbf{Chemical purity}: Aluminum breakthrough from a generator may be assessed with a colorimetric test when required by product instructions or local procedure. Acceptance limits and testing frequency depend on the applicable standard and product.
 \end{enumerate}
 
 \subsection{Daily Gamma Camera Quality Control}
