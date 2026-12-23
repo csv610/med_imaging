@@ -1,56 +1,100 @@
 \chapter{Image Quality}
-
 \label{ch:image_quality}
 
-Diagnostic accuracy relies on the quality of the acquired image. An image must have sufficient detail, contrast, and clarity to allow a radiologist to differentiate subtle pathologies from normal tissues. This chapter defines the core parameters of image quality—spatial, contrast, and temporal resolution—and reviews the factors that degrade them.
+A useful medical image must show enough information to answer the clinical question. A sharp-looking image is not necessarily diagnostically accurate, and a grainy image may still be sufficient to identify an important problem. This chapter explains how image quality is measured, what can reduce it, and how imaging teams balance diagnostic information, safety and examination time.
 
+\section{Spatial, Contrast and Temporal Resolution}
+\subsection{Spatial Resolution}
+Spatial resolution is the ability to distinguish small structures that are close together. For example, mammography must reveal tiny calcium deposits, while MRI of a knee must distinguish cartilage from adjacent tissues. Resolution depends on the detector, focal spot, acquisition geometry, reconstruction method, voxel size and other modality-specific factors. Pixel size alone does not determine actual resolution.
 
-\section*{1. Core Parameters of Image Quality}
+Line pairs per millimetre (lp/mm) describe the ability to distinguish alternating light and dark lines. The modulation transfer function (MTF) describes how well an imaging system preserves contrast at different spatial frequencies. Mammography and conventional radiography generally provide finer spatial detail than clinical PET or SPECT, but there is no universal resolution value for an entire modality. Different scanners and protocols have different capabilities.
 
-\subsection*{Spatial Resolution}
-Spatial resolution is the ability of an imaging system to distinguish two high-contrast objects placed close together as separate entities. 
+\subsection{Contrast Resolution}
+Contrast resolution is the ability to distinguish structures whose measured signals differ only slightly. CT can distinguish many soft tissues by differences in X-ray attenuation. MRI can provide excellent soft-tissue contrast by selecting sequences sensitive to particular tissue properties. Neither is universally superior: the clinical task and acquisition settings determine which is most useful.
+
+Contrast-to-noise ratio (CNR) is one measure of how clearly a structure stands out from its surroundings. A simple definition is
+\[
+CNR=\frac{|S_1-S_2|}{\sigma},
+\]
+where $S_1$ and $S_2$ are mean signals from two regions and $\sigma$ is an appropriate estimate of noise. Definitions vary with the measurement method. A larger CNR generally helps distinguish those regions, but does not guarantee that every abnormality will be detected.
+
+\subsection{Temporal Resolution}
+Temporal resolution describes how well an examination distinguishes changes over time. Ultrasound can show heart valves moving in real time. Fluoroscopy shows movement during swallowing or catheter procedures. Cardiac CT uses rapid acquisition and timing relative to the heartbeat to reduce motion artifacts. Its effective temporal resolution depends on scanner design and reconstruction, not simply the time for one gantry rotation. Motion blur can still occur.
+
+\section{Noise and Signal-to-Noise Ratio}
+Noise is unwanted variation in an image, often appearing as graininess. Signal-to-noise ratio (SNR) compares useful signal with noise. In a simple uniform region,
+\[
+SNR=\frac{\overline{S}}{\sigma}.
+\]
+The precise definition depends on the imaging method; MRI magnitude images and reconstructed images may require more specialised noise measurements.
+
+In X-ray imaging and CT, random variation in the number of detected photons produces quantum noise. Under simplified photon-limited conditions, relative noise decreases approximately as $1/\sqrt{N}$, where $N$ is the number of detected photons. Increasing exposure can reduce noise, but increases radiation dose if other factors are unchanged. Efficient detectors, appropriate protocols and reconstruction methods can also improve useful image quality.
+
+In MRI, averaging repeated measurements can improve SNR at the cost of time. Larger voxels often improve SNR but reduce fine spatial detail. Ultrasound speckle is an interference pattern from scattered echoes, not simply electronic noise; it can both obscure and convey tissue information.
+
+\section{Detector Performance and Sampling}
+Detector efficiency influences how effectively incoming energy is converted into useful image information. Detective quantum efficiency (DQE) describes how well an X-ray detector preserves signal-to-noise performance as a function of spatial frequency under specified conditions. Noise power spectrum (NPS) describes how noise is distributed across spatial frequencies. Together with MTF, these measures help physicists assess imaging systems.
+
+Sampling describes how measurements are recorded at discrete positions or times. Insufficient sampling may produce aliasing, in which fine details or motion appear incorrectly. Slice thickness affects how much tissue contributes to each reconstructed slice. The partial-volume effect occurs when multiple tissues contribute to one voxel; a small abnormality may then become difficult to distinguish.
+
+\section{Common Artifacts}
+An artifact is an image feature that does not faithfully represent the anatomy or physiological process being examined. Some artifacts obscure abnormalities, others imitate disease, and some provide useful diagnostic clues.
+\begin{description}
+\item[Motion:] Breathing, heartbeat or movement may blur images or produce repeated outlines.
+\item[Geometric blur:] The finite X-ray focal spot and imaging geometry affect sharpness. Positioning the relevant anatomy closer to the detector can reduce magnification and blur.
+\item[CT beam hardening:] Different X-ray energies are attenuated differently, potentially producing dark bands or streaks.
+\item[Metal artifacts:] Dental fillings, joint replacements and other metal objects can produce CT streaks or MRI signal loss and distortion.
+\item[MRI chemical shift and aliasing:] Differences in resonance frequency between fat and water, or inadequate spatial sampling, can displace or overlap signals.
+\item[Ultrasound shadowing and reverberation:] Strong attenuation or repeated echoes can obscure or duplicate structures. Shadowing behind a stone can also help identify it.
+\item[PET and SPECT artifacts:] Motion, attenuation correction errors, limited resolution and misalignment with CT can alter apparent tracer uptake.
+\end{description}
+
+\section{Quality Considerations by Modality}
+\begin{description}
+\item[Radiography and mammography:] Positioning, exposure, scatter, detector performance and motion affect visibility. Breast compression reduces overlap and motion but does not eliminate all limitations.
+\item[CT:] Slice thickness, reconstruction settings, patient size, motion and radiation exposure influence diagnostic performance. Lung and bone images may require different reconstruction settings from soft-tissue images.
+\item[MRI:] Coil selection, field uniformity, sequence choice, motion and voxel size influence signal and detail. A sequence that shows one abnormality well may show another poorly.
+\item[Ultrasound:] Probe frequency, depth, focus, acoustic access and operator technique influence quality. Gas and bone can limit visibility.
+\item[PET and SPECT:] Tracer choice, uptake time, detected counts, patient movement and reconstruction affect quality. Small lesions may be underestimated because of partial-volume effects.
+\end{description}
+
+\section{Balancing Quality, Safety and Time}
+The aim is sufficient diagnostic quality for the particular clinical question, not the sharpest possible image. Radiation examinations should be justified and optimised. The ALARA principle means keeping exposure as low as reasonably achievable while obtaining the information needed. Dose should not be reduced so far that an important diagnosis becomes unreliable.
+
+Modern reconstruction, appropriate positioning, collimation, detector improvements and protocol selection may improve quality without increasing exposure. MRI has no ionising radiation but involves other safety limits, including radiofrequency heating and acoustic noise. Longer scans may improve some measurements but increase discomfort and motion. Ultrasound also requires appropriate exposure settings and examination duration.
+
+\section{Quality Assurance and Quality Control}
+Imaging facilities use quality assurance programmes to maintain reliable and safe examinations. Quality control includes periodic equipment testing, calibration and review of image performance. A phantom is a test object with known physical properties that allows staff to measure scanner performance without exposing a patient solely for testing.
+
+Tests may assess uniformity, resolution, noise, geometric accuracy, detector defects and radiation output. Medical physicists, technologists and radiologists contribute to these programmes. Clinical review also considers whether images answer the intended question, whether repeat examinations are necessary, and whether protocols should be improved. A successful equipment test does not guarantee that every individual examination is diagnostic.
+
+\section{Artificial Intelligence and Image Enhancement}
+AI and other computational methods can reduce apparent noise, accelerate reconstruction or improve selected image characteristics. However, a smoother or sharper image is not necessarily more accurate. Algorithms may suppress subtle findings, alter texture or introduce misleading structures. Performance must be evaluated for the intended scanner, patient population and clinical task. AI-generated detail should not be assumed to represent measured anatomy.
+
+\section{What Patients Can Do}
+Follow the preparation instructions for your particular examination. Tell the imaging team about pain, difficulty holding your breath, claustrophobia, implanted devices and possible pregnancy. Do not independently stop medicines or fast unless instructed. If you cannot remain still, tell staff so they can consider positioning aids, breaks or alternative protocols. Bring previous relevant images when available.
+
+Sometimes an image must be repeated because of motion, positioning, equipment problems or inadequate coverage. A repeat may also be requested to clarify a suspected finding or obtain a different view. This does not automatically mean the first examination was performed incorrectly. Ask why a repeat is needed, particularly if it involves additional radiation.
+
+\section{Why Good Images Can Still Miss Disease}
+Diagnostic accuracy depends on more than image quality. Disease may be too small, too early, outside the scanned region, or poorly detected by the selected technique. Normal variations can resemble disease. Interpretation and clinical context also matter. A normal scan cannot exclude every condition, and an abnormal scan does not necessarily establish a diagnosis.
+
+\section{Frequently Asked Questions}
+\begin{description}
+\item[Is a higher-resolution scan always better?] No. The best examination depends on the question, safety and the type of tissue or function being studied.
+\item[Does a grainy image mean the scan failed?] Not necessarily. It may still contain sufficient diagnostic information.
+\item[Why are some scans repeated?] Additional views or a repeat acquisition may clarify a finding or overcome motion or other limitations.
+\item[Can image enhancement recover missing information?] Not reliably. Processing cannot guarantee recovery of information that was never measured.
+\item[Can I judge a scan from a screenshot?] A screenshot usually lacks the full dataset, display options and clinical context needed for interpretation.
+\end{description}
+
+\section{Further Reading}
 \begin{itemize}
-    \item \textbf{Measurement}: Quantified in line pairs per millimeter (lp/mm) or by the \textbf{Modulation Transfer Function (MTF)}.
-    \item \textbf{Modality Comparison}: Mammography and planar X-ray have the highest spatial resolution ($\approx 15$ lp/mm), while Nuclear Medicine (PET/SPECT) has the lowest ($\approx 0.1$ lp/mm).
-    \item \textbf{Limiting Factors}: Pixel size in digital detectors, focal spot size in X-ray tubes, and reconstruction slice thickness.
+\item International Atomic Energy Agency. \textit{Diagnostic Radiology Physics: A Handbook for Teachers and Students}.
+\item International Atomic Energy Agency. \textit{Nuclear Medicine Physics: A Handbook for Teachers and Students}.
+\item Bushberg JT and colleagues. \textit{The Essential Physics of Medical Imaging}.
+\item IAEA Radiation Protection of Patients: \url{https://www.iaea.org/resources/rpop}
+\item RadiologyInfo: \url{https://www.radiologyinfo.org/en}
 \end{itemize}
-
-\subsection*{Contrast Resolution}
-Contrast resolution is the ability to distinguish subtle differences in soft tissue density or signal intensity, even if the structures are adjacent.
-\begin{itemize}
-    \item \textbf{Modality Comparison}: MRI has the highest contrast resolution, followed by CT. Planar X-ray has poor contrast resolution because all overlapping soft tissues are projected onto a single 2D plane.
-    \item \textbf{Measurement}: Described by the \textbf{Contrast-to-Noise Ratio (CNR)}.
-\end{itemize}
-
-\subsection*{Temporal Resolution}
-Temporal resolution is the ability to capture motion or rapid physiological changes without motion blur.
-\begin{itemize}
-    \item \textbf{Modality Comparison}: Ultrasound has excellent temporal resolution, displaying real-time movement (up to 100 frames/second). Cardiac CT utilizes rapid gantry rotation times ($< 250$ ms) and ECG-gating to image the beating heart without blur.
-    \item \textbf{Limiting Factors}: Scanner acquisition speed and detector response times.
-\end{itemize}
-
-
-\section*{2. Noise: The Signal-to-Noise Ratio (SNR)}
-Image noise is the random, unwanted variation in pixel values that degrades image clarity, appearing as a "grainy" or "sandy" texture (mottle):
-
-\begin{itemize}
-    \item \textbf{Quantum Mottle}: The most common source of noise in X-ray and CT. It is caused by an insufficient number of X-ray photons reaching the detector. If the dose (photon count) is too low, the image will appear highly grainy, obscuring subtle structures.
-    \item \textbf{Overcoming Noise}: In X-ray/CT, noise is reduced by increasing the tube current-time product (mAs) or using iterative reconstruction. In MRI, noise is reduced by increasing the number of excitations (NEX) or utilizing larger voxel volumes, though this increases scan time or reduces spatial resolution.
-\end{itemize}
-
-
-\section*{3. Factors Degrading Image Quality}
-\begin{itemize}
-    \item \textbf{Geometric Blurring (Penumbra)}: Caused by the finite size of the X-ray tube focal spot. It is minimized by keeping the patient as close to the detector as possible (minimizing object-to-detector distance).
-    \item \textbf{Patient Motion}: Blurs anatomical boundaries. Minimized via patient coaching, physical immobilization, rapid acquisition sequences, or motion-correction algorithms.
-    \item \textbf{Artifacts}: Systemic distortions (e.g. beam hardening in CT, chemical shift or metallic susceptibility in MRI, reverberation in ultrasound) that can mimic or obscure pathology.
-\end{itemize}
-
-
-\section*{4. The Imaging Triad: Quality vs. Safety vs. Time}
-Every imaging acquisition requires balancing three competing factors:
-1. \textbf{Diagnostic Quality}: Achieving high spatial and contrast resolution.
-2. \textbf{Patient Safety / Dose}: In ionizing modalities (CT/X-ray), increasing image quality (lower noise) requires increasing the radiation dose, which must be balanced against the \textbf{ALARA (As Low As Reasonably Achievable)} safety principle.
-3. \textbf{Acquisition Time}: In MRI, higher resolution or SNR requires longer scan times, which increases the likelihood of patient motion artifacts and reduces scanner throughput.
 
 \clearpage
