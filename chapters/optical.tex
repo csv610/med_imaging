@@ -47,8 +47,8 @@ Second-harmonic generation imaging & Nonlinear frequency conversion & Collagen a
 
 Optical imaging should be treated as a family of distinct modalities, rather than as a single technique. The catalogue includes ophthalmic imaging, endoscopy, dermatology, digital pathology, and other optical methods. Some findings are nonspecific, and several applications remain investigational.
 
-\section{Optical coherence tomography: technical foundations}
-\section{Introduction and Foundational Optical Physics}
+\section{Optical Coherence Tomography: Technical Foundations}
+\subsection{Introduction and Foundational Optical Physics}
 
 Microscopic diagnostic examination of biological tissue has historically required physical biopsy, histological sectioning, chemical staining, and light microscopy. While providing cellular-level resolution, excisional biopsy damages tissue architecture, introduces fixation artifacts, and cannot be executed in delicate, non-regenerative structures such as the human neurosensory retina or coronary arterial wall. Optical Coherence Tomography (OCT) overcomes these barriers by enabling noninvasive, \textit{in vivo} optical biopsy—rendering high-resolution, cross-sectional tomographic images of tissue architecture in real time.
 
@@ -119,19 +119,19 @@ For a broadband source with a Gaussian power spectral density $S(k)$, the cross-
 where $k_0 = 2\pi / \lambda_0$ is the central wavenumber and $l_c$ is the coherence length of the light source.
 
 \begin{notebox}[The Coherence Gate]
-Interference fringes are generated \textbf{if and only if} the optical path length of the sample arm matches the optical path length of the reference arm to within the source coherence length:
+Interference is strongest when the optical path length of the sample arm matches that of the reference arm within the source coherence length. This coherence gate provides depth selectivity:
 \begin{equation}
     |\Delta L| = |L_r - n \cdot z| \le l_c
 \end{equation}
-Photons scattered multiple times within tissue experience random optical path delays that fall outside this narrow coherence window; consequently, they fail to generate coherent interference and contribute only to diffuse, non-interferometric background noise. The coherence gate acts as a coherence filter, isolating singly backscattered ballistic photons from multiple-scattering noise.
+Many multiply scattered photons have path lengths and directions that reduce their contribution to the coherent signal, but they are not categorically excluded. Coherence gating improves depth localization and reduces some multiply scattered background; OCT images can still contain speckle and other noise.
 \end{notebox}
 
 \subsection{Decoupling of Axial and Transverse Spatial Resolution}
 
-A central physical property of OCT is that its \textbf{axial resolution is completely decoupled from its lateral (transverse) resolution}. In conventional light microscopy, both axial and lateral resolution are simultaneously governed by the numerical aperture ($\text{NA}$) of the objective lens, forcing a trade-off between resolution and depth of field. In OCT, axial and lateral resolutions are controlled by independent physical parameters.
+OCT axial and lateral resolution are governed primarily by different parameters. Axial resolution depends on source bandwidth and center wavelength, while lateral resolution depends on focusing optics and numerical aperture; system design and aberrations can couple their practical performance.
 
 \subsubsection{Axial Resolution ($\Delta z$)}
-The axial (depth) resolution is determined solely by the coherence length $l_c$ of the broadband optical source. For a source possessing a Gaussian spectral emission profile centered at wavelength $\lambda_0$ with full-width at half-maximum (FWHM) spectral bandwidth $\Delta\lambda$:
+For a broadband source with a Gaussian spectral profile centered at wavelength $\lambda_0$ and full-width at half-maximum (FWHM) bandwidth $\Delta\lambda$, axial resolution in tissue depends primarily on the coherence length $l_c$ and refractive index $n$:
 \begin{equation}
     \Delta z = \frac{l_c}{2} = \frac{2 \ln 2}{\pi} \cdot \frac{\lambda_0^2}{n \cdot \Delta\lambda} \approx 0.44 \cdot \frac{\lambda_0^2}{n \cdot \Delta\lambda}
 \end{equation}
@@ -139,7 +139,7 @@ where $n$ is the tissue refractive index.
 
 \begin{itemize}[leftmargin=*]
     \item To achieve ultra-high axial resolution ($\Delta z < 2\text{--}3\,\mu\text{m}$), one must maximize the spectral bandwidth $\Delta\lambda$ and/or minimize the center wavelength $\lambda_0$.
-    \item Axial resolution is \textbf{entirely independent} of the beam focusing objective, pupil diameter, or distance to the target tissue.
+    \item Axial resolution is set primarily by source bandwidth and wavelength, while focusing optics determine lateral resolution and affect the usable depth of focus.
 \end{itemize}
 
 \subsubsection{Transverse Resolution ($\Delta x$)}
@@ -253,15 +253,15 @@ Swept-Source OCT represents the contemporary frontier of high-speed ophthalmic a
 \subsection{Functional and Contrast-Free Imaging Extensions}
 
 \subsubsection{Optical Coherence Tomography Angiography (OCTA)}
-OCTA generates high-resolution, depth-resolved angiographic maps of blood perfusion without intravenous dye injection (e.g., sodium fluorescein or indocyanine green).
+OCTA generates depth-resolved maps of motion contrast associated with blood flow without intravenous dye. It complements dye angiography but does not show leakage or transit time; slow flow, motion, projection, and segmentation artifacts can affect interpretation.
 \begin{itemize}[leftmargin=*]
     \item \textbf{Decorrelation Principle:} Stationary retinal neurosensory tissues generate static interference fringe patterns between consecutive B-scans acquired at the exact same transverse position. Moving red blood cells inside capillaries continuously alter optical phase and amplitude, producing dynamic temporal fluctuations.
-    \item \textbf{Motion Algorithms:} Algorithms such as the \textbf{Split-Spectrum Amplitude-Decorrelation Angiography (SSADA)} split the spectral interferogram into multiple narrow sub-bands to minimize axial bulk eye motion artifacts while isolating transverse erythrocyte motion decorrelation.
-    \item \textbf{Depth-Resolved Plexus Segmentation:} Unlike dye angiography, which produces a flat, two-dimensional overlapping silhouette of all vascular planes, OCTA precisely resolves distinct anatomical vascular layers:
+    \item \textbf{Motion Algorithms:} Algorithms such as \textbf{Split-Spectrum Amplitude-Decorrelation Angiography (SSADA)} use split-spectrum amplitude decorrelation to generate flow contrast and reduce sensitivity to some bulk-motion artifacts. Flow estimates remain subject to motion, projection, and segmentation artifacts.
+    \item \textbf{Depth-Resolved Plexus Segmentation:} OCTA can display flow-related signals in segmented retinal and choroidal slabs, providing depth information that complements en face dye angiography. Segmentation and flow detection are imperfect and may require review of the structural B-scans:
     \begin{enumerate}
         \item \textit{Superficial Capillary Plexus (SCP):} Located within the nerve fiber layer and ganglion cell layer.
         \item \textit{Deep Capillary Plexus (DCP):} Straddling the inner nuclear layer and outer plexiform layer.
-        \item \textit{Outer Retina Avascular Zone (FAZ):} Normally devoid of blood vessels; pathologically breached in choroidal/macular neovascularization.
+        \item \textit{Foveal Avascular Zone (FAZ):} The central retinal region normally lacking capillaries; it is an anatomic area, not a vascular plexus. Neovascular flow near or within it requires interpretation with structural OCT and clinical findings.
         \item \textit{Choriocapillaris:} Dense monocellular capillary meshwork underlying Bruch's membrane.
     \end{enumerate}
 \end{itemize}
@@ -308,14 +308,14 @@ OCT images are spatial maps of the local backscattering coefficient $\mu_b(x, y,
 
 \subsection{Histological-Tomographic Correlation of the Human Retina}
 
-Clinical retinal OCT delivers microscopic sectioning that correlates with histological anatomy. Modern SD-OCT and SS-OCT systems distinguish all ten anatomical retinal layers, alongside choroidal subdivisions.
+Clinical retinal OCT delivers microscopic sectioning that correlates with histological anatomy. OCT depicts retinal layer boundaries and reflectivity bands, although visibility and automated segmentation vary with device and pathology. The conventional histological description has ten retinal layers; the table below lists additional OCT bands separately.
 
 \begin{figure}[htbp]
 \centering
 \small
 \begin{tabular}{cllp{7.2cm}}
 \toprule
-\textbf{Layer} & \textbf{Retinal Anatomical Layer} & \textbf{Reflectivity} & \textbf{Histological Component \& Clinical Sign} \\
+\textbf{No.} & \textbf{Retinal Layer or OCT Landmark} & \textbf{Reflectivity} & \textbf{Histological Component \& Clinical Sign} \\
 \midrule
 1 & Internal Limiting Membrane (ILM) & Hyper-reflective & Boundary between vitreous cortex and footplates of Müller glial cells; site of epiretinal membranes. \\
 2 & Retinal Nerve Fiber Layer (RNFL) & Strongly Hyper & Unmyelinated axons of retinal ganglion cells coursing to the optic disc; thins early in glaucoma. \\
@@ -325,7 +325,7 @@ Clinical retinal OCT delivers microscopic sectioning that correlates with histol
 6 & Outer Plexiform Layer (OPL) & Hyper-reflective & Synaptic arborizations between photoreceptors and bipolar/horizontal cells (Henle's fiber layer). \\
 7 & Outer Nuclear Layer (ONL) & Hypo-reflective & Cell bodies and nuclei of rod and cone photoreceptors; thins in geographic atrophy and degenerations. \\
 8 & External Limiting Membrane (ELM) & Thin Hyper line & Intercellular junctions (zonulae adherentes) between Müller cells and photoreceptor inner segments. \\
-9 & Ellipsoid Zone (EZ / IS/OS) & Distinct Hyper line & High concentration of mitochondria in photoreceptor inner segment ellipsoids; \textbf{direct biomarker of visual acuity}. \\
+9 & Ellipsoid Zone (EZ / IS/OS) & Distinct Hyper line & Reflectivity associated with photoreceptor inner segment ellipsoids; disruption is associated with reduced visual function in several retinal diseases. \\
 10 & Interdigitation Zone (IZ) & Fine Hyper line & Contact zone between photoreceptor outer segment tips and apical microvilli of the RPE. \\
 11 & RPE / Bruch's Membrane Complex & Broad, Dense Hyper & Melanin-rich retinal pigment epithelium monocellular layer anchored to Bruch's collagenous lamina. \\
 \midrule
@@ -335,7 +335,7 @@ Clinical retinal OCT delivers microscopic sectioning that correlates with histol
 -- & Choroidal-Scleral Interface & Hyper boundary & Outermost boundary of the choroid; marks posterior margin for choroidal thickness measurement. \\
 \bottomrule
 \end{tabular}
-\caption{Ten-layer histological correlation of the human retina on modern clinical OCT.}
+\caption{Retinal layers and additional OCT landmarks on clinical retinal scans.}
 \label{oct_tab:retinal_layers}
 \end{figure}
 
@@ -363,9 +363,9 @@ OCT differentiates non-neovascular (dry) AMD from neovascular (wet) AMD:
 \end{itemize}
 
 \begin{notebox}[Fluid Compartmentalization in Anti-VEGF Therapy]
-OCT precisely categorizes pathological fluid into three compartments:
+OCT can show fluid-like spaces in several compartments; their cause and significance depend on the clinical context:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Intraretinal Fluid (IRF):} Round or oval cystoid spaces within the neurosensory retina (predominantly INL and OPL). IRF signifies active cellular stress and capillary leakage; it is associated with poor visual prognosis and mandates prompt anti-VEGF injection.
+    \item \textbf{Intraretinal Fluid (IRF):} Round or oval cystoid spaces within the neurosensory retina (often in the INL and OPL). IRF can have several causes and may be associated with visual prognosis; treatment depends on the underlying diagnosis and clinical findings.
     \item \textbf{Subretinal Fluid (SRF):} Fluid accumulation between the neurosensory retina (photoreceptors) and the RPE monolayer. While indicating disease activity, low levels of residual SRF are often tolerated in treat-and-extend regimens without immediate vision loss.
     \item \textbf{Sub-RPE Fluid:} Serous elevation of the RPE band. Reflects underlying hydrostatic pressure from choroidal neovascular beds.
 \end{enumerate}
@@ -376,7 +376,7 @@ DME is the leading cause of moderate-to-severe visual impairment in working-age 
 \begin{itemize}[leftmargin=*]
     \item \textbf{Cystoid Macular Edema (CME):} Hypo-reflective intraretinal fluid cavities bounded by thin, stretched Müller cell septae.
     \item \textbf{Diffuse Retinal Thickening:} Sponge-like low-reflective thickening of the inner retina caused by diffuse capillary breakdown.
-    \item \textbf{Disorganization of Retinal Inner Layers (DRIL):} Loss of clear boundaries between the GCL-IPL, INL, and OPL complex. The presence of DRIL extending across $\ge 50\%$ of the central $1\,\text{mm}$ macula correlates with irreversible visual acuity decline.
+    \item \textbf{Disorganization of Retinal Inner Layers (DRIL):} Reduced visibility of boundaries between the GCL-IPL, INL, and OPL complex. DRIL extent has been associated with visual outcomes in some retinal diseases and should be interpreted with other findings.
     \item \textbf{Hyper-reflective Foci (HRF):} Punctate, non-shadowing, hyper-reflective dots ($< 30\,\mu\text{m}$) scattered across retinal layers, representing activated, lipid-laden microglial cells reflecting local neuroinflammation.
 \end{itemize}
 
@@ -421,7 +421,7 @@ Utilizing longer wavelengths ($1310\,\text{nm}$) for deep scleral and corneal pe
 
 \subsection{Cardiology: Intravascular OCT (IV-OCT)}
 
-With an axial resolution of $10\text{--}15\,\mu\text{m}$, IV-OCT surpasses intravascular ultrasound (IVUS, axial resolution $100\text{--}150\,\mu\text{m}$) by a factor of ten, enabling \textit{in vivo} microscopic characterization of coronary plaque vulnerability and optimization of Percutaneous Coronary Intervention (PCI).
+IV-OCT generally provides finer axial resolution than IVUS, enabling detailed assessment of coronary lumen, stent, and plaque features. Resolution varies by system, and imaging findings are interpreted with angiography, physiology, and clinical context.
 
 \begin{figure}[htbp]
 \centering
@@ -430,7 +430,7 @@ With an axial resolution of $10\text{--}15\,\mu\text{m}$, IV-OCT surpasses intra
 \toprule
 \textbf{Coronary Pathology} & \textbf{IV-OCT Tomographic Signature} & \textbf{Pathophysiological Significance} \\
 \midrule
-\textbf{Calcified Nodule} & Well-demarcated, signal-poor region with sharply defined low-scattering boundaries projecting into the lumen. & Significant barrier to stent expansion; mandates plaque modification (rotational atherectomy or intravascular lithotripsy). \\
+\textbf{Calcified Nodule} & Well-demarcated, signal-poor region with sharply defined low-scattering boundaries projecting into the lumen. & May be associated with impaired stent expansion; treatment planning depends on lesion anatomy and the full procedural context. \\
 \addlinespace
 \textbf{Plaque Erosion} & Intraluminal thrombus overlying an intact fibrous cap with preserved vessel wall architecture; absence of trans-cap rupture. & Responsible for $25\text{--}30\%$ of acute coronary syndromes; often managed conservatively without stenting. \\
 \addlinespace
@@ -438,7 +438,7 @@ With an axial resolution of $10\text{--}15\,\mu\text{m}$, IV-OCT surpasses intra
 \addlinespace
 \textbf{Stent Strut Malapposition} & Clear distance between the posterior surface of a metallic stent strut and the intimal luminal wall exceeding strut thickness. & Predisposes to delayed endothelialization, stent thrombosis, and turbulent flow eddies. \\
 \addlinespace
-\textbf{Thin-Cap Fibroatheroma (TCFA)} & Attenuation-rich, diffuse, signal-poor lipid core covered by a thin, hyper-reflective fibrous cap ($< 65\,\mu\text{m}$). & The defining biomarker of the ``vulnerable plaque''; high risk for spontaneous fibrous cap rupture and acute myocardial infarction. \\
+\textbf{Thin-Cap Fibroatheroma (TCFA)} & Attenuation-rich, diffuse, signal-poor lipid core covered by a thin, hyper-reflective fibrous cap ($< 65\,\mu\text{m}$). & A plaque feature associated with vulnerability in pathology studies; OCT findings alone do not establish an individual lesion's future event risk or mandate intervention. \\
 \bottomrule
 \end{tabular}
 \caption{Intravascular OCT diagnostic criteria in interventional cardiology.}
@@ -449,7 +449,7 @@ With an axial resolution of $10\text{--}15\,\mu\text{m}$, IV-OCT surpasses intra
 
 \subsection{Standardized Seven-Step Retinal OCT Interpretation Protocol}
 
-To ensure complete diagnostic accuracy, clinicians should execute a structured, step-by-step review of volumetric retinal tomograms:
+A structured review can help clinicians assess retinal OCT scans systematically; it does not by itself ensure diagnostic accuracy:
 
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Step 1: Signal Quality and Alignment Verification:} Verify overall Signal Quality Score (e.g., Quality Index $\ge 7/10$). Confirm scan centration directly over the foveola and verify absence of blink cut-offs or truncation artifacts.
@@ -463,7 +463,7 @@ To ensure complete diagnostic accuracy, clinicians should execute a structured, 
         \item Interdigitation Zone (IZ)
         \item RPE / Bruch's Membrane Complex
     \end{itemize}
-    Focal disruption of the EZ line serves as a validated anatomical predictor of irreversible visual acuity loss.
+    Focal EZ disruption is associated with visual function in several diseases, but prognosis depends on the cause, extent, duration, and other clinical findings.
     \item \textbf{Step 6: Subretinal Space and RPE Contour Assessment:} Examine the potential space between photoreceptor outer segments and the RPE. Detect subretinal fluid (SRF), subretinal hyper-reflective material (SHRM), and pigment epithelial detachments (drusenoid, serous, or fibrovascular PEDs).
     \item \textbf{Step 7: Choroid and Scleral Junction Evaluation:} In enhanced-depth imaging (EDI-OCT) or SS-OCT scans, measure subfoveal choroidal thickness (normal: $250\text{--}350\,\mu\text{m}$). Identify choroidal thinning (high myopia, geographic atrophy) or pathological thickening ($> 400\,\mu\text{m}$, pachychoroid spectrum disease, central serous chorioretinopathy).
 \end{enumerate}
@@ -499,15 +499,10 @@ Unlike diagnostic X-ray or CT imaging, OCT utilizes non-ionizing near-infrared o
 
 \subsection{Laser Safety Classifications and Regulatory Exposure Limits}
 
-Clinical ophthalmic OCT devices are classified as \textbf{Class 1 Laser Systems} under the international \textbf{IEC 60825-1} and American National Standards Institute (\textbf{ANSI Z136.1}) laser safety standards. This classification guarantees that optical emission is safe under all normal operating conditions without protective eyewear.
+Ocular light safety is assessed for each instrument and intended use under applicable ophthalmic-instrument and laser-safety standards. Classification and exposure limits depend on wavelength, spectral bandwidth, exposure duration, beam geometry, and repeated use; a single power or retinal-temperature limit cannot describe all OCT systems.
 
-\begin{notebox}[Maximum Permissible Exposure (MPE) Regulations]
-Retinal optical exposure during diagnostic ophthalmic scanning must comply with ISO 15004-2 (Ophthalmic instruments—Fundamental requirements and test methods: Part 2: Light hazard protection).
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Corneal Power Limits:} Total continuous optical beam power delivered through the pupil to the retina is constrained to $\le 1.0\text{--}2.0\,\text{mW}$ for $840\,\text{nm}$ sources, and $\le 5.0\text{--}10.0\,\text{mW}$ for $1050\,\text{nm}$ swept sources.
-    \item \textbf{Thermal Retinal Hazard:} Because near-infrared light ($780\text{--}1400\,\text{nm}$) is transmitted through the ocular media and focused by the cornea and lens directly onto the absorbing melanin of the RPE, the local temperature increase within the retina must remain strictly below $\Delta T < 1.0^\circ\text{C}$ to prevent thermal denaturation of cellular proteins.
-    \item \textbf{Scan Fail-Safe Mechanisms:} Modern clinical instruments incorporate automated galvanometer interlocks. If scanning mirrors cease oscillating, the laser output is automatically extinguished within milliseconds, preventing stationary focal beam dwell injury.
-\end{itemize}
+\begin{notebox}[Ophthalmic Optical Safety]
+Diagnostic optical radiation is non-ionizing, but exposure limits must still be assessed. ISO 15004-2:2024 specifies requirements and test methods for optical radiation hazards from ophthalmic instruments. Device compliance and user precautions follow the instrument's labeling and applicable local requirements. Do not assume that all OCT devices share the same laser class, emission limit, or fail-safe design.
 \end{notebox}
 
 \section{Comparative Modality Analysis}
@@ -543,7 +538,7 @@ Selecting the optimal diagnostic imaging technique requires evaluating spatial r
 
 \section{Summary, Emerging Horizons, and Future Directions}
 
-Optical Coherence Tomography has evolved from a laboratory interferometer into a premier clinical modality performing over thirty million diagnostic examinations worldwide each year.
+OCT has become an established clinical imaging modality, particularly in ophthalmology and intravascular cardiology.
 
 \begin{figure}[htbp]
 \centering
@@ -961,10 +956,10 @@ Although fundus photography is noninvasive, delivering concentrated optical radi
 \end{enumerate}
 
 \begin{notebox}[International Optical Safety Standards (ISO 15004-2)]
-All clinical fundus cameras and scanning laser ophthalmoscopes must comply with the international standard \textbf{ISO 15004-2} (Ophthalmic instruments—Fundamental requirements and test methods: Part 2: Light hazard protection).
+Ophthalmic fundus cameras and scanning laser instruments are assessed under applicable light-safety requirements, including \textbf{ISO 15004-2:2024}. Device grouping and exposure limits are instrument-specific.
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Group 1 vs. Group 2 Instruments:} Group 1 devices present no optical radiation hazard under any operating condition. Fundus cameras and cSLO systems equipped with bright xenon flash lamps are classified as \textbf{Group 2 devices}, requiring manufacturer limits on maximum integrated optical power.
-    \item \textbf{Cumulative Flash Guidance:} Clinicians should minimize the number of high-intensity flashes delivered to a single eye during a single session, avoiding rapid repetitive flash bursts to prevent exceeding maximum permissible exposure (MPE) thresholds.
+    \item \textbf{Instrument Groups:} ISO group classification is based on measured emission and intended use. It should be taken from the device documentation rather than inferred from the camera type or light source.
+    \item \textbf{Exposure Guidance:} Follow the instrument instructions and exposure limits for repeated examinations; the permissible exposure depends on wavelength, duration, and cumulative use.
 \end{itemize}
 \end{notebox}
 
@@ -1001,10 +996,10 @@ Fundus photography has become a key application domain for medical artificial in
 
 \subsection{Deep Learning and Autonomous Telemedicine Screening}
 
-Because fundus cameras generate standardized, noninvasive 2D digital arrays, deep convolutional neural networks (CNNs) have achieved diagnostic performance matching or exceeding board-certified retinal specialists:
+AI systems for retinal image screening have shown useful performance in specific validated settings. Performance depends on the disease target, camera, image quality, population, and study design; it should not be generalized across systems or equated with a full specialist examination:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Autonomous Diabetic Retinopathy Detection:} Systems such as \textbf{IDx-DR} (the first autonomous AI diagnostic system cleared by the US FDA) and the \textbf{Google Health DR Algorithm} analyze two-field fundus photographs (macula-centered and disc-centered). The networks detect microaneurysms, hemorrhages, and exudates, autonomously issuing clinical referrals for more-than-mild diabetic retinopathy ($\text{sensitivity} > 87\text{--}92\%$, $\text{specificity} > 90\text{--}95\%$) without requiring on-site physician interpretation.
-    \item \textbf{Oculomics (Systemic Biomarker Discovery):} Deep learning architectures trained on large cohorts (e.g., UK Biobank) extract systemic biomarkers directly from retinal photographs, including cardiovascular risk factors (blood pressure, coronary artery calcium score, smoking status, biological age) and neurodegenerative risk indicators (Alzheimer's disease and Parkinson's disease).
+    \item \textbf{Autonomous Diabetic Retinopathy Screening:} FDA-authorized systems such as IDx-DR are intended for defined patient populations, cameras, and screening endpoints. Their outputs support referral decisions and do not replace comprehensive eye-care assessment; performance estimates should be reported with the device, study population, and validation protocol. Research algorithms, including Google's published work, should not be presented as cleared clinical systems without evidence.
+    \item \textbf{Oculomics (Systemic Biomarker Research):} Retinal-image models have been studied for associations with cardiovascular and neurological risk markers. These are research findings and are not established as standalone diagnostic tests for those conditions.
 \end{itemize}
 
 \subsection{Emerging Technological Innovations}
@@ -1038,7 +1033,7 @@ Because fundus cameras generate standardized, noninvasive 2D digital arrays, dee
 \bibitem{fundus_saine2009} Saine, P. J., \& Tyler, M. E. (2009). \textit{Ophthalmic Photography: Retinal Photography, Angiography, and Electronic Imaging} (2nd ed.). Butterworth-Heinemann.
 \bibitem{fundus_abramoff2018} Abràmoff, M. D., Lavin, P. T., Birch, M., Shah, N., \& Folk, J. C. (2018). Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy in primary care offices. \textit{npj Digital Medicine}, 1(1), 39.
 \bibitem{fundus_poplin2018} Poplin, R., Varadarajan, A. V., Blumer, K., Liu, Y., McConnell, M. V., Favaro, G., ... \& Webster, D. R. (2018). Prediction of cardiovascular risk factors from retinal fundus photographs via deep learning. \textit{Nature Biomedical Engineering}, 2(3), 158--164.
-\bibitem{fundus_iso15004} International Organization for Standardization. (2007). \textit{Ophthalmic instruments—Fundamental requirements and test methods—Part 2: Light hazard protection} (ISO 15004-2:2007). ISO.
+\bibitem{fundus_iso15004} International Organization for Standardization. (2024). \textit{Ophthalmic instruments—Fundamental requirements and test methods—Part 2: Light hazard protection} (ISO 15004-2:2024). ISO.
 \end{thebibliography}
 
 
