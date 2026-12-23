@@ -36,8 +36,8 @@ The catalogue includes established, supplementary, and investigational applicati
 \section{Introduction and the Hybrid Imaging Paradigm}
 For the first century following Wilhelm Conrad Röntgen's discovery of X-rays in 1895, diagnostic medical imaging was conceptually divided into two isolated paradigms:
 \begin{enumerate}[leftmargin=2em]
-    \item \textbf{Structural (Anatomical) Modalities:} Modalities such as projection radiography, Computed Tomography (CT), and structural Magnetic Resonance Imaging (MRI) measure physical tissue properties---X-ray linear attenuation coefficients ($\mu$), proton density, and nuclear spin relaxation times ($T_1, T_2, T_2^*$). These modalities provide sub-millimeter spatial resolution and anatomical detail, but they detect disease only after pathological processes have induced macroscopic structural alterations, such as organ enlargement, tissue density shifts, or architectural distortion.
-    \item \textbf{Functional (Molecular) Modalities:} Nuclear medicine techniques (planar scintigraphy, SPECT, and PET) detect picomolar to nanomolar tracer concentrations ($10^{-12}$ to $10^{-9}\text{ mol/L}$). These modalities evaluate cellular pathways---such as hexokinase-mediated glucose uptake, somatostatin receptor density, dopaminergic neurotransmission, and osteoblastic activity. However, emission tomography suffers from low spatial resolution ($4\text{--}10\text{ mm}$), high noise, and an absence of anatomical landmarks.
+    \item \textbf{Structural (Anatomical) Modalities:} Modalities such as projection radiography, Computed Tomography (CT), and structural Magnetic Resonance Imaging (MRI) measure physical tissue properties---X-ray linear attenuation coefficients ($\mu$), proton density, and nuclear spin relaxation times ($T_1, T_2, T_2^*$). Spatial resolution varies by modality and protocol. Structural changes can reveal disease, while some functional or molecular abnormalities may precede visible anatomical change.
+    \item \textbf{Functional (Molecular) Modalities:} Nuclear medicine techniques (planar scintigraphy, SPECT, and PET) use radiotracers to evaluate processes such as glucose metabolism, receptor expression, dopaminergic neurotransmission, and osteoblastic activity. Their spatial resolution, sensitivity, and anatomical detail depend on modality, tracer, scanner, and protocol; hybrid imaging can provide complementary anatomical context.
 \end{enumerate}
 
 \subsection{The Failure of Software-Based Post-Hoc Image Fusion}
@@ -54,12 +54,12 @@ To overcome software registration limitations, David Townsend, Ronald Nutt, and 
 
 The resulting hardware fusion delivers three clinical capabilities:
 \begin{enumerate}
-    \item \textbf{Exact Spatial Co-registration:} Functional hot spots are precisely localized to their microscopic anatomical counterparts (e.g., distinguishing a malignant pelvic lymph node from physiological tracer excretion in an adjacent tortuous ureter).
-    \item \textbf{Transmission-Free Attenuation Correction:} CT transmission data replace slow, noisy external radionuclide rotating transmission sources ($^{68}\text{Ge}/^{68}\text{Ga}$ or $^{137}\text{Cs}$), reducing attenuation scan times from 20 minutes down to less than 15 seconds.
+    \item \textbf{Improved Spatial Co-registration:} Acquiring the modalities in one session reduces repositioning differences and helps localize functional findings anatomically. Motion, differences in breathing, and changes between sequential acquisitions can still cause misregistration; fused images should be interpreted with the component images.
+    \item \textbf{Efficient Attenuation Correction:} In PET/CT and SPECT/CT, CT data can provide an attenuation map, avoiding a separate radionuclide transmission scan used by some older systems. Acquisition time and accuracy depend on the scanner and protocol.
     \item \textbf{Comprehensive Molecular-Morphological Staging:} Whole-body staging, restaging, and biopsy planning are consolidated into a single imaging encounter.
 \end{enumerate}
 
-Today, standalone clinical PET scanners are obsolete; all modern commercial molecular imaging systems are manufactured as hybrid platforms: PET/CT, SPECT/CT, or fully integrated simultaneous PET/MRI.
+Hybrid scanners, particularly PET/CT and SPECT/CT, are widely used in clinical practice. Standalone emission systems also remain in use, and PET/MRI is available at selected centers.
 
 \begin{figure}[htbp]
 \centering
@@ -89,11 +89,11 @@ Positron-emitting radiotracers are proton-rich radionuclides (e.g., $^{18}\text{
 \begin{equation}
     p \longrightarrow n + e^+ + \nu_e + E_{\text{kinetic}}
 \end{equation}
-The emitted positron travels through surrounding tissue, losing kinetic energy via thousands of inelastic Coulomb collisions with atomic electrons until it thermalizes. At the end of its track, the thermalized positron encounters an orbital electron ($e^-$). The two particles briefly orbit each other as a metastable hydrogen-like atom called \textbf{positronium}, which collapses within picoseconds via matter-antimatter annihilation:
+The emitted positron travels through surrounding tissue, losing kinetic energy via thousands of inelastic Coulomb collisions with atomic electrons until it thermalizes. At the end of its track, the positron annihilates with an electron ($e^-$), either directly or after forming positronium. In the common two-photon process:
 \begin{equation}
     e^+ + e^- \longrightarrow 2\gamma \quad (E_\gamma = 511.0\text{ keV each})
 \end{equation}
-By Einstein's mass-energy equivalence ($E = m_0 c^2$), the rest masses of the electron and positron ($m_0 \approx 9.109 \times 10^{-31}\text{ kg}$ each) are converted into two high-energy annihilation gamma photons, each possessing exactly $511\text{ keV}$ of energy. By conservation of linear momentum, the two photons are emitted in almost exactly opposite directions ($180^\circ$).
+By Einstein's mass-energy equivalence ($E = m_0 c^2$), the rest masses of the electron and positron ($m_0 \approx 9.109 \times 10^{-31}\text{ kg}$ each) contribute to the photon energy. For an electron-positron pair approximately at rest, the two photons have energies near $511\text{ keV}$ each and are emitted nearly back-to-back; residual momentum causes small deviations from $180^\circ$.
 
 \begin{notebox}[Physical Limits on PET Spatial Resolution: Positron Range and Non-Collinearity]
 The intrinsic spatial resolution of PET is physically constrained by two quantum mechanical phenomena that cannot be overcome by detector engineering:
@@ -103,7 +103,7 @@ The intrinsic spatial resolution of PET is physically constrained by two quantum
         \item For $^{18}\text{F}$ (low maximum kinetic energy $E_{\text{max}} = 0.63\text{ MeV}$), the mean positron range in soft tissue is only $R_{\text{mean}} \approx 0.6\text{ mm}$ (FWHM contribution $\approx 0.2\text{ mm}$).
         \item For $^{68}\text{Ga}$ ($E_{\text{max}} = 1.90\text{ MeV}$) and $^{82}\text{Rb}$ ($E_{\text{max}} = 3.38\text{ MeV}$), the mean range escalates to $2.9\text{ mm}$ and $5.9\text{ mm}$ respectively, introducing substantial intrinsic image blurring.
     \end{itemize}
-    \item \textbf{Non-Collinearity ($180^\circ \pm 0.25^\circ$):} The center-of-mass of the colliding electron-positron pair is not completely at rest when annihilation occurs; residual thermal kinetic momentum ($p \approx k_B T$) causes the two photons to deviate from collinearity by an angle $\Delta \theta \approx \pm 0.25^\circ$ ($\sim 4.4\text{ milliradians}$). 
+    \item \textbf{Non-Collinearity ($180^\circ \pm 0.25^\circ$):} The electron-positron pair has residual momentum at annihilation, causing the photons to deviate slightly from collinearity. A commonly used approximate angular spread is $\Delta \theta \approx \pm 0.25^\circ$ ($\sim 4.4\text{ milliradians}$), though the distribution depends on the medium and convention.
 
     The resulting spatial localization error ($\Delta x_{\text{collin}}$) scales linearly with the detector ring diameter ($D$):
     \begin{equation}
@@ -169,11 +169,11 @@ For an average torso diameter $D \approx 40\text{ cm}$ and timing resolution $\D
 \begin{equation}
     \text{Gain} = \sqrt{\frac{40\text{ cm}}{3.2\text{ cm}}} \approx \sqrt{12.5} \approx \mathbf{3.54}
 \end{equation}
-This $3.5\times$ boost in effective SNR translates into either:
+This relationship is an idealized estimate of the potential TOF benefit, not a guaranteed system-level gain. In practice the benefit depends on timing performance, patient size, count statistics, reconstruction, and the imaging task. TOF may support:
 \begin{enumerate}
-    \item Substantially improved lesion detectability and contrast in obese patients ($D > 45\text{ cm}$).
-    \item A $10\times$ reduction in scan duration (e.g., total-body scan completed in 5 minutes).
-    \item A proportional reduction in administered radiotracer dose, minimizing patient radiation exposure.
+    \item Improved image quality or lesion detectability, with benefits often more apparent in larger patients.
+    \item Shorter acquisitions or improved image quality, depending on patient size, scanner performance, reconstruction, and the clinical task.
+    \item Potential adjustment of administered activity when supported by a validated, site-specific protocol; TOF capability alone does not prescribe a dose reduction.
 \end{enumerate}
 \end{notebox}
 
@@ -209,7 +209,7 @@ The performance of a PET detector hinges on the physical properties of its scint
 \end{tabular}
 \end{table}
 
-While Bismuth Germanate ($\text{Bi}_4\text{Ge}_3\text{O}_{12}$, BGO) dominated early PET systems due to its high stopping power, its prolonged luminescence decay time ($\tau \approx 300\text{ ns}$) completely precludes picosecond coincidence timing. Modern clinical PET systems exclusively utilize cerium-doped \textbf{Lutetium Oxyorthosilicate (LSO:Ce)} or \textbf{Lutetium-Yttrium Oxyorthosilicate (LYSO:Ce)}, which combine high physical density, rapid luminescence decay ($\tau \approx 40\text{ ns}$), and bright light yields to achieve high-performance TOF PET.
+While Bismuth Germanate ($\text{Bi}_4\text{Ge}_3\text{O}_{12}$, BGO) dominated early PET systems due to its high stopping power, its prolonged luminescence decay time ($\tau \approx 300\text{ ns}$) completely precludes picosecond coincidence timing. Many current clinical PET systems use cerium-doped \textbf{Lutetium Oxyorthosilicate (LSO:Ce)} or \textbf{Lutetium-Yttrium Oxyorthosilicate (LYSO:Ce)}. These crystals combine high density, relatively fast scintillation, and useful light yield; detector and timing performance vary by system.
 
 \subsection{Photodetectors: Vacuum PMTs vs. Digital Silicon Photomultipliers (SiPMs)}
 \begin{itemize}[leftmargin=2em]
@@ -251,7 +251,7 @@ Historically, SPECT was purely qualitative. With modern CT-based attenuation cor
 Quantitative SPECT/CT is vital for dosimetry in radionuclide therapy (e.g., calculating delivered absorbed dose in grays [Gy] to bone metastases and kidneys during $^{177}\text{Lu}\text{-DOTATATE}$ and $^{177}\text{Lu}\text{-PSMA}$ treatments).
 
 \section{Attenuation Correction in PET/CT and SPECT/CT}
-Gamma photon attenuation inside the human body is the single largest physical confound in emission tomography. Without mathematical correction, attenuation distorts image quantification, falsely suppresses deep retroperitoneal and mediastinal uptake by $80\text{--}90\%$, and generates severe streak artifacts.
+Gamma photon attenuation in the body reduces detected counts and can impair quantification and image quality. Attenuation correction is therefore important in emission tomography, although its impact varies with patient size, anatomy, tracer distribution, and acquisition and reconstruction methods.
 
 \subsection{The Narrow-Beam Attenuation Law and PET Symmetry}
 The transmission of monochromatic gamma photons through a heterogeneous absorbing medium is governed by the Beer-Lambert narrow-beam attenuation law:
@@ -274,11 +274,11 @@ Crucially, \textbf{$P_{\text{coinc}}$ is entirely independent of the depth $x$ w
 \begin{equation}
     \text{ACF}_{\text{LOR}} = \frac{1}{P_{\text{coinc}}} = \exp\left( \int_0^L \mu(511\,\text{keV}, s) \, ds \right)
 \end{equation}
-In deep pelvic or abdominal structures, $\text{ACF}$ values often exceed $20\text{--}50$, demonstrating that $> 95\%$ of coincident photon pairs are absorbed or scattered before exiting the body.
+For some deep paths through the body, attenuation correction factors can be large. Their values depend on path length and tissue composition; a large factor reflects the low probability of detecting an unscattered photon pair along that line of response.
 \end{notebox}
 
 \subsection{Bilinear Energy Scaling in CT-Based Attenuation Correction (CTAC)}
-In PET/CT, the CT scan provides the spatial attenuation distribution. However, CT operates with a polychromatic X-ray spectrum ($80\text{--}140\text{ kVp}$, effective energy $\bar{E} \approx 70\text{--}80\text{ keV}$), where tissue attenuation is dominated by \textbf{photoelectric absorption} ($\mu_{\text{photo}} \propto Z^3 / E^3$). Conversely, PET photons possess an energy of $511\text{ keV}$, where attenuation is dominated almost exclusively by \textbf{Compton scattering} ($\mu_{\text{Compton}} \propto \rho_e$).
+In PET/CT, the CT scan provides the spatial attenuation distribution. CT uses a polychromatic X-ray spectrum (commonly $80\text{--}140\text{ kVp}$), whereas PET attenuation maps are needed at $511\text{ keV}$. Because the relative contributions of photoelectric absorption and Compton scattering vary with energy and tissue composition, CT numbers must be transformed using a scanner-specific calibration or scaling method.
 
 Direct conversion from CT Hounsfield Units ($\text{HU}$) to linear attenuation coefficients at $511\text{ keV}$ requires the \textbf{Bilinear Scaling Model} formulated by Paul Kinahan and colleagues:
 \begin{equation}
@@ -293,9 +293,9 @@ where $\mu_{\text{water}}(511\,\text{keV}) \approx 0.096\text{ cm}^{-1}$.
 \subsection{Artifacts in CT-Based Attenuation Correction}
 Despite its speed, CTAC introduces specific clinical artifacts:
 \begin{enumerate}[leftmargin=2em]
-    \item \textbf{High-$Z$ Metallic Hardware Artifacts:} Dental amalgams, metallic spine rods, and bilateral hip prostheses generate severe beam hardening and photon starvation on CT, yielding falsely astronomical $\text{HU}$ values ($> 3000\text{ HU}$). The bilinear scaling model misinterprets this metal as dense cortical bone, computing an artificially high $\mu(511\,\text{keV})$ value. Multiplying by this exaggerated $\text{ACF}$ creates intense false-positive hypermetabolic halos (pseudo-tumors) adjacent to metallic hardware on the attenuation-corrected PET images. Uncorrected non-attenuation-corrected (NAC) PET images must always be reviewed to verify whether the finding is a true lesion or a CTAC artifact.
-    \item \textbf{Intravenous and Dense Oral Contrast:} Concentrated iodinated ($Z=53$) or barium ($Z=56$) contrast within the bowel or subclavian vein attenuates CT X-rays predominantly via photoelectric absorption. Bilinear scaling overestimates $511\text{ keV}$ attenuation, producing spurious focal hypermetabolism that can mimic mesenteric nodal metastases.
-    \item \textbf{Respiratory Motion Misregistration:} A free-breathing PET acquisition averages diaphragmatic excursion over several minutes, positioning the dome of the liver mid-way between inspiration and expiration. In contrast, a helical CT scan acquired at deep inspiration shifts the diaphragm and lung bases several centimeters caudal. When this mismatched CT map is applied, lung tissue is mapped onto the superior liver dome, generating an artificial photopenic ``cold crescent'' defect at the top of the liver and falsely displacing basal pulmonary lesions into the subdiaphragmatic abdomen.
+    \item \textbf{High-$Z$ Metallic Hardware Artifacts:} Dental amalgams, metallic spine rods, and bilateral hip prostheses generate severe beam hardening and photon starvation on CT, yielding falsely astronomical $\text{HU}$ values ($> 3000\text{ HU}$). The bilinear scaling model misinterprets this metal as dense cortical bone, computing an artificially high $\mu(511\,\text{keV})$ value. Multiplying by this exaggerated $\text{ACF}$ creates intense false-positive hypermetabolic halos (pseudo-tumors) adjacent to metallic hardware on the attenuation-corrected PET images. Review of non-attenuation-corrected (NAC) PET images can help assess suspected attenuation-correction artifacts, alongside the CT and clinical context.
+    \item \textbf{Intravenous and Dense Oral Contrast:} Iodinated or barium contrast can alter CT numbers and therefore the derived attenuation map, potentially biasing PET quantification. The size and direction of the effect depend on contrast concentration, distribution, scanner, and correction method.
+    \item \textbf{Respiratory Motion Misregistration:} Differences between the respiratory state during PET and CT can misalign the attenuation map, particularly near the diaphragm. This may create regional uptake artifacts or affect lesion localization; the appearance and severity vary with breathing and acquisition protocol.
 \end{enumerate}
 
 \section{PET/MRI: The Technological Frontier}
@@ -307,7 +307,7 @@ Traditional photomultiplier tubes (PMTs) fail inside MRI scanners. In a PMT, pho
 The breakthrough enabling integrated PET/MRI was the development of non-magnetic solid-state photodetectors:
 \begin{enumerate}
     \item \textbf{Avalanche Photodiodes (APDs):} Silicon semiconductors operated with high reverse bias ($V \approx 400\text{ V}$). APDs operate inside $3\text{ Tesla}$ fields but suffer from low internal gain ($10^2\text{--}10^3$), high temperature sensitivity, and prolonged response times that preclude Time-of-Flight (TOF) capability.
-    \item \textbf{Silicon Photomultipliers (SiPMs):} Modern PET/MRI systems exclusively utilize SiPMs. Consisting of micro-APDs operated in Geiger mode, SiPMs achieve gains of $10^6$ (equivalent to PMTs), sub-nanosecond timing resolution, and complete immunity to static magnetic fields up to $15\text{ Tesla}$, enabling fully simultaneous TOF PET/MRI.
+    \item \textbf{Silicon Photomultipliers (SiPMs):} SiPMs are used in many modern PET/MRI systems. Consisting of micro-APDs operated in Geiger mode, they provide high gain and fast timing while operating in the magnetic-field environment when integrated into a suitably designed system. Detector performance and field compatibility depend on the system; PET/MRI implementations and TOF capability vary.
 \end{enumerate}
 
 \subsection{Mutual Physical Interference Mechanisms}
@@ -338,7 +338,7 @@ Integrating PET detectors directly between the MRI radiofrequency (RF) body coil
 In PET/CT, attenuation correction is straightforward because CT Hounsfield Units directly correlate with electron density. In PET/MRI, however, \textbf{MRI signal intensity reflects nuclear spin density and relaxation parameters ($T_1, T_2$), which bear zero relationship to electron density or $511\text{ keV}$ photon attenuation}:
 \begin{itemize}[leftmargin=2em]
     \item Cortical bone contains few mobile protons and has an extremely short transverse relaxation time ($T_2^* < 0.5\text{ ms}$). On conventional MRI sequences, cortical bone produces no detectable signal, appearing as a black void identical to air.
-    \item If bone is misclassified as air, PET attenuation is severely underestimated, producing a \textbf{$15\text{--}30\%$ underestimation of PET SUV} in adjacent tissues (particularly in brain imaging, bone metastases, and head-and-neck tumors).
+    \item If bone is not represented adequately in the attenuation map, uptake may be underestimated in affected regions. The magnitude and spatial pattern of bias depend on anatomy, tracer, and the MR attenuation-correction method.
 \end{itemize}
 
 \subsubsection{MRAC Methodologies}
@@ -351,8 +351,8 @@ Modern PET/MRI platforms employ three primary MRAC strategies:
     \end{align}
     \textit{Limitation:} Conventional Dixon completely ignores bone, assigning cortical bone to the soft tissue or air class.
     \item \textbf{Ultrashort Echo Time (UTE) and Zero Echo Time (ZTE) Sequences:} By acquiring radiofrequency signals at ultrashort echo times ($\text{TE} < 50\text{--}100\,\mu\text{s}$), UTE/ZTE sequences capture the rapidly decaying signal of solid cortical bone before dephasing occurs. Subtracting a standard TE image isolates the bone signal, enabling automated generation of a 5-class attenuation map including cortical bone ($\mu_{\text{bone}} \approx 0.143\text{ cm}^{-1}$), which is critical for neuro-PET.
-    \item \textbf{Deep Learning Synthetic Pseudo-CT Generation:} Deep Convolutional Neural Networks (CNNs) and Generative Adversarial Networks (GANs, such as CycleGAN) are trained on paired MRI and CT datasets. The network takes Dixon, $T_1$, and $T_2$ volumes as input and generates continuous, voxel-wise \textbf{synthetic pseudo-CT maps} that accurately synthesize cortical bone, pelvic trabecular architecture, and cranial sinuses with accuracy equivalent to real CTAC ($< 2\text{--}3\%$ SUV error).
-    \item \textbf{Hardware Attenuation Correction:} Unlike CT, where the patient couch and RF surface coils are outside the imaging field, MRI surface coils (e.g., flexible anterior body coils) sit directly on the patient inside the PET field of view. The manufacturer must incorporate precise CAD-derived attenuation templates of all coils and tables into the reconstruction pipeline.
+    \item \textbf{Deep Learning Synthetic Pseudo-CT Generation:} Deep Convolutional Neural Networks (CNNs) and Generative Adversarial Networks (GANs, such as CycleGAN) are trained on paired MRI and CT datasets. The network takes Dixon, $T_1$, and $T_2$ volumes as input and generates continuous, voxel-wise \textbf{synthetic pseudo-CT maps} that estimate attenuation properties, including bone, from MRI. Performance varies across methods, anatomy, and datasets; validation is needed before applying a method clinically.
+    \item \textbf{Hardware Attenuation Correction:} MRI receive coils and the patient table can lie within the PET field of view and contribute attenuation. Systems account for hardware using manufacturer-specific attenuation maps or other validated methods.
 \end{enumerate}
 
 \section{Image Reconstruction Algorithms in Hybrid Emission Tomography}
@@ -361,7 +361,7 @@ Reconstructing cross-sectional activity distributions from measured sinogram lin
 \subsection{From Analytical Filtered Backprojection (FBP) to Statistical Iterative Reconstruction}
 Early emission tomography employed Filtered Backprojection (FBP) based on the Fourier Slice Theorem. While computationally fast, FBP assumes continuous, noise-free line integrals and treats Poisson counting statistics as Gaussian. At low photon count levels, FBP yields severe streak artifacts and negative pixel values, degrading quantitative accuracy.
 
-Modern PET and SPECT systems exclusively utilize statistical iterative reconstruction algorithms that mathematically model:
+Many contemporary PET and SPECT systems use statistical iterative reconstruction algorithms that may model:
 \begin{enumerate}
     \item The Poisson statistical nature of radioactive photon emission.
     \item The physical geometry of the scanner (crystal penetration and depth-of-interaction [DOI]).
@@ -394,13 +394,13 @@ Each iteration consists of three mathematical steps:
 \end{enumerate}
 
 \subsection{Ordered Subsets Expectation Maximization (OSEM)}
-While MLEM guarantees convergence to the maximum likelihood solution, it is computationally slow, typically requiring $40\text{--}100$ full iterations to converge. 
+MLEM is computationally intensive, and the iteration count used in practice depends on the system, data, and desired image properties.
 
 Hudson and Larkin (1994) introduced \textbf{Ordered Subsets Expectation Maximization (OSEM)}, which accelerates convergence by dividing the projection data into $S$ distinct subsets of projection angles:
 \begin{equation}
     x_j^{(k, s+1)} = \frac{x_j^{(k, s)}}{\sum_{i \in S_s} c_{ij}} \sum_{i \in S_s} c_{ij} \frac{y_i}{\sum_{m=1}^J c_{im} x_m^{(k, s)} + r_i + s_i}
 \end{equation}
-For $S$ subsets, an OSEM update using a single subset provides an acceleration factor roughly equal to $S$. For example, an OSEM protocol running 3 iterations with 16 subsets ($3 \times 16 = 48$ effective updates) achieves the convergence level of 48 MLEM iterations in $1/16\text{th}$ of the computing time.
+Using subsets can accelerate early updates, but OSEM updates are not generally equivalent to the same number of full MLEM iterations; convergence and image properties depend on subset ordering, iteration count, corrections, and regularization.
 
 \subsection{Regularized Bayesian Reconstruction and Penalized Likelihood}
 A well-known physical limitation of unconstrained MLEM and OSEM is that as iteration numbers increase, high-frequency Poisson noise is progressively amplified, resulting in a mottled, grain-like image texture. Clinicians historically halted reconstruction prematurely (e.g., at 2--3 iterations) and applied post-reconstruction Gaussian smoothing filters ($4\text{--}6\text{ mm}$ FWHM), which unfortunately blurs small sub-centimeter lesions.
@@ -440,23 +440,23 @@ The NEMA NU-2 standard governs the performance measurement of positron emission 
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\caption{Mandatory Quality Control Protocols for Hybrid PET/CT and SPECT/CT Systems.}
+\caption{Examples of Quality Control Checks for Hybrid PET/CT and SPECT/CT Systems.}
 \label{tab:hybrid_qc_protocols}
 \begin{tabular}{p{2.8cm} p{2.2cm} p{4.2cm} p{5.0cm}}
 \toprule
 \textbf{QC Test} & \textbf{Frequency} & \textbf{Apparatus / Source} & \textbf{Clinical / Physical Purpose} \\
 \midrule
-\textbf{CT Air Calibration} & Daily & Ambient air without phantom & Recalibrates detector baseline and corrects for X-ray tube off-axis aging. \\
+\textbf{CT calibration / constancy} & Per manufacturer and local protocol & As specified by manufacturer & Checks CT number accuracy and image quality. \\
 \addlinespace
-\textbf{Dose Calibrator Cross-Calibration} & Quarterly & Uniform cylindrical phantom ($^{18}\text{F}$ or $^{68}\text{Ge}$) & Aligns PET quantitative Bq/mL scale with dose calibrator to ensure SUV accuracy. \\
+\textbf{Dose Calibrator Cross-Calibration} & At defined intervals and after relevant changes & Uniform phantom and radionuclide calibrator & Supports consistency of PET activity concentration measurements. \\
 \addlinespace
-\textbf{PET Daily Blank Scan} & Daily & Built-in or external $^{68}\text{Ge}$ source & Detects dead detector crystal channels, SiPM failure, and electronic gain drift. \\
+\textbf{PET detector / normalization checks} & Per manufacturer and local protocol & Built-in or external source, as specified & Assess detector response and system stability. \\
 \addlinespace
-\textbf{PET/CT Co-registration} & Monthly / Quarterly & Rigid phantom with multimodal fiducials & Verifies sub-millimeter mechanical alignment between CT gantry and PET ring. \\
+\textbf{PET/CT Co-registration} & At defined intervals and after relevant service & Phantom with multimodal fiducials & Checks alignment of CT and PET image coordinates. \\
 \addlinespace
-\textbf{SPECT COR Calibration} & Monthly & Point sources ($^{99m}\text{Tc}$) on rotation axis & Corrects mechanical detector tilt and mechanical gantry sagging. \\
+\textbf{SPECT center-of-rotation check} & Per manufacturer and local protocol & Point sources, as specified & Checks geometric alignment during detector rotation. \\
 \addlinespace
-\textbf{SPECT Energy Peaking} & Daily & Intrinsic / extrinsic cobalt ($^{57}\text{Co}$) & Centers the $20\%$ energy window around the $140\text{ keV}$ photopeak. \\
+\textbf{SPECT energy calibration} & Per manufacturer and local protocol & Intrinsic or extrinsic source, as specified & Checks energy calibration for the radionuclide and acquisition. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -468,7 +468,7 @@ While static SUV represents a single snapshot of tracer accumulation, dynamic PE
 Molecular tracer transport is mathematically formulated using linear compartmental differential equations:
 \begin{figure}[htbp]
 \centering
-\begin{notebox}[Standard Two-Tissue Compartmental Model for $^{18]
+\begin{notebox}[Two-Tissue Compartmental Model for $^{18}\text{F}$-FDG]
 \small
 The model consists of three physical pools:
 \begin{enumerate}
@@ -494,17 +494,17 @@ The coupled differential equations are:
 \end{figure}
 
 \subsection{Patlak Graphical Analysis for Irreversible Tracers}
-When tracer phosphorylation is essentially irreversible over the scan duration ($k_4 \approx 0$, as is true for $^{18}\text{F}\text{-FDG}$ in most tumors and brain tissue), the differential equations can be integrated and linearized using \textbf{Patlak Graphical Analysis}:
+When tracer efflux from the metabolically trapped compartment is negligible over the scan interval ($k_4 \approx 0$ as an approximation for FDG in many applications), the differential equations can be integrated and linearized using \textbf{Patlak Graphical Analysis}, provided the input function and scan timing meet the method's assumptions:
 \begin{equation}
     \frac{C_{\text{tissue}}(t)}{C_p(t)} = K_i \cdot \frac{\int_0^t C_p(\tau) \, d\tau}{C_p(t)} + V_0
 \end{equation}
-Plotting the normalized tissue concentration $C_{\text{tissue}}(t) / C_p(t)$ against the normalized plasma integral $\int_0^t C_p(\tau) d\tau / C_p(t)$ yields a straight line after initial equilibration ($t > 15\text{--}20\text{ minutes}$).
+Plotting the normalized tissue concentration $C_{\text{tissue}}(t) / C_p(t)$ against the normalized plasma integral $\int_0^t C_p(\tau) d\tau / C_p(t)$ yields an approximately straight line after an appropriate equilibration period; the fitting interval is protocol- and tracer-dependent.
 
 The slope of the line equals the \textbf{net metabolic influx rate constant ($K_i$)}:
 \begin{equation}
     K_i = \frac{K_1 \cdot k_3}{k_2 + k_3}
 \end{equation}
-From $K_i$, the absolute cerebral or myocardial metabolic rate of glucose ($\text{MR}_{\text{glu}}$, in $\mu\text{mol}\cdot\text{min}^{-1}\cdot 100\text{g}^{-1}$) is computed:
+Under suitable assumptions, including an appropriate tissue-specific lumped constant and plasma glucose measurement, $K_i$ can be used to estimate the metabolic rate of glucose ($\text{MR}_{\text{glu}}$, in $\mu\text{mol}\cdot\text{min}^{-1}\cdot 100\text{g}^{-1}$):
 \begin{equation}
     \text{MR}_{\text{glu}} = \frac{K_i}{\text{LC}} \cdot [C_{\text{plasma, glucose}}]
 \end{equation}
@@ -561,19 +561,19 @@ PET/MRI provides unique clinical value over PET/CT in specific anatomical region
 \begin{itemize}[leftmargin=2em]
     \item \textbf{Primary and Recurrent Rectal Cancer:} Multiparametric MRI accurately evaluates the mesorectal fascia and circumferential resection margin (CRM), while PET identifies occult pelvic lateral sidewall nodal and distant hepatic metastases.
     \item \textbf{Prostate Cancer Local Staging:} Multiparametric MRI (high-resolution $T_2$, DWI, dynamic contrast enhancement [DCE]) evaluates extraprostatic extension and seminal vesicle invasion, while simultaneous $^{68}\text{Ga}\text{-PSMA}$ PET detects occult nodal and bone disease in a single examination.
-    \item \textbf{Pediatric Oncology:} In pediatric patients with lymphoma, Ewing sarcoma, or neuroblastoma who undergo repeated surveillance scans, PET/MRI eliminates CT ionizing radiation, reducing cumulative lifetime radiation dose by $50\text{--}80\%$.
+    \item \textbf{Pediatric Oncology:} PET/MRI avoids the CT component of ionizing radiation for the examination, while the PET radiotracer still contributes exposure. Any reduction in cumulative dose compared with PET/CT depends on the CT protocol, number of examinations, and clinical pathway.
 \end{itemize}
 
 \subsection{Cardiovascular Hybrid Applications}
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{Quantitative Myocardial Blood Flow (PET/CT):} Generator-produced $^{82}\text{Rb}$ ($T_{1/2} = 75\text{ s}$) or cyclotron-produced $^{13}\text{N}\text{-ammonia}$ PET coupled with dynamic CT coronary angiography (CCTA) quantifies absolute Myocardial Blood Flow (MBF, in $\text{mL/g/min}$) and Myocardial Flow Reserve ($\text{MFR} = \text{MBF}_{\text{stress}} / \text{MBF}_{\text{rest}}$), detecting balanced three-vessel ischemia and microvascular coronary dysfunction that are invisible on conventional angiography.
-    \item \textbf{Cardiac Sarcoidosis and Viability (PET/MRI):} Simultaneous $^{18}\text{F}\text{-FDG}$ PET (mapping active macrophage inflammation) and Late Gadolinium Enhancement (LGE) MRI (mapping permanent myocardial fibrosis and scar) distinguishes active, treatable inflammatory sarcoidosis from irreversible fibrotic scar in a single acquisition.
+    \item \textbf{Quantitative Myocardial Blood Flow (PET):} Dynamic PET using tracers such as $^{82}\text{Rb}$ or $^{13}\text{N}\text{-ammonia}$ can estimate myocardial blood flow (MBF, in $\text{mL/g/min}$) and myocardial flow reserve ($\text{MFR} = \text{MBF}_{\text{stress}} / \text{MBF}_{\text{rest}}$). CT may provide attenuation correction or, when separately indicated and appropriately protocolled, coronary anatomy; CCTA is not required for PET flow quantification.
+    \item \textbf{Cardiac Sarcoidosis and Tissue Characterization (PET/MRI):} $^{18}\text{F}\text{-FDG}$ PET can assess myocardial inflammatory activity when patient preparation is adequate, while MRI findings such as late gadolinium enhancement provide complementary tissue characterization. Neither modality alone definitively distinguishes active inflammation from irreversible scar in every patient.
 \end{itemize}
 
 \subsection{Neurological and Neurodegenerative Applications}
-Simultaneous PET/MRI represents the premier research and clinical instrument for neuroimaging:
+PET/MRI is used in selected neurological research and clinical settings:
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{Alzheimer's Disease Biomarker Profiling:} Simultaneous acquisition of amyloid-beta plaque radiotracers ($^{18}\text{F}\text{-Florbetapir}$, $^{18}\text{F}\text{-Florbetaben}$), hyperphosphorylated tau tangle tracers ($^{18}\text{F}\text{-Flortaucipir}$), and $^{18}\text{F}\text{-FDG}$ metabolic maps coregistered to sub-millimeter $T_1\text{-MPRAGE}$ anatomical cortical thickness and hippocampal volumetry.
+    \item \textbf{Alzheimer's Disease Biomarker Profiling:} Amyloid PET, tau PET, and $^{18}\text{F}\text{-FDG}$ PET can be co-registered with structural MRI for research or selected clinical questions. These tracers are generally administered in separate examinations rather than measured simultaneously after one injection.
     \item \textbf{Refractory Epilepsy Presurgical Localization:} Interictal $^{18}\text{F}\text{-FDG}$ demonstrates focal cortical hypometabolism at the epileptogenic zone, which is mapped directly onto thin-slice FLAIR/DIR MRI to detect subtle focal cortical dysplasia (FCD Type II) and guide curative surgical resection.
     \item \textbf{Movement Disorders:} $^{123}\text{I}\text{-FP-CIT}$ (DaTscan) SPECT/CT evaluates striatal dopamine transporter loss, differentiating idiopathic Parkinson's disease from essential tremor.
 \end{itemize}
@@ -583,30 +583,30 @@ Simultaneous PET/MRI represents the premier research and clinical instrument for
 \subsection{Total-Body PET/CT: The EXPLORER Paradigm}
 Conventional PET scanners feature an axial field of view (AFOV) of only $15\text{--}25\text{ cm}$, capturing less than $1\%$ of all annihilation photon pairs emitted by the human body; the remaining $99\%$ escape undetected outside the gantry. 
 
-The \textbf{Total-Body PET/CT system (EXPLORER)} incorporates a cylindrical detector array with an axial FOV of \textbf{$194\text{ cm}$}, encasing the entire adult body from head to toes within a single detector bore:
+The \textbf{Total-Body PET/CT system (EXPLORER)} incorporates a cylindrical detector array with an axial FOV of \textbf{$194\text{ cm}$}, covering most or all of the body length for many adults within a single detector bore:
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{Sensitivity Boost:} Total-body geometric solid angle coverage yields an unprecedented \textbf{$40\text{--}50\times$ increase in effective sensitivity} compared to standard PET systems.
+    \item \textbf{Sensitivity Boost:} Total-body geometric coverage can substantially increase sensitivity relative to shorter axial-field-of-view systems. The measured gain depends on scanner design, comparator, phantom or patient, and acquisition conditions.
     \item \textbf{Clinical Transformations:}
     \begin{enumerate}
-        \item \textbf{Ultra-Low Dose Imaging:} High-quality diagnostic whole-body scans can be acquired with an injected activity of only $10\text{--}20\text{ MBq}$ ($< 0.2\text{--}0.5\text{ mSv}$ total radiation dose, comparable to a transatlantic flight or annual background radiation).
-        \item \textbf{Ultra-Fast Acquisitions:} Whole-body scans completed in less than 30 seconds, virtually eliminating patient motion and claustrophobia.
-        \item \textbf{Simultaneous Total-Body Pharmacokinetics:} Real-time dynamic parametric imaging measuring radiotracer distribution across all organs simultaneously, charting systemic multi-organ biology.
+        \item \textbf{Low-Activity or Shorter Acquisitions:} Higher sensitivity may support lower administered activity or shorter acquisitions in selected protocols, subject to diagnostic image quality and clinical validation. Activity and effective dose are protocol- and patient-dependent.
+        \item \textbf{Rapid Acquisitions:} Very short acquisitions have been demonstrated for selected tracers and protocols; duration and motion performance depend on the imaging task and patient.
+        \item \textbf{Total-Body Pharmacokinetics:} Extended axial coverage can enable dynamic imaging across multiple organs in the same acquisition, supporting research into systemic tracer kinetics.
     \end{enumerate}
 \end{itemize}
 
 \subsection{Artificial Intelligence in Hybrid Imaging}
 Deep learning architectures are advancing hybrid imaging across three domains:
 \begin{enumerate}
-    \item \textbf{Ultra-Low-Dose PET Denoising:} Deep 3D residual convolutional neural networks recover full-dose diagnostic image quality from scans acquired with only $5\text{--}10\%$ of standard radiotracer activity.
-    \item \textbf{Synthetic Pseudo-CT Generation:} Dual-modality generative adversarial networks synthesize high-fidelity continuous Hounsfield Unit CT maps from multi-contrast MRI volumes, eliminating MRAC bone errors in PET/MRI.
-    \item \textbf{Automated Multi-Organ Segmentation and Theranostic Dosimetry:} Automated deep learning segmentation of 3D lesions and critical organs (kidneys, bone marrow, liver), computing patient-specific absorbed radiation doses ($\text{Gy}$) within minutes.
+    \item \textbf{PET Denoising:} Deep learning methods are being studied to reduce image noise and support lower-activity or shorter acquisitions. Performance depends on tracer, scanner, protocol, and validation; diagnostic equivalence should not be assumed from denoising alone.
+    \item \textbf{Synthetic Pseudo-CT Generation:} Learning-based methods can estimate CT-like attenuation maps from MRI, including bone information that may be absent from conventional MR attenuation correction. They do not eliminate all attenuation-correction errors and require validation.
+    \item \textbf{Automated Segmentation and Dosimetry:} Automated methods can support segmentation of lesions and organs for dosimetry. Patient-specific absorbed-dose estimates still depend on calibrated quantitative imaging, suitable time-activity data, and validated dose calculations.
 \end{enumerate}
 
 \section{Radiation Dosimetry and Protocol Optimization}
 Hybrid imaging inherently combines radiation exposure from internal radiopharmaceutical decay and external CT X-ray transmission. Understanding dosimetry is essential for protocol optimization and adherence to the ALARA (As Low As Reasonably Achievable) principle.
 
 \subsection{Radiopharmaceutical Dosimetry Across Clinical Tracers}
-The effective radiation dose delivered to a patient depends on the radionuclide physical half-life, decay mode, biological distribution, and clearance pathways:
+The effective dose coefficients and administered activities below are representative values; they vary by tracer formulation, protocol, patient, and local guidance. Effective dose is a population-level radiation-protection quantity, not an individual patient dose estimate.
 
 \begin{table}[htbp]
 \centering
@@ -616,7 +616,7 @@ The effective radiation dose delivered to a patient depends on the radionuclide 
 \label{tab:hybrid_dosimetry}
 \begin{tabular}{p{3.9cm} p{1.9cm} p{2.6cm} p{2.3cm} p{2.9cm}}
 \toprule
-\textbf{Radiopharmaceutical} & \textbf{Physical $T_{1/2}$} & \textbf{Typical Activity} & \textbf{Dose Factor}\\[-2pt]\footnotesize ($\mu\text{Sv/MBq}$) & \textbf{Total Effective Dose} \\
+\textbf{Radiopharmaceutical} & \textbf{Physical $T_{1/2}$} & \textbf{Typical Activity} & \shortstack{\textbf{Dose Factor}\\\footnotesize ($\mu\text{Sv/MBq}$)} & \textbf{Total Effective Dose} \\
 \midrule
 \textbf{$^{18}\text{F}$-FDG} & $109.8\text{ min}$ & $250\text{--}370\text{ MBq}$ & $19$ & $4.8\text{--}7.0\text{ mSv}$ \\
 \addlinespace
