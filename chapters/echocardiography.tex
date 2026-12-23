@@ -1,85 +1,16 @@
-\documentclass[11pt,a4paper]{article}
+\chapter{Echocardiography}
+\label{ch:echocardiography}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{geometry}
-\geometry{top=1in, bottom=1in, left=1in, right=1in}
+% Chapter-opening illustrated modality infographic.
+\begin{center}
+\includegraphics[width=\textwidth,keepaspectratio]{modalities/infographics/echocardiography_realistic.png}
+\end{center}
+\begin{center}\footnotesize Echocardiography uses ultrasound views and Doppler to assess cardiac structure, motion, and blood flow; measurements require clinical context. AI-generated illustration; echo panels are not clinical studies.\end{center}
 
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{multirow}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{caption}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\usepackage{hyperref}
+\section{Overview}
+Echocardiography is a specialized ultrasound imaging technique that evaluates cardiac anatomy, myocardial function, valvular function, intracardiac blood flow, and hemodynamics. It is one of the principal diagnostic imaging modalities used in cardiology.
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=teal!80!black,
-    citecolor=teal!80!black,
-    urlcolor=blue!70!black,
-    pdftitle={Echocardiography and Advanced Cardiovascular Ultrasound: Physical Principles, Doppler Hemodynamics, Transthoracic and Transesophageal Modalities, Speckle Tracking, and 3D Valve Assessment},
-    pdfauthor={Chaman Singh Verma}
-}
-
-% Styled boxes for clinical pearls, hemodynamic physics, and clinical guidelines
-\newtcolorbox{clinicalpearl}[1][]{
-    colback=teal!5!white,
-    colframe=teal!75!black,
-    fonttitle=\bfseries\sffamily,
-    title={Clinical Pearl: #1},
-    arc=2mm,
-    boxrule=0.8pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt,
-    breakable
-}
-
-\newtcolorbox{physicsbox}[1][]{
-    colback=blue!5!white,
-    colframe=blue!70!black,
-    fonttitle=\bfseries\sffamily,
-    title={Cardiovascular Acoustic Physics: #1},
-    arc=2mm,
-    boxrule=0.8pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt,
-    breakable
-}
-
-\newtcolorbox{guidelinesbox}[1][]{
-    colback=purple!5!white,
-    colframe=purple!70!black,
-    fonttitle=\bfseries\sffamily,
-    title={ASE/EACVI Guideline Recommendation: #1},
-    arc=2mm,
-    boxrule=0.8pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt,
-    breakable
-}
-
-\title{\textbf{\huge Echocardiography and Advanced Cardiovascular Ultrasound:}\\[0.4em]
-\Large Physical Principles, Doppler Hemodynamics, Transthoracic and Transesophageal Modalities, Speckle Tracking, and 3D Valve Assessment}
-
-\author{\textbf{Chaman Singh Verma} \\
-\textit{Department of Medical Imaging and Computation} \\
-\small \textsf{Comprehensive Reference Guide for Cardiologists, Sonographers, and Medical Physicists}}
-
-\date{\today}
-
-\begin{document}
-
-\maketitle
-
-\begin{abstract}
-Echocardiography represents the cornerstone of modern clinical cardiology, delivering real-time, non-invasive, radiation-free morphological and hemodynamic evaluation of the dynamic human heart. Utilizing high-frequency acoustic waves ($1.5\text{--}8.0\,\text{MHz}$), echocardiography interrogates myocardial architecture, chamber dimensions, global and regional systolic function, diastolic relaxation, and complex valvular pathophysiology with millisecond-scale temporal precision. This comprehensive treatise provides an exhaustive exploration of modern echocardiographic science. We delineate fundamental acoustic physics, phased-array transducer beam steering, and temporal frame rate governing equations. Standardized transthoracic echocardiographic (TTE) acoustic windows—parasternal, apical, subcostal, and suprasternal—are systematically detailed alongside M-mode dimensional metrics (fractional shortening, EPSS, TAPSE) and 2D volumetric methods (Simpson's biplane rule of discs and the 17-segment coronary model). We formulate spectral (CW, PW) and color Doppler hemodynamic physics, deriving the modified Bernoulli equation ($\Delta P = 4v^2$), the stroke volume continuity equation, and the Proximal Isovelocity Surface Area (PISA) method for valvular regurgitation. We analyze the 2016 ASE/EACVI diastolic dysfunction grading paradigm ($E/A$, tissue Doppler $e'$, $E/e'$, $TR\,V_{\text{max}}$, $LAVI$). Transesophageal echocardiography (TEE) probe architecture and structural interventional guidance (TAVR, MitraClip, LAA closure) are analyzed in technical depth. Finally, we explore advanced cutting-edge frontiers: angle-independent 2D speckle-tracking echocardiography (Lagrangian strain and polar bullseye maps for cardio-oncology and amyloidosis), real-time matrix-array 3D echocardiography, artifact mitigation, multi-modality comparative metrics against CMR and CT, and artificial intelligence-driven automated cardiac workflows.
-\end{abstract}
-
-\tableofcontents
-\newpage
+This catalogue focuses on diseases and conditions for which echocardiography has established clinical utility. It includes transthoracic echocardiography (TTE), transesophageal echocardiography (TEE), stress echocardiography, Doppler echocardiography, and three-dimensional echocardiography.
 
 \section{Introduction and Foundational Acoustic Principles}
 
@@ -137,7 +68,7 @@ The maximum theoretical frame rate ($FR_{\text{max}}$) is:
     FR_{\text{max}} = \frac{1}{T_{\text{frame}}} = \frac{c}{2 \cdot d \cdot N_{\text{lines}}}
 \end{equation}
 
-\begin{physicsbox}[The Fundamental Acoustic Triangle of Echocardiography]
+\begin{notebox}[The Fundamental Acoustic Triangle of Echocardiography]
 Equation (8) demonstrates the non-negotiable physical tradeoff among three fundamental imaging attributes:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Imaging Depth ($d$):} In large adult patients requiring $d = 18\,\text{cm}$ ($0.18\,\text{m}$) and $N_{\text{lines}} = 120$:
@@ -148,7 +79,7 @@ Equation (8) demonstrates the non-negotiable physical tradeoff among three funda
     \item \textbf{Sector Width / Temporal Frame Rate ($FR$):} To double the frame rate (e.g., to $70\,\text{frames/s}$ for pediatric imaging or speckle tracking), the sonographer must either narrow the sector sector angle (reducing $N_{\text{lines}}$) or decrease depth ($d$).
 \end{enumerate}
 Modern systems employ \textbf{multi-line acquisition (parallel receive beamforming)}, where one wide transmit pulse simultaneously generates 2 to 4 parallel receive scan lines, multiplying frame rate by a factor of 2 to 4 without sacrificing line density.
-\end{physicsbox}
+\end{notebox}
 
 \newpage
 \section{Standard Transthoracic Acoustic Windows and Views}
@@ -157,7 +88,7 @@ A systematic transthoracic echocardiogram (TTE) interrogates the heart through f
 
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{p{3.0cm}p{2.6cm}p{4.2cm}p{4.6cm}}
-\caption{Systematic transthoracic echocardiographic examination windows, transducer orientations, and key anatomical landmarks.} \label{tab:tte_views} \\
+\caption{Systematic transthoracic echocardiographic examination windows, transducer orientations, and key anatomical landmarks.} \label{tab:echo_tte_views} \\
 \toprule
 \textbf{Apical 2-Chamber (A2C)} & Cardiac apex ($60^\circ$ counterclockwise from A4C) & Pointing toward patient's left shoulder ($1\text{ o'clock}$) & LV inferior wall, LV anterior wall, mitral valve, left atrium, left atrial appendage (LAA). Second plane for Simpson's biplane volumetry. \\
 \midrule
@@ -226,9 +157,9 @@ where $D$ is the chamber diameter ($\text{cm}$). Left ventricular ejection fract
     EF = \frac{EDV - ESV}{EDV} \times 100\%
 \end{equation}
 
-\begin{clinicalpearl}[Abandonment of Teichholz Formula in Modern Practice]
+\begin{notebox}[Abandonment of Teichholz Formula in Modern Practice]
 The Teichholz formula models the LV as a prolate spheroid with a fixed $2:1$ length-to-diameter ratio. In ischemic heart disease with regional akinesis, LV aneurysm, or spherical remodeling following myocardial infarction, this assumption catastrophically fails. ASE and EACVI guidelines strictly mandate that Teichholz-derived volumes \textbf{must not be used} for clinical decision-making. 2D Simpson's biplane or 3D echocardiography must be used instead.
-\end{clinicalpearl}
+\end{notebox}
 
 \subsection{Specialized M-Mode Diagnostic Metrics}
 
@@ -276,7 +207,7 @@ From biplane end-diastolic volume ($EDV$) and end-systolic volume ($ESV$):
     \text{Cardiac Output } (CO) = SV \times \text{Heart Rate } (HR)
 \end{equation}
 
-\begin{guidelinesbox}[ASE/EACVI Reference Ranges for LV Ejection Fraction]
+\begin{notebox}[ASE/EACVI Reference Ranges for LV Ejection Fraction]
 According to updated international chamber quantification guidelines:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Normal LV Systolic Function:} $\text{LVEF} \ge 52\%$ (males) and $\ge 54\%$ (females).
@@ -285,7 +216,7 @@ According to updated international chamber quantification guidelines:
     \item \textbf{Severely Abnormal:} $\text{LVEF } < 30\%$.
     \item \textbf{Indexed Chamber Sizes:} Volumes must always be normalized to Body Surface Area (BSA): normal indexed $EDV \le 74\,\text{mL/m}^2$ (males) and $\le 61\,\text{mL/m}^2$ (females).
 \end{itemize}
-\end{guidelinesbox}
+\end{notebox}
 
 \subsection{The 17-Segment Model and Coronary Territories}
 
@@ -330,7 +261,7 @@ Rearranging for target velocity $v$:
     v = \frac{c \cdot f_d}{2 \cdot f_0 \cdot \cos\theta}
 \end{equation}
 
-\begin{physicsbox}[The Critical Importance of the Intercept Angle $\theta$]
+\begin{notebox}[The Critical Importance of the Intercept Angle $\theta$]
 The Doppler equation requires knowledge of $\cos\theta$:
 \begin{itemize}[leftmargin=*]
     \item When the ultrasound beam is \textbf{strictly parallel to blood flow} ($\theta = 0^\circ$ or $180^\circ$), $\cos\theta = 1.0$, and the calculated velocity is $100\%$ accurate.
@@ -339,7 +270,7 @@ The Doppler equation requires knowledge of $\cos\theta$:
     \item If the beam is perpendicular ($\theta = 90^\circ$), $\cos(90^\circ) = 0$, detecting zero Doppler shift.
 \end{itemize}
 In cardiac echocardiography (unlike vascular carotid ultrasound), \textbf{angle correction tools are forbidden} because flow is 3D and complex; the sonographer must manipulate the probe to align the acoustic beam directly parallel to the flow vector ($\theta \le 15\text{--}20^\circ$).
-\end{physicsbox}
+\end{notebox}
 
 \subsection{Spectral Doppler Modalities: CW versus PW Doppler}
 
@@ -360,7 +291,7 @@ In cardiac echocardiography (unlike vascular carotid ultrasound), \textbf{angle 
 \bottomrule
 \end{tabular}
 \caption{Physical comparison between Pulsed-Wave (PW) and Continuous-Wave (CW) Doppler.}
-\label{tab:pw_cw}
+\label{tab:echo_pw_cw}
 \end{figure}
 
 \subsection{The Bernoulli Equation and Pressure Gradients}
@@ -431,7 +362,7 @@ Aortic stenosis is the most prevalent primary valve disease in industrialized na
 \bottomrule
 \end{tabular}
 \caption{ASE/EACVI criteria for staging aortic stenosis severity.}
-\label{tab:as_staging}
+\label{tab:echo_as_staging}
 \end{figure}
 
 \subsubsection{Mean Transaortic Pressure Gradient}
@@ -451,13 +382,13 @@ When LVOT diameter is difficult to measure reliably, the dimensionless velocity 
 \end{equation}
 A $DVI < 0.25$ indicates severe AS, signifying that the valve area is $< 25\%$ of the LVOT cross-section.
 
-\begin{clinicalpearl}[Low-Flow, Low-Gradient Aortic Stenosis Pitfall]
+\begin{notebox}[Low-Flow, Low-Gradient Aortic Stenosis Pitfall]
 In patients with depressed $EF$ ($< 50\%$) or severe concentric hypertrophy with small cavity size, transvalvular stroke volume is severely diminished (Stroke Volume Index $< 35\,\text{mL/m}^2$). Consequently, the aortic valve cannot be forced wide open, producing discordant data: $AVA < 1.0\,\text{cm}^2$ (suggesting severe AS) but $V_{\text{max}} < 4.0\,\text{m/s}$ and $\Delta P_{\text{mean}} < 40\,\text{mmHg}$ (suggesting moderate AS). Low-dose \textbf{dobutamine stress echocardiography (DSE)} must be performed:
 \begin{itemize}[leftmargin=*]
     \item \textbf{True Severe AS:} As dobutamine increases stroke volume by $> 20\%$, $\Delta P_{\text{mean}}$ rises above $40\,\text{mmHg}$ while $AVA$ remains fixed $< 1.0\,\text{cm}^2$.
     \item \textbf{Pseudo-Severe AS:} Stroke volume increases, driving the compliant leaflets open: $AVA$ increases $> 1.0\text{--}1.2\,\text{cm}^2$ while gradient remains low.
 \end{itemize}
-\end{clinicalpearl}
+\end{notebox}
 
 \subsection{Mitral Valve Stenosis (MS)}
 
@@ -521,7 +452,7 @@ The total \textbf{Regurgitant Volume ($R_{\text{Vol}}$)} across the cardiac cycl
 \bottomrule
 \end{tabular}
 \caption{ASE/EACVI criteria for primary mitral regurgitation severity grading.}
-\label{tab:mr_staging}
+\label{tab:echo_mr_staging}
 \end{figure}
 
 \newpage
@@ -587,39 +518,9 @@ Biplane disk summation measurement of maximum LA volume at end-systole (prior to
 \end{equation}
 reflects chronic sustained elevation of LV diastolic filling pressures (the ``hemoglobin A1c of diastolic dysfunction'').
 
-\subsection{The 2016 ASE/EACVI Diastolic Dysfunction Algorithm}
+\subsection{Diastolic function assessment in clinical practice}
+The 2016 ASE/EACVI algorithm is historical; consult the 2025 ASE recommendations cited in the clinical guidance below for current assessment. Interpret Doppler indices together with rhythm, ventricular function, valve disease and clinical context.
 
-In patients with normal ejection fraction ($EF \ge 50\%$), four criteria determine whether diastolic dysfunction is present:
-\begin{enumerate}[leftmargin=*]
-    \item Average $E/e' > 14$ (or septal $> 15$, lateral $> 13$).
-    \item Septal $e' < 7\,\text{cm/s}$ or lateral $e' < 10\,\text{cm/s}$.
-    \item $TR\,V_{\text{max}} > 2.8\,\text{m/s}$.
-    \item $LAVI > 34\,\text{mL/m}^2$.
-\end{enumerate}
-If $< 50\%$ of criteria are met $\implies$ Normal Diastolic Function. If $> 50\%$ of criteria are met $\implies$ Diastolic Dysfunction is present.
-
-\subsubsection{Grading Diastolic Dysfunction}
-\begin{figure}[htbp]
-\centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{3.2cm}p{3.5cm}p{3.5cm}p{4.2cm}}
-\toprule
-\textbf{Dysfunction Grade} & \textbf{Mitral Inflow Pattern} & \textbf{Tissue Doppler / Filling Pressure} & \textbf{Pathophysiological State} \\
-\midrule
-\textbf{Normal} & $E/A = 0.8\text{--}2.0$, $DT = 160\text{--}220\,\text{ms}$ & Average $E/e' < 8$, normal $e'$ & Normal active relaxation and normal left atrial compliance. \\
-\addlinespace
-\textbf{Grade I (Impaired Relaxation)} & $E/A \le 0.8$, peak $E \le 50\,\text{cm/s}$, prolonged $DT > 200\,\text{ms}$ & $E/e' \le 10$, low $e'$, normal $RAP/sPAP$ & Slowed early active relaxation; normal resting filling pressures; relies on strong atrial kick. \\
-\addlinespace
-\textbf{Grade II (Pseudonormal)} & $E/A = 0.8\text{--}2.0$, normal $DT = 160\text{--}200\,\text{ms}$ (resembles normal!) & Average $E/e' > 14$, depressed $e'$, $TR\,V_{\text{max}} > 2.8\,\text{m/s}$, $LAVI > 34$ & Elevated left atrial pressure forces high early gradient despite impaired relaxation. Confirmed when Valsalva unmasks Grade I. \\
-\addlinespace
-\textbf{Grade III (Restrictive Filling)} & $E/A > 2.0$, shortened $DT < 160\,\text{ms}$, small $A$ wave & Average $E/e' \gg 14$, severely reduced $e'$, severe pulmonary hypertension & Severe compliance loss; stiff non-compliant ventricle with massively elevated filling pressures. Poor prognosis. \\
-\bottomrule
-\end{tabular}
-\caption{ASE/EACVI 2016 classification of left ventricular diastolic dysfunction grades.}
-\label{tab:diastolic_grades}
-\end{figure}
-
-\newpage
 \section{Transesophageal Echocardiography (TEE)}
 
 Transesophageal Echocardiography (TEE) overcomes the fundamental physical limitations of transthoracic imaging—acoustic attenuation from chest wall adipose tissue, pulmonary ribs, and aerated lung—by positioning a miniaturized high-frequency endoscopic ultrasound transducer directly in the esophagus and stomach, immediately posterior to the left atrium.
@@ -652,10 +553,10 @@ Modern TEE probes utilize a \textbf{multiplane phased-array transducer} mounted 
 \bottomrule
 \end{tabular}
 \caption{Primary clinical indications and diagnostic hallmarks of transesophageal echocardiography.}
-\label{tab:tee_indications}
+\label{tab:echo_tee_indications}
 \end{figure}
 
-\begin{clinicalpearl}[Absolute Contraindications to TEE]
+\begin{notebox}[Absolute Contraindications to TEE]
 Because TEE requires esophageal intubation, absolute contraindications include:
 \begin{itemize}[leftmargin=*]
     \item Known esophageal stricture, stenosis, diverticulum (Zenker's), or tumor.
@@ -664,7 +565,7 @@ Because TEE requires esophageal intubation, absolute contraindications include:
     \item Severe cervical spine instability preventing safe neck flexion.
 \end{itemize}
 Continuous bite-block placement, topical pharyngeal anesthesia (lidocaine), and conscious sedation with pulse oximetry monitoring are mandatory.
-\end{clinicalpearl}
+\end{notebox}
 
 \subsection{Standard Multiplane TEE Imaging Planes}
 
@@ -749,7 +650,7 @@ Global Longitudinal Strain (GLS) is computed by averaging the peak systolic stra
 \bottomrule
 \end{tabular}
 \caption{Major clinical diagnostic applications of speckle-tracking strain imaging.}
-\label{tab:gls_applications}
+\label{tab:echo_gls_applications}
 \end{figure}
 
 \newpage
@@ -808,7 +709,7 @@ Accurate echocardiographic interpretation demands recognition of physical artifa
 \bottomrule
 \end{tabular}
 \caption{Diagnostic echocardiographic artifacts, underlying physical mechanisms, and clinical mitigation strategies.}
-\label{tab:artifacts}
+\label{tab:echo_artifacts}
 \end{figure}
 
 \subsection{Tissue Harmonic Imaging (THI)}
@@ -849,7 +750,7 @@ Echocardiography functions alongside Cardiac Magnetic Resonance (CMR), Cardiac C
 \bottomrule
 \end{tabular}
 \caption{Comprehensive multi-modality matrix comparing TTE, TEE, CMR, and Cardiac CT.}
-\label{tab:multimodality_comparison}
+\label{tab:echo_multimodality_comparison}
 \end{figure}
 
 \section{Artificial Intelligence, Tele-Echocardiography, and Future Frontiers}
@@ -870,4 +771,303 @@ The transition from bulky cart-based ultrasound consoles ($150\,\text{kg}$) to p
 
 Echocardiography remains the preeminent imaging modality in cardiovascular medicine. Its unique synergy of real-time millisecond temporal resolution, absence of ionizing radiation, portable bedside versatility, and robust Doppler hemodynamic physics empowers clinicians to diagnose complex structural, ischemic, and valvular pathologies with precision. Through continuous technological evolution—from manual M-mode dimensions and 2D Simpson's biplane volumetry to angle-independent speckle-tracking strain, multiplane transesophageal interventional guidance, real-time matrix-array 3D echocardiography, and deep learning automation—echocardiography continues to define the diagnostic foundation of modern cardiovascular care.
 
-\end{document}
+
+\section{Where echocardiography is used}
+The following numbered entries present common diagnostic applications by disease category. Findings should be interpreted with clinical information, appropriate views, and quantitative measurements.
+
+\subsection{Cardiomyopathies}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Alcohol-induced cardiomyopathy.} Useful imaging findings include: Ventricular dilatation and systolic dysfunction.
+\item \textbf{Arrhythmogenic right ventricular cardiomyopathy.} Useful imaging findings include: Right ventricular dilatation and regional dysfunction.
+\item \textbf{Cardiac amyloidosis.} Useful imaging findings include: Increased wall thickness and relative apical strain sparing may raise suspicion but are not diagnostic or subtype-specific.
+\item \textbf{Cardiac sarcoidosis.} Useful imaging findings include: Regional dysfunction, basal septal thinning.
+\item \textbf{Chemotherapy-induced cardiomyopathy.} Useful imaging findings include: Reduced ejection fraction or global longitudinal strain.
+\item \textbf{Dilated cardiomyopathy.} Useful imaging findings include: Ventricular dilatation, reduced systolic function.
+\item \textbf{Endomyocardial fibrosis.} Useful imaging findings include: Apical obliteration and restrictive filling.
+\item \textbf{Hypertensive heart disease.} Useful imaging findings include: Left ventricular hypertrophy, diastolic dysfunction.
+\item \textbf{Hypertrophic cardiomyopathy.} Useful imaging findings include: Abnormal myocardial hypertrophy.
+\item \textbf{Hypertrophic obstructive cardiomyopathy.} Useful imaging findings include: Left ventricular outflow tract obstruction.
+\item \textbf{Ischemic cardiomyopathy.} Useful imaging findings include: Regional wall-motion abnormalities.
+\item \textbf{Left ventricular noncompaction.} Useful imaging findings include: Prominent trabeculations; interpret with ventricular function and clinical context, since trabeculation alone is not diagnostic.
+\item \textbf{Peripartum cardiomyopathy.} Useful imaging findings include: Reduced left ventricular systolic function.
+\item \textbf{Restrictive cardiomyopathy.} Useful imaging findings include: Restrictive ventricular filling pattern.
+\item \textbf{Takotsubo cardiomyopathy.} Useful imaging findings include: Transient regional ventricular ballooning.
+\end{enumerate}
+
+\subsection{Valvular heart diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Aortic regurgitation.} Useful imaging findings include: Retrograde diastolic flow.
+\item \textbf{Aortic stenosis.} Useful imaging findings include: Restricted leaflet opening, elevated pressure gradient.
+\item \textbf{Bicuspid aortic valve.} Useful imaging findings include: Two functional aortic valve cusps.
+\item \textbf{Carcinoid heart disease.} Useful imaging findings include: Thickened, retracted right-sided valve leaflets.
+\item \textbf{Chordae tendineae rupture.} Useful imaging findings include: Disrupted chordal support with leaflet flail.
+\item \textbf{Flail mitral leaflet.} Useful imaging findings include: Abnormal leaflet motion into the left atrium.
+\item \textbf{Mitral annular calcification.} Useful imaging findings include: Echogenic calcification of the mitral annulus.
+\item \textbf{Mitral regurgitation.} Useful imaging findings include: Retrograde systolic flow.
+\item \textbf{Mitral stenosis.} Useful imaging findings include: Restricted leaflet opening, reduced valve area.
+\item \textbf{Mitral valve prolapse.} Useful imaging findings include: Systolic displacement of mitral leaflets.
+\item \textbf{Papillary muscle rupture.} Useful imaging findings include: Papillary muscle disruption, severe mitral regurgitation.
+\item \textbf{Paravalvular leakage.} Useful imaging findings include: Regurgitant flow surrounding the prosthetic valve.
+\item \textbf{Prosthetic valve regurgitation.} Useful imaging findings include: Abnormal regurgitant flow.
+\item \textbf{Prosthetic valve stenosis.} Useful imaging findings include: Elevated transprosthetic pressure gradient; interpret with flow, valve type and size, and other Doppler measures.
+\item \textbf{Prosthetic valve thrombosis.} Useful imaging findings include: Restricted prosthetic leaflet motion.
+\item \textbf{Pulmonary valve regurgitation.} Useful imaging findings include: Retrograde diastolic flow.
+\item \textbf{Pulmonary valve stenosis.} Useful imaging findings include: Elevated transpulmonary flow velocity.
+\item \textbf{Rheumatic heart disease.} Useful imaging findings include: Leaflet thickening, commissural fusion.
+\item \textbf{Tricuspid regurgitation.} Useful imaging findings include: Retrograde systolic flow.
+\item \textbf{Tricuspid stenosis.} Useful imaging findings include: Restricted valve opening, increased pressure gradient.
+\end{enumerate}
+
+\subsection{Heart failure and ventricular dysfunction}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Biventricular dysfunction.} Useful imaging findings include: Impaired function of both ventricles.
+\item \textbf{Heart failure with mildly reduced ejection fraction (HFmrEF).} Useful imaging findings include: Mildly reduced ejection fraction.
+\item \textbf{Heart failure with preserved ejection fraction (HFpEF).} Useful imaging findings include: Preserved ejection fraction; diastolic measures can support but do not establish the diagnosis without clinical context.
+\item \textbf{Heart failure with reduced ejection fraction (HFrEF).} Useful imaging findings include: Reduced left ventricular ejection fraction.
+\item \textbf{Left atrial enlargement.} Useful imaging findings include: Increased left atrial volume.
+\item \textbf{Left ventricular diastolic dysfunction.} Useful imaging findings include: Abnormal ventricular relaxation and filling.
+\item \textbf{Left ventricular dilatation.} Useful imaging findings include: Increased ventricular chamber dimensions.
+\item \textbf{Left ventricular hypertrophy.} Useful imaging findings include: Increased myocardial wall thickness or mass.
+\item \textbf{Right atrial enlargement.} Useful imaging findings include: Increased right atrial dimensions.
+\item \textbf{Right ventricular dilatation.} Useful imaging findings include: Enlarged right ventricular chamber.
+\item \textbf{Right ventricular failure.} Useful imaging findings include: Reduced right ventricular systolic function.
+\item \textbf{Right ventricular hypertrophy.} Useful imaging findings include: Increased right ventricular wall thickness.
+\end{enumerate}
+
+\subsection{Ischemic heart disease}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Acute myocardial infarction.} Useful imaging findings include: Regional wall-motion abnormalities.
+\item \textbf{Hibernating myocardium.} Useful imaging findings include: Dysfunctional myocardium with contractile reserve.
+\item \textbf{Ischemic mitral regurgitation.} Useful imaging findings include: Leaflet tethering and regurgitant flow.
+\item \textbf{Left ventricular aneurysm.} Useful imaging findings include: Dyskinetic ventricular outpouching.
+\item \textbf{Left ventricular free-wall rupture.} Useful imaging findings include: Myocardial disruption, hemopericardium.
+\item \textbf{Left ventricular pseudoaneurysm.} Useful imaging findings include: Contained ventricular rupture.
+\item \textbf{Myocardial ischemia.} Useful imaging findings include: Inducible wall-motion abnormalities during stress.
+\item \textbf{Previous myocardial infarction.} Useful imaging findings include: Regional myocardial thinning and akinesia.
+\item \textbf{Stunned myocardium.} Useful imaging findings include: Transient myocardial contractile dysfunction.
+\item \textbf{Ventricular septal rupture.} Useful imaging findings include: Acquired interventricular communication.
+\end{enumerate}
+
+\subsection{Pericardial diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Cardiac tamponade.} Useful imaging findings include: Right-sided chamber collapse and respiratory flow variation.
+\item \textbf{Congenital absence of the pericardium.} Useful imaging findings include: Abnormal cardiac position and mobility.
+\item \textbf{Constrictive pericarditis.} Useful imaging findings include: Septal bounce and ventricular interdependence.
+\item \textbf{Effusive-constrictive pericarditis.} Useful imaging findings include: Pericardial fluid with constrictive physiology.
+\item \textbf{Hemopericardium.} Useful imaging findings include: Pericardial fluid, sometimes with echogenic clot.
+\item \textbf{Pericardial cyst.} Useful imaging findings include: Extracardiac cystic structure.
+\item \textbf{Pericardial effusion.} Useful imaging findings include: Echo-free space surrounding the heart.
+\end{enumerate}
+
+\subsection{Congenital heart diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Anomalous left coronary artery from pulmonary artery (ALCAPA).} Useful imaging findings include: Abnormal coronary origin and flow.
+\item \textbf{Aortic valve atresia.} Useful imaging findings include: Absent direct flow through the aortic valve.
+\item \textbf{Atrial septal defect (ASD).} Useful imaging findings include: Interatrial communication.
+\item \textbf{Atrioventricular septal defect.} Useful imaging findings include: Abnormal atrioventricular junction and septal defects.
+\item \textbf{Coarctation of the aorta.} Useful imaging findings include: Aortic narrowing with accelerated blood flow.
+\item \textbf{Congenital coronary artery fistula.} Useful imaging findings include: Abnormal coronary vascular communication.
+\item \textbf{Congenital corrected transposition.} Useful imaging findings include: Atrioventricular and ventriculoarterial discordance.
+\item \textbf{Congenital submitral aneurysm.} Useful imaging findings include: Ventricular outpouching beneath the mitral annulus.
+\item \textbf{Cor triatriatum.} Useful imaging findings include: Abnormal membrane dividing an atrial chamber.
+\item \textbf{Double-outlet right ventricle.} Useful imaging findings include: Both great arteries arising predominantly from the right ventricle.
+\item \textbf{Ebstein anomaly.} Useful imaging findings include: Apical displacement of tricuspid valve leaflets.
+\item \textbf{Hypoplastic left heart syndrome.} Useful imaging findings include: Underdeveloped left-sided cardiac structures.
+\item \textbf{Interrupted aortic arch.} Useful imaging findings include: Discontinuity of the aortic arch.
+\item \textbf{Partial anomalous pulmonary venous return.} Useful imaging findings include: Partial abnormal pulmonary venous drainage.
+\item \textbf{Patent ductus arteriosus (PDA).} Useful imaging findings include: Persistent communication between aorta and pulmonary artery.
+\item \textbf{Patent foramen ovale (PFO).} Useful imaging findings include: Interatrial shunting, often demonstrated with bubble study.
+\item \textbf{Persistent left superior vena cava.} Useful imaging findings include: Dilated coronary sinus, abnormal venous drainage.
+\item \textbf{Pulmonary atresia.} Useful imaging findings include: Absent direct flow through the pulmonary valve.
+\item \textbf{Sinus of Valsalva aneurysm.} Useful imaging findings include: Abnormal aortic sinus dilatation.
+\item \textbf{Tetralogy of Fallot.} Useful imaging findings include: VSD, overriding aorta, right ventricular outflow obstruction and hypertrophy.
+\item \textbf{Total anomalous pulmonary venous return.} Useful imaging findings include: Abnormal pulmonary venous drainage.
+\item \textbf{Transposition of the great arteries.} Useful imaging findings include: Ventriculoarterial discordance.
+\item \textbf{Tricuspid atresia.} Useful imaging findings include: Absent functional tricuspid valve opening.
+\item \textbf{Truncus arteriosus.} Useful imaging findings include: Single common arterial trunk.
+\item \textbf{Ventricular septal defect (VSD).} Useful imaging findings include: Interventricular communication.
+\end{enumerate}
+
+\subsection{Cardiac infections and inflammatory diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Cardiac fistula associated with endocarditis.} Useful imaging findings include: Abnormal intracardiac flow communication.
+\item \textbf{Infective endocarditis.} Useful imaging findings include: Possible vegetations or complications; a negative TTE does not exclude disease when clinical suspicion remains.
+\item \textbf{Libman--Sacks endocarditis.} Useful imaging findings include: Sterile valvular vegetations.
+\item \textbf{Myocarditis.} Useful imaging findings include: Global or regional ventricular dysfunction.
+\item \textbf{Nonbacterial thrombotic endocarditis.} Useful imaging findings include: Sterile valvular masses.
+\item \textbf{Perivalvular abscess.} Useful imaging findings include: Abnormal perivalvular cavity or thickening.
+\item \textbf{Prosthetic valve endocarditis.} Useful imaging findings include: Possible vegetation, prosthetic dysfunction or dehiscence; prosthetic shadowing can limit TTE and TEE.
+\item \textbf{Rheumatic carditis.} Useful imaging findings include: Valvular inflammation and regurgitation.
+\end{enumerate}
+
+\subsection{Intracardiac tumors and masses}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Atrial myxoma.} Useful imaging findings include: Mobile intracavitary mass.
+\item \textbf{Cardiac angiosarcoma.} Useful imaging findings include: Irregular infiltrative mass.
+\item \textbf{Cardiac fibroma.} Useful imaging findings include: Solid intramyocardial mass.
+\item \textbf{Cardiac lipoma.} Useful imaging findings include: Well-defined cardiac mass.
+\item \textbf{Cardiac lymphoma.} Useful imaging findings include: Infiltrative myocardial or intracardiac mass.
+\item \textbf{Cardiac metastases.} Useful imaging findings include: Abnormal myocardial or pericardial masses.
+\item \textbf{Cardiac papillary fibroelastoma.} Useful imaging findings include: Small mobile valvular mass.
+\item \textbf{Cardiac rhabdomyoma.} Useful imaging findings include: Intramyocardial masses.
+\item \textbf{Lambl excrescences.} Useful imaging findings include: Thin filamentous valvular structures.
+\item \textbf{Left atrial appendage thrombus.} Useful imaging findings include: Intracavitary mass visualized predominantly with TEE.
+\item \textbf{Left atrial thrombus.} Useful imaging findings include: Mass within the left atrium.
+\item \textbf{Left ventricular thrombus.} Useful imaging findings include: Intracavitary mass, frequently near the apex.
+\item \textbf{Right atrial thrombus.} Useful imaging findings include: Intracavitary right atrial mass.
+\item \textbf{Right ventricular thrombus.} Useful imaging findings include: Intracavitary right ventricular mass.
+\end{enumerate}
+
+\subsection{Aortic diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Aortic annuloectasia.} Useful imaging findings include: Dilatation of the aortic annulus and root.
+\item \textbf{Aortic atherosclerosis.} Useful imaging findings include: Echogenic aortic plaques.
+\item \textbf{Aortic dissection.} Useful imaging findings include: Intimal flap may be seen in accessible segments; echocardiography does not assess the entire aorta.
+\item \textbf{Aortic intramural hematoma.} Useful imaging findings include: Possible aortic wall thickening; findings are nonspecific and CT or MRI is generally needed.
+\item \textbf{Aortic root abscess.} Useful imaging findings include: Abnormal periannular cavity.
+\item \textbf{Aortic root dilatation.} Useful imaging findings include: Increased aortic root diameter.
+\item \textbf{Ascending aortic aneurysm.} Useful imaging findings include: Enlarged ascending aorta.
+\end{enumerate}
+
+\subsection{Pulmonary circulation}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Acute pulmonary embolism.} Useful imaging findings include: Possible right ventricular strain or dilatation; a normal echocardiogram does not exclude PE.
+\item \textbf{Chronic thromboembolic pulmonary hypertension.} Useful imaging findings include: Right ventricular hypertrophy and pressure overload; echocardiography does not identify the thromboembolic obstruction.
+\item \textbf{Cor pulmonale.} Useful imaging findings include: Right ventricular structural and functional abnormalities.
+\item \textbf{Eisenmenger syndrome.} Useful imaging findings include: Pulmonary hypertension with bidirectional or reversed shunting.
+\item \textbf{Pulmonary artery aneurysm.} Useful imaging findings include: Pulmonary artery dilatation.
+\item \textbf{Pulmonary artery stenosis.} Useful imaging findings include: Localized flow acceleration.
+\item \textbf{Pulmonary hypertension.} Useful imaging findings include: Elevated estimated pulmonary pressure; echocardiography estimates probability and does not replace catheter confirmation when indicated.
+\end{enumerate}
+
+Echocardiography can demonstrate the hemodynamic consequences of pulmonary embolism but cannot reliably exclude it.
+
+When endocarditis remains clinically suspected despite a nondiagnostic study, additional imaging, often TEE, may be required. The choice depends on the patient, suspected complication, and initial image quality.
+
+\subsection{Postoperative and device-related conditions}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Cardiac device-related perforation.} Useful imaging findings include: Abnormal lead position, possible pericardial effusion.
+\item \textbf{Left atrial appendage occluder leakage.} Useful imaging findings include: Residual flow around the occlusion device.
+\item \textbf{Left ventricular assist device obstruction.} Useful imaging findings include: Abnormal cannula flow characteristics.
+\item \textbf{Pacemaker lead-associated endocarditis.} Useful imaging findings include: Vegetation attached to intracardiac lead.
+\item \textbf{Pacemaker lead-associated thrombus.} Useful imaging findings include: Mass attached to intracardiac lead.
+\item \textbf{Prosthetic valve dehiscence.} Useful imaging findings include: Abnormal rocking motion of prosthetic valve.
+\item \textbf{Residual atrial septal defect.} Useful imaging findings include: Persistent interatrial shunting.
+\item \textbf{Residual ventricular septal defect.} Useful imaging findings include: Persistent interventricular shunting.
+\end{enumerate}
+
+\subsection{Summary}
+\begin{center}
+\begin{tabular}{@{}p{0.70\textwidth}r@{}}
+\toprule
+\textbf{Disease category} & \textbf{Entries} \\
+\midrule
+Aortic diseases & 7 \\
+Cardiomyopathies & 15 \\
+Congenital heart diseases & 25 \\
+Heart failure and ventricular dysfunction & 12 \\
+Infections and inflammatory diseases & 8 \\
+Intracardiac tumors and masses & 14 \\
+Ischemic heart disease & 10 \\
+Pericardial diseases & 7 \\
+Postoperative and device-related conditions & 8 \\
+Pulmonary circulation & 7 \\
+Valvular heart diseases & 20 \\
+\midrule
+\textbf{Total} & \textbf{133} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Types of echocardiography}
+\begin{longtable}{@{}p{0.40\textwidth}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Technique} & \textbf{Primary diagnostic application} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Technique} & \textbf{Primary diagnostic application} \\
+\midrule
+\endhead
+2D echocardiography & Structural cardiac abnormalities \\
+3D echocardiography & Volumetric and complex anatomical assessment \\
+Color Doppler echocardiography & Abnormal intracardiac blood flow \\
+Contrast echocardiography & Chamber delineation and shunt assessment \\
+Fetal echocardiography & Congenital cardiac abnormalities \\
+M-mode echocardiography & Cardiac dimensions and tissue motion \\
+Speckle-tracking echocardiography & Myocardial deformation and strain \\
+Spectral Doppler echocardiography & Flow velocities and pressure gradients \\
+Stress echocardiography & Inducible myocardial ischemia \\
+Tissue Doppler imaging & Myocardial tissue velocities \\
+Transesophageal echocardiography (TEE) & Detailed valvular and intracardiac examination \\
+Transthoracic echocardiography (TTE) & Routine cardiac structural and functional assessment \\
+\bottomrule
+\end{longtable}
+
+\subsection{Quantitative parameters}
+For developing an echocardiographic medical imaging dataset, the following measurements are particularly important.
+
+\begin{longtable}{@{}p{0.64\textwidth}p{0.30\textwidth}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Abbreviation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parameter} & \textbf{Abbreviation} \\
+\midrule
+\endhead
+Aortic valve area & AVA \\
+Cardiac index & CI \\
+Cardiac output & CO \\
+Early-to-late transmitral flow velocity ratio & E/A \\
+Effective regurgitant orifice area & EROA \\
+Global longitudinal strain & GLS \\
+Left atrial volume index & LAVI \\
+Left ventricular ejection fraction & LVEF \\
+Left ventricular end-diastolic volume & LVEDV \\
+Left ventricular end-systolic volume & LVESV \\
+Left ventricular mass index & LVMI \\
+Mitral valve area & MVA \\
+Pulmonary artery systolic pressure & PASP \\
+Regurgitant fraction & RF \\
+Regurgitant volume & RVol \\
+Right ventricular fractional area change & RVFAC \\
+Stroke volume & SV \\
+Transmitral-to-annular early diastolic velocity ratio & E/e$^{\prime}$ \\
+Tricuspid annular plane systolic excursion & TAPSE \\
+\bottomrule
+\end{longtable}
+
+\subsection{Published medical images and datasets}
+\begin{longtable}{@{}p{0.40\textwidth}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Source} & \textbf{Primary utility} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Source} & \textbf{Primary utility} \\
+\midrule
+\endhead
+American Society of Echocardiography & Clinical guidelines and diagnostic criteria \\
+CAMUS Dataset & Cardiac ultrasound segmentation \\
+EchoNet-Dynamic & Annotated echocardiographic videos \\
+Echopedia & Educational echocardiographic images \\
+European Association of Cardiovascular Imaging & Cardiovascular imaging standards \\
+PubMed Central & Published clinical images and videos \\
+Radiopaedia & Clinical imaging cases \\
+\bottomrule
+\end{longtable}
+
+\subsection{Selected clinical guidance}
+The following professional guidance supports interpretation of the findings and limitations summarized in this chapter:
+\begin{itemize}
+\item \href{https://academic.oup.com/eurheartj/article/44/37/3503/7246608}{2023 ESC Guidelines for the management of cardiomyopathies} (trabeculation and cardiomyopathy assessment).
+\item \href{https://ashpublications.org/bloodadvances/article/doi/10.1182/bloodadvances.2025017073/566264}{ASH clinical practice guidance on diagnosis of light-chain amyloidosis} (cardiac findings require etiologic confirmation).
+\item \href{https://academic.oup.com/eurheartj/article/44/39/3948/7243107}{2023 ESC Guidelines for the management of endocarditis} (multimodality imaging and prosthetic-valve limitations).
+\item \href{https://www.asecho.org/wp-content/uploads/2025/07/Left-Ventricular-Diastolic-Function.pdf}{ASE 2025 recommendations for evaluation of left ventricular diastolic function}.
+\item \href{https://www.asecho.org/wp-content/uploads/2024/01/PIIS0894731723005333.pdf}{ASE guideline for evaluation of prosthetic valve function}.
+\item \href{https://academic.oup.com/eurheartj/article/41/4/543/5556136}{2019 ESC Guidelines for acute pulmonary embolism} (echocardiography in risk assessment, not exclusion).
+\end{itemize}
+
+For medical imaging research, echocardiography should primarily be treated as a spatiotemporal imaging modality rather than a static image modality. Many abnormalities require an entire cardiac cycle, multiple anatomical views, and quantitative Doppler measurements.
+
