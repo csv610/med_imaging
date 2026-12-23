@@ -1,90 +1,20 @@
-\documentclass[11pt,a4paper]{article}
+\chapter{Functional Magnetic Resonance Imaging (fMRI)}
+\label{ch:functional_mri}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{geometry}
-\geometry{top=1in, bottom=1in, left=1in, right=1in}
+% Chapter-opening illustrated modality infographic.
+\begin{center}
+\includegraphics[width=\textwidth,keepaspectratio]{modalities/infographics/fmri_realistic.png}
+\end{center}
+\begin{center}\footnotesize BOLD fMRI maps task-related changes in blood oxygenation, an indirect hemodynamic signal rather than a direct recording of neuronal firing. AI-generated illustration; activation maps are not research data.\end{center}
 
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{multirow}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{caption}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\usepackage{hyperref}
+\section{Overview}
+Functional magnetic resonance imaging (fMRI) is a specialized MRI technique that measures changes in blood oxygenation and hemodynamics associated with neuronal activity. Most clinical and research applications use the blood oxygen level-dependent (BOLD) signal.
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=teal!80!black,
-    citecolor=teal!80!black,
-    urlcolor=blue!70!black,
-    pdftitle={Functional Magnetic Resonance Imaging: Biophysical Principles, BOLD Contrast Physics, Neurovascular Coupling, Experimental Design, Statistical Parametric Mapping, and Clinical Applications},
-    pdfauthor={Chaman Singh Verma}
-}
+Unlike conventional MRI, which primarily examines anatomical and pathological abnormalities, fMRI investigates functional localization of brain regions, functional connectivity, reorganization of neural networks, abnormal activation patterns, cognitive, sensory and motor functions, and hemodynamic responses associated with neuronal activity.
 
-% Custom styled boxes
-\newtcolorbox{clinicalpearl}[1][]{
-    colback=teal!5!white,
-    colframe=teal!75!black,
-    fonttitle=\bfseries\sffamily,
-    title={Clinical Pearl: #1},
-    arc=2mm,
-    boxrule=0.8pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt,
-    breakable
-}
+fMRI is predominantly a research modality, with relatively limited routine clinical applications. Presurgical motor and language mapping are established clinical uses in selected cases. Many reported associations in the catalogues below are group-level research findings and are not validated as individual diagnostic tests.
 
-\newtcolorbox{physicsbox}[1][]{
-    colback=blue!5!white,
-    colframe=blue!70!black,
-    fonttitle=\bfseries\sffamily,
-    title={fMRI Physics and Biophysics: #1},
-    arc=2mm,
-    boxrule=0.8pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt,
-    breakable
-}
-
-\newtcolorbox{qcbox}[1][]{
-    colback=purple!5!white,
-    colframe=purple!70!black,
-    fonttitle=\bfseries\sffamily,
-    title={Protocol and Preprocessing Guideline: #1},
-    arc=2mm,
-    boxrule=0.8pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt,
-    breakable
-}
-
-\title{\textbf{\huge Functional Magnetic Resonance Imaging:}\\[0.4em]
-\Large Biophysical Principles, BOLD Contrast Physics, Neurovascular Coupling, Experimental Design, Statistical Parametric Mapping, and Clinical Applications}
-
-\author{\textbf{Chaman Singh Verma} \\
-\textit{Department of Medical Imaging and Computation} \\
-\small \textsf{Comprehensive Reference Guide for Neuroradiologists,}\\[0.2em]
-\small \textsf{Medical Physicists, Cognitive Neuroscientists, and Neurosurgeons}}
-
-\date{\today}
-
-\begin{document}
-
-\maketitle
-
-\begin{abstract}
-Functional Magnetic Resonance Imaging (fMRI) is the premier non-invasive modality for mapping human brain function, cognitive architecture, and distributed neural networks with millimeter-scale spatial localization and second-scale temporal resolution. Rather than recording electrical action potentials directly, fMRI exploits the intricate physiology of neurovascular coupling via the Blood Oxygenation Level Dependent (BOLD) effect. Local neuronal depolarization triggers a cascade of astrocytic and metabolic signaling events that elicit regional hyperemia far in excess of instantaneous cellular oxygen consumption ($\text{CMRO}_2$). This focal hyperoxygenation flushes strongly paramagnetic deoxyhemoglobin ($d\text{Hb}$) out of the capillary and venular microvasculature, replacing it with diamagnetic oxyhemoglobin ($Hb\text{O}_2$). The consequent reduction in local microscopic magnetic susceptibility gradients mitigates intravoxel dephasing, attenuating the effective transverse relaxation rate ($R_2^* = 1/T_2^*$) and manifesting as an intelligible signal increase in $T_2^*$-weighted gradient-echo echo-planar imaging (GE-EPI).
-
-This comprehensive treatise delivers an exhaustive exposition of the physical, biophysical, computational, and clinical science underpinning modern functional neuroimaging. We formulate the quantum and classical magnetochemistry of hemoglobin, quantitatively establishing the relationship between intra-/extravascular susceptibility shifts and transverse decay. We dissect the physiological machinery of neurovascular coupling and mathematically characterize the canonical Hemodynamic Response Function (HRF) using the double-gamma distribution and the biophysical Davis model. Ultrafast pulse sequence architectures—including 2D/3D gradient-echo EPI, spin-echo EPI, Simultaneous Multi-Slice (SMS) multiband excitation, and parallel imaging—are rigorously evaluated alongside k-space trajectories. We detail task-based paradigms (block designs vs. fast event-related designs) and delineate the complete spatial/temporal preprocessing trajectory: slice timing correction, 6-degree-of-freedom rigid-body realignment, susceptibility distortion unwarping (topup/blip-up blip-down), coregistration, stereotactic spatial normalization (MNI152), and high-pass temporal filtering.
-
-The mathematical formulation of the mass-univariate General Linear Model (GLM) is presented in full matrix notation, incorporating prewhitened noise covariance architectures, convolution operators, and Random Field Theory (RFT) for rigorous Family-Wise Error (FWE) multiple comparison control. Furthermore, we provide a deep analysis of resting-state fMRI (rs-fMRI), spontaneous low-frequency fluctuations ($0.01\text{--}0.1\text{ Hz}$), seed-based correlation, spatial Independent Component Analysis (ICA), graph theoretical topology, and canonical resting-state networks (Default Mode, Salience, and Central Executive networks). Finally, we elucidate high-stakes clinical translation—most notably presurgical functional localization of motor and eloquent language cortices, neurovascular uncoupling pitfalls in high-grade gliomas, ultra-high field (7T/11.7T) submillimeter laminar fMRI, and multi-modal integration with EEG, MEG, and PET.
-\end{abstract}
-
-\tableofcontents
-\newpage
+ Individual findings have not been independently verified against published studies or clinical guidelines.
 
 \section{Introduction and Historical Milestones}
 Functional Magnetic Resonance Imaging (fMRI) has radically transformed human neuroscience, neuropsychiatry, and neurosurgery over the past three decades. By providing a non-invasive, radiation-free window into the functioning human central nervous system in vivo, fMRI bridges the divide between macroscopic neuroanatomy and microscopic neurophysiology. 
@@ -103,7 +33,7 @@ Today, fMRI constitutes the overwhelming majority of all published neuroimaging 
 
 \begin{figure}[htbp]
 \centering
-\begin{tcolorbox}[colback=teal!5!white,colframe=teal!60!black,title=\textbf{Chronological Timeline of Functional Neuroimaging Milestones},width=\linewidth]
+\begin{notebox}[Illustrative fMRI concept]
 \small
 \begin{itemize}[leftmargin=1.5em]
     \item \textbf{1936:} Discovery of the paramagnetism of deoxyhemoglobin by Linus Pauling and Charles Coryell.
@@ -117,9 +47,9 @@ Today, fMRI constitutes the overwhelming majority of all published neuroimaging 
     \item \textbf{2010s:} Human Connectome Project (HCP) introduces Simultaneous Multi-Slice (SMS) multiband imaging, sub-second TRs, and multimodal cortical parcellation.
     \item \textbf{2020s:} Submillimeter ultra-high field (7T/11.7T) laminar and columnar fMRI decodes feedforward vs. feedback cortical circuits.
 \end{itemize}
-\end{tcolorbox}
+\end{notebox}
 \caption{Key milestones in the historical evolution of BOLD fMRI.}
-\label{fig:milestones}
+\label{fig:fmri_milestones}
 \end{figure}
 
 \section{Biophysical Foundations of the BOLD Contrast}
@@ -159,7 +89,7 @@ As water molecules diffuse through these non-uniform field gradients during the 
 \end{equation}
 where $R_2$ is the irreversible transverse relaxation rate (probed by spin-echo sequences), and $R_2'$ represents the reversible dephasing caused by static field inhomogeneities (refocusable by a $180^\circ$ RF pulse).
 
-\begin{physicsbox}[Quantum Mechanics of Blood Paramagnetism]
+\begin{notebox}[Quantum Mechanics of Blood Paramagnetism]
 The molar magnetic susceptibility of deoxyhemoglobin is governed by Curie's Law of paramagnetism:
 \begin{equation}
     \chi_{\text{para}} = \frac{N_A \mu_{\text{eff}}^2 \mu_0}{3 k_B T}
@@ -169,7 +99,7 @@ where $N_A$ is Avogadro's number, $k_B$ is Boltzmann's constant, $T$ is absolute
     \mu_{\text{eff}} = 2\sqrt{2(2+1)} \mu_B = 2\sqrt{6}\mu_B \approx 4.90 \mu_B
 \end{equation}
 This large electronic magnetic moment is approximately $1000$ times stronger than the nuclear magnetic moment of a proton ($\mu_p \approx 1.41 \times 10^{-26}\,\text{J/T}$ vs. $\mu_B \approx 9.27 \times 10^{-24}\,\text{J/T}$), explaining why microvascular deoxyhemoglobin exerts profound magnetic field gradients that heavily dephase surrounding water spins.
-\end{physicsbox}
+\end{notebox}
 
 \subsection{Intravascular vs. Extravascular Regimes}
 The BOLD signal arises from two distinct compartments whose relative contributions depend on vessel caliber and magnetic field strength:
@@ -226,7 +156,7 @@ The BOLD signal does not track neuronal activity instantaneously; it is low-pass
 
 \begin{figure}[htbp]
 \centering
-\begin{tcolorbox}[colback=blue!5!white,colframe=blue!60!black,title=\textbf{Temporal Phases of the Hemodynamic Response Function (HRF)},width=\linewidth]
+\begin{notebox}[Illustrative fMRI concept]
 \small
 \begin{enumerate}[leftmargin=1.5em]
     \item \textbf{Initial Dip ($t = 0.5\text{--}2.0\text{ s}$):} A subtle, transient negative signal decrease of $0.1\text{--}0.5\%$. This reflects instantaneous focal oxygen extraction by active synapses prior to the onset of the hyperemic flow increase, leading to a transient surge in microvascular $[d\text{Hb}]$. While highly localized to parenchymal capillary beds, the initial dip is elusive and rarely detected reliably at 1.5T/3T due to low SNR.
@@ -234,9 +164,9 @@ The BOLD signal does not track neuronal activity instantaneously; it is low-pass
     \item \textbf{Post-Stimulus Undershoot ($t = 10\text{--}20\text{ s}$):} Following cessation of neural activity, the BOLD signal dips below the baseline for up to 15 seconds. Two primary biophysical mechanisms explain this: (a) \textbf{delayed venous compliance} (the "Balloon Model" of Buxton), where downstream venules remain passively distended with deoxygenated blood while arteriolar inflow has ceased, and (b) \textbf{prolonged oxidative metabolism}, where $\text{CMRO}_2$ remains elevated to replenish glycogen stores after CBF has normalized.
     \item \textbf{Return to Baseline ($t = 20\text{--}30\text{ s}$):} Vascular tone, blood volume, and metabolic rates fully recover to resting steady state.
 \end{enumerate}
-\end{tcolorbox}
+\end{notebox}
 \caption{Temporal anatomy of the canonical hemodynamic response function.}
-\label{fig:hrf_phases}
+\label{fig:fmri_hrf_phases}
 \end{figure}
 
 \subsection{Mathematical Formulation: Double-Gamma HRF}
@@ -264,7 +194,7 @@ Echo-Planar Imaging (EPI), conceived by Sir Peter Mansfield in 1977, remains the
 
 \begin{figure}[htbp]
 \centering
-\begin{tcolorbox}[colback=teal!5!white,colframe=teal!60!black,title=\textbf{Single-Shot 2D GE-EPI Pulse Sequence Architecture},width=\linewidth]
+\begin{notebox}[Illustrative fMRI concept]
 \small
 \begin{enumerate}[leftmargin=1.5em]
     \item \textbf{Slice Selective RF Excitation:} A selective $90^\circ$ (or Ernst angle $\alpha_{\text{Ernst}}$) RF pulse is applied concurrently with a slice selection gradient ($G_z$).
@@ -273,9 +203,9 @@ Echo-Planar Imaging (EPI), conceived by Sir Peter Mansfield in 1977, remains the
     \item \textbf{Phase Encoding Blips:} Short gradient blips along $G_y$ are executed at each zero-crossing of $G_x$, stepping through phase-encoding lines in a zig-zag (boustrophedon) raster through $k$-space.
     \item \textbf{Acquisition Duration:} The entire echo train length (ETL) typically lasts $30\text{--}60\text{ ms}$, terminating before transverse magnetization has completely decayed via $T_2^*$.
 \end{enumerate}
-\end{tcolorbox}
+\end{notebox}
 \caption{Mechanics of single-shot Echo-Planar Imaging.}
-\label{fig:epi_physics}
+\label{fig:fmri_epi_physics}
 \end{figure}
 
 \subsection{Optimum Echo Time (TE) for BOLD Contrast}
@@ -334,7 +264,7 @@ An increasingly vital paradigm involves continuous naturalistic stimulation, suc
 \centering
 \small
 \caption{Comparison of Experimental Paradigms in Functional Neuroimaging.}
-\label{tab:paradigms}
+\label{tab:fmri_paradigms}
 \begin{tabular}{p{3.2cm} p{3.6cm} p{3.6cm} p{3.6cm}}
 \toprule
 \textbf{Property} & \textbf{Block Design} & \textbf{Rapid Event-Related} & \textbf{Naturalistic Viewing} \\
@@ -353,21 +283,21 @@ Raw fMRI time series data contain significant non-neuronal noise, head motion, h
 
 \begin{figure}[htbp]
 \centering
-\begin{tcolorbox}[colback=purple!5!white,colframe=purple!60!black,title=\textbf{Standard fMRI Preprocessing Pipeline Sequence},width=\linewidth]
+\begin{notebox}[Illustrative fMRI concept]
 \small
 \textbf{Raw DICOM} $\longrightarrow$ \textbf{BIDS NIfTI} $\longrightarrow$ \textbf{Slice Timing Correction} $\longrightarrow$ \textbf{Rigid-Body Motion Realignment (6-DOF)} $\longrightarrow$ \textbf{Susceptibility Distortion Correction (topup/fieldmap)} $\longrightarrow$ \textbf{Anatomical Coregistration (BBR)} $\longrightarrow$ \textbf{Stereotactic Spatial Normalization (MNI152)} $\longrightarrow$ \textbf{Spatial Smoothing (FWHM)} $\longrightarrow$ \textbf{Temporal High-Pass Filtering} $\longrightarrow$ \textbf{GLM Statistical Modeling}
-\end{tcolorbox}
+\end{notebox}
 \caption{Schematic representation of sequential fMRI preprocessing operations.}
-\label{fig:preprocessing_flow}
+\label{fig:fmri_preprocessing_flow}
 \end{figure}
 
 \subsection{Slice Timing Correction (STC)}
 In multi-slice 2D EPI, individual slices within a whole-brain volume are acquired sequentially rather than instantaneously. For a $\text{TR} = 2.0\text{ s}$ sequence collecting 40 slices, slice 40 is sampled almost 2 seconds after slice 1. 
 
 If this timing offset is ignored, an identical neural event will be assigned an apparent phase shift in the hemodynamic response across slices. Slice timing correction shifts each voxel's time course using temporal sinc interpolation or Fourier phase shifting to align all slices to a single reference timepoint (typically the midpoint of the TR: $\text{TR}/2$). 
-\begin{qcbox}[When to Skip Slice Timing Correction]
+\begin{notebox}[When to Skip Slice Timing Correction]
 With the advent of Simultaneous Multi-Slice (SMS) multiband imaging where TR is compressed to $0.6\text{--}0.8\text{ s}$, the temporal error across slices drops below $400\text{ ms}$, rendering slice timing correction largely optional or even counterproductive, as temporal interpolation may introduce subtle high-frequency artifacts.
-\end{qcbox}
+\end{notebox}
 
 \subsection{Head Motion Correction (Realignment)}
 Subject head motion is the most insidious confound in functional neuroimaging. Even sub-millimeter head displacements induce substantial pseudo-functional signal shifts at sharp tissue interfaces (e.g., grey-matter/CSF boundaries) where spatial gradients in voxel intensity are steep.
@@ -481,7 +411,7 @@ Because an entire brain volume contains $100,000\text{--}200,000$ active voxels,
 
 \begin{figure}[htbp]
 \centering
-\begin{tcolorbox}[colback=teal!5!white,colframe=teal!60!black,title=\textbf{Methodologies for Multiple Comparisons Correction in fMRI},width=\linewidth]
+\begin{notebox}[Illustrative fMRI concept]
 \small
 \begin{enumerate}[leftmargin=1.5em]
     \item \textbf{Bonferroni Correction (Family-Wise Error - FWE):} Controls the probability of making even one false positive across the entire volume by dividing $\alpha$ by the number of independent tests ($V$):
@@ -504,9 +434,9 @@ Because an entire brain volume contains $100,000\text{--}200,000$ active voxels,
     \end{equation}
     FDR adapts dynamically to signal extent, offering greater statistical sensitivity than FWE when widespread, distributed activation networks are engaged.
 \end{enumerate}
-\end{tcolorbox}
+\end{notebox}
 \caption{Comparative frameworks for statistical multiple comparisons control.}
-\label{fig:multiple_comparisons}
+\label{fig:fmri_multiple_comparisons}
 \end{figure}
 
 \section{Resting-State fMRI and Functional Connectivity}
@@ -523,9 +453,9 @@ Because rs-fMRI lacks an explicit task design matrix, spurious physiological osc
     \item Motion scrubbing: Detecting individual volumes contaminated by excessive instantaneous motion (Framewise Displacement $\text{FD} > 0.5\text{ mm}$ or root-mean-square intensity change $\text{DVARS} > 3\text{--}5\%$) and removing or censoring them with dedicated delta-function regressors.
 \end{enumerate}
 
-\begin{qcbox}[The Global Signal Regression (GSR) Debate]
+\begin{notebox}[The Global Signal Regression (GSR) Debate]
 The \textbf{Global Signal} represents the average time series across all voxels in the entire brain. Regressing out the global signal dramatically enhances anatomical contrast between networks and abolishes ubiquitous positive motion correlations. However, Vincent et al. and Murphy et al. mathematically proved that global signal regression forces the distribution of correlation coefficients to have a mean of zero, mathematically mandating the emergence of \textbf{artificial anti-correlations} (spurious negative functional connectivity) that may not reflect biological inhibition.
-\end{qcbox}
+\end{notebox}
 
 \subsection{Analytical Modalities for Resting-State Data}
 Functional connectivity (statistical dependency between spatially segregated neuroanatomical regions) is quantified using four primary frameworks:
@@ -566,7 +496,7 @@ Extensive data-driven clustering across hundreds of thousands of healthy subject
 \centering
 \small
 \caption{Major Canonical Resting-State Networks of the Human Brain.}
-\label{tab:rsn_networks}
+\label{tab:fmri_rsn_networks}
 \begin{tabular}{p{3.8cm} p{5.5cm} p{5.2cm}}
 \toprule
 \textbf{Network Name} & \textbf{Key Anatomical Nodes} & \textbf{Primary Cognitive / Behavioral Domain} \\
@@ -594,7 +524,7 @@ While cognitive neuroscience constitutes the largest volume of basic research, f
 \subsection{Presurgical Functional Mapping}
 The primary clinical application of fMRI is presurgical planning in patients harboring brain neoplasms (high-grade gliomas, meningiomas, brain metastases) or vascular lesions (arteriovenous malformations, cavernomas) adjacent to eloquent cortex. The neurosurgical objective is \textbf{maximal safe resection}: achieving gross total tumor removal while avoiding catastrophic postoperative neurological deficits.
 
-\begin{clinicalpearl}[Presurgical Eloquent Cortex Localization]
+\begin{notebox}[Presurgical Eloquent Cortex Localization]
 Presurgical fMRI addresses three core surgical mandates:
 \begin{enumerate}
     \item \textbf{Motor Mapping:} Finger tapping, toe curling, and tongue movement protocols reliably identify the primary motor cortex (precentral gyrus, "hand knob" anatomy) and supplementary motor area (SMA). Determining the exact spatial distance from the tumor margin to the motor strip guides safe surgical margins (a distance $< 5\text{ mm}$ indicates high risk of permanent motor deficit).
@@ -605,7 +535,7 @@ Presurgical fMRI addresses three core surgical mandates:
     where $\text{LI} > +0.2$ indicates left-hemispheric dominance, $\text{LI} < -0.2$ indicates right-hemispheric dominance, and $|\text{LI}| \le 0.2$ indicates bilateral/mixed representation. Language fMRI has largely replaced the invasive, catheter-based intra-carotid sodium amytal (Wada) test in presurgical workups.
     \item \textbf{Trajectory Optimization for Neuronavigation:} 3D functional activation volumes are co-registered with intraoperative navigation systems and integrated into stereotactic surgical microscopes, allowing neurosurgeons to visualize functional boundaries through the eyepiece in real time.
 \end{enumerate}
-\end{clinicalpearl}
+\end{notebox}
 
 \subsection{Neurodegenerative and Neuropsychiatric Disorders}
 fMRI serves as a sensitive biomarker for circuit-level pathology across multiple brain diseases:
@@ -623,7 +553,7 @@ Interpreting functional neuroimaging requires vigilance regarding physical, phys
 
 \subsection{The Neurovascular Uncoupling (NVU) Phenomenon}
 The fundamental premise of BOLD fMRI is that regional microvascular hyperemia faithfully mirrors neuronal excitation. In neuropathological states, however, this premise can collapse completely:
-\begin{physicsbox}[Neurovascular Uncoupling in High-Grade Gliomas]
+\begin{notebox}[Neurovascular Uncoupling in High-Grade Gliomas]
 High-grade gliomas (Glioblastoma, IDH-wildtype) and large arteriovenous malformations (AVMs) secrete vascular endothelial growth factor (VEGF), inducing disorganized, tortuous, hyperpermeable neovasculature devoid of normal astrocytic endfeet and smooth muscle pericytes. Furthermore, tumor neo-vessels are often maximally dilated at baseline to satisfy hypoxic metabolic demand.
 
 When adjacent cortical neurons fire during a motor or language task:
@@ -632,7 +562,7 @@ When adjacent cortical neurons fire during a motor or language task:
     \item Neoplastic tissue may divert blood away from adjacent cortex via a vascular steal phenomenon.
 \end{enumerate}
 This yields a \textbf{false-negative fMRI activation map}: intact, highly eloquent cortical neurons are firing vigorously, but because the local microvasculature fails to respond with hyperoxygenation, no BOLD signal is generated. If a neurosurgeon resects this apparently "silent" tissue, severe irreversible paralysis or aphasia will result. Neuroradiologists must assess baseline vascular reactivity using breath-hold hypercapnia or arterial spin labeling (ASL) whenever tumor tissue abuts eloquent cortex.
-\end{physicsbox}
+\end{notebox}
 
 \subsection{Venous Susceptibility Displacements (Draining Vein Artifact)}
 Because deoxyhemoglobin concentrations decrease throughout the downstream venous system, the BOLD signal in gradient-echo EPI does not terminate at the capillary bed. Flowing blood rapidly transports hyper-oxygenated erythrocytes into large cortical draining veins (e.g., superficial pial veins, vein of Trolard, superior sagittal sinus). 
@@ -665,7 +595,7 @@ BOLD fMRI is one component of a broader arsenal of functional brain imaging tech
 \small
 \setlength{\tabcolsep}{3pt}
 \caption{Comprehensive Physical and Practical Comparison of Human Functional Neuroimaging Modalities.}
-\label{tab:multimodal_comp}
+\label{tab:fmri_multimodal_comp}
 \begin{tabular}{p{2.2cm} p{3.0cm} p{2.2cm} p{2.5cm} p{4.2cm}}
 \toprule
 \textbf{Modality} & \textbf{Physical Parameter} & \textbf{Spatial Resolution} & \textbf{Temporal Resolution} & \textbf{Key Advantages / Limitations} \\
@@ -725,4 +655,351 @@ Functional Magnetic Resonance Imaging stands as one of the most powerful and ver
     \item \textbf{Future Directions:} Ultra-high field 7T/11.7T laminar fMRI, non-BOLD capillary volume imaging (VASO), simultaneous EEG-fMRI, and deep learning brain decoding continue to expand the frontiers of functional neuroimaging.
 \end{itemize}
 
-\end{document}
+
+\section{Where fMRI is used}
+The numbered entries summarize examples of conditions studied with fMRI and reported functional patterns. Findings are influenced by task design, patient performance, head motion, vascular physiology, acquisition parameters, and analysis methods.
+
+\subsection{Brain tumors and presurgical planning}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Astrocytoma.} Useful imaging findings include: Altered activation near tumor boundaries.
+\item \textbf{Brain metastases.} Useful imaging findings include: Altered activation near metastatic lesions.
+\item \textbf{Brainstem tumors.} Useful imaging findings include: Possible alterations in functional networks.
+\item \textbf{Cavernous malformation.} Useful imaging findings include: Functional cortical activation adjacent to the lesion.
+\item \textbf{Cerebral arteriovenous malformation.} Useful imaging findings include: Altered functional localization and neurovascular coupling.
+\item \textbf{Glioblastoma.} Useful imaging findings include: Displacement or reorganization of functional cortical regions.
+\item \textbf{Low-grade glioma.} Useful imaging findings include: Functional cortical reorganization.
+\item \textbf{Meningioma.} Useful imaging findings include: Displacement of functional cortical regions.
+\item \textbf{Oligodendroglioma.} Useful imaging findings include: Reorganization of functional cortical networks.
+\end{enumerate}
+The principal purpose in these cases is to identify functionally important brain regions before surgery, rather than to diagnose the tumor itself.
+
+\subsection{Epilepsy}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Childhood absence epilepsy.} Useful imaging findings include: Altered thalamocortical network activity.
+\item \textbf{Drug-resistant epilepsy.} Useful imaging findings include: Functional reorganization of language and memory networks.
+\item \textbf{Focal cortical dysplasia.} Useful imaging findings include: Abnormal regional functional activation.
+\item \textbf{Focal epilepsy.} Useful imaging findings include: Altered regional functional connectivity.
+\item \textbf{Frontal lobe epilepsy.} Useful imaging findings include: Abnormal frontal network activity.
+\item \textbf{Generalized epilepsy.} Useful imaging findings include: Abnormal thalamocortical connectivity.
+\item \textbf{Juvenile myoclonic epilepsy.} Useful imaging findings include: Altered motor and cognitive network connectivity.
+\item \textbf{Lennox--Gastaut syndrome.} Useful imaging findings include: Altered widespread cortical and subcortical networks.
+\item \textbf{Mesial temporal sclerosis.} Useful imaging findings include: Altered hippocampal activation and connectivity.
+\item \textbf{Temporal lobe epilepsy.} Useful imaging findings include: Altered temporal lobe functional connectivity.
+\end{enumerate}
+Presurgical language lateralization is an established clinical application. Simultaneous EEG-fMRI for localization of epileptic activity remains more specialized.
+
+\subsection{Cerebrovascular diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Carotid artery stenosis.} Useful imaging findings include: Altered cerebrovascular reactivity.
+\item \textbf{Cerebral small vessel disease.} Useful imaging findings include: Reduced or altered functional connectivity.
+\item \textbf{Chronic cerebral ischemia.} Useful imaging findings include: Abnormal hemodynamic responses.
+\item \textbf{Hemorrhagic stroke.} Useful imaging findings include: Functional network disruption.
+\item \textbf{Ischemic stroke.} Useful imaging findings include: Altered activation within affected functional networks.
+\item \textbf{Moyamoya disease.} Useful imaging findings include: Impaired or delayed cerebrovascular reactivity.
+\item \textbf{Post-stroke aphasia.} Useful imaging findings include: Reorganization of language networks.
+\item \textbf{Post-stroke cognitive impairment.} Useful imaging findings include: Altered executive and attention networks.
+\item \textbf{Post-stroke motor impairment.} Useful imaging findings include: Altered sensorimotor cortical activation.
+\item \textbf{Vascular dementia.} Useful imaging findings include: Disrupted large-scale neural networks.
+\end{enumerate}
+
+\subsection{Neurodegenerative diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Alzheimer disease.} Useful imaging findings include: Altered default mode network connectivity.
+\item \textbf{Amyotrophic lateral sclerosis.} Useful imaging findings include: Altered motor network connectivity.
+\item \textbf{Dementia with Lewy bodies.} Useful imaging findings include: Altered visual and attention networks.
+\item \textbf{Frontotemporal dementia.} Useful imaging findings include: Disrupted frontal and temporal networks.
+\item \textbf{Huntington disease.} Useful imaging findings include: Altered corticostriatal functional connectivity.
+\item \textbf{Mild cognitive impairment.} Useful imaging findings include: Altered hippocampal and cortical connectivity.
+\item \textbf{Multiple system atrophy.} Useful imaging findings include: Altered cerebellar and motor connectivity.
+\item \textbf{Parkinson disease.} Useful imaging findings include: Abnormal corticostriatal connectivity.
+\item \textbf{Posterior cortical atrophy.} Useful imaging findings include: Altered posterior cortical networks.
+\item \textbf{Primary progressive aphasia.} Useful imaging findings include: Disrupted language networks.
+\item \textbf{Progressive supranuclear palsy.} Useful imaging findings include: Disrupted brainstem and frontal networks.
+\item \textbf{Spinocerebellar ataxia.} Useful imaging findings include: Abnormal cerebellocortical connectivity.
+\end{enumerate}
+
+\subsection{Psychiatric disorders}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Alcohol use disorder.} Useful imaging findings include: Altered reward and executive networks.
+\item \textbf{Anorexia nervosa.} Useful imaging findings include: Altered reward and body perception networks.
+\item \textbf{Binge-eating disorder.} Useful imaging findings include: Altered food-related reward responses.
+\item \textbf{Bipolar disorder.} Useful imaging findings include: Abnormal emotional regulation networks.
+\item \textbf{Borderline personality disorder.} Useful imaging findings include: Altered emotional regulation networks.
+\item \textbf{Bulimia nervosa.} Useful imaging findings include: Altered reward and inhibitory control networks.
+\item \textbf{Cocaine use disorder.} Useful imaging findings include: Altered reward and inhibitory control networks.
+\item \textbf{Gambling disorder.} Useful imaging findings include: Altered reward-processing and decision-making networks.
+\item \textbf{Generalized anxiety disorder.} Useful imaging findings include: Altered amygdala-prefrontal connectivity.
+\item \textbf{Major depressive disorder.} Useful imaging findings include: Altered limbic and prefrontal connectivity.
+\item \textbf{Nicotine dependence.} Useful imaging findings include: Altered cue-related reward network activation.
+\item \textbf{Obsessive-compulsive disorder.} Useful imaging findings include: Altered corticostriatal-thalamocortical connectivity.
+\item \textbf{Opioid use disorder.} Useful imaging findings include: Altered reward and motivational circuitry.
+\item \textbf{Panic disorder.} Useful imaging findings include: Abnormal fear-processing network activity.
+\item \textbf{Post-traumatic stress disorder.} Useful imaging findings include: Altered amygdala, hippocampal and prefrontal responses.
+\item \textbf{Schizophrenia.} Useful imaging findings include: Disrupted large-scale functional connectivity.
+\item \textbf{Social anxiety disorder.} Useful imaging findings include: Altered responses to socially threatening stimuli.
+\item \textbf{Specific phobia.} Useful imaging findings include: Increased activation of fear-related networks during exposure.
+\end{enumerate}
+These disorders cannot currently be reliably diagnosed in an individual patient using fMRI alone. Most reported findings represent statistical differences between research populations.
+
+\subsection{Neurodevelopmental disorders}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Attention deficit hyperactivity disorder.} Useful imaging findings include: Altered attention and executive control networks.
+\item \textbf{Autism spectrum disorder.} Useful imaging findings include: Altered social cognition and functional connectivity networks.
+\item \textbf{Cerebral palsy.} Useful imaging findings include: Functional reorganization of motor networks.
+\item \textbf{Developmental dyscalculia.} Useful imaging findings include: Altered numerical processing networks.
+\item \textbf{Developmental dyslexia.} Useful imaging findings include: Altered activation of reading-related networks.
+\item \textbf{Developmental language disorder.} Useful imaging findings include: Altered language network activation.
+\item \textbf{Down syndrome.} Useful imaging findings include: Altered large-scale functional connectivity.
+\item \textbf{Fragile X syndrome.} Useful imaging findings include: Abnormal cognitive and emotional processing networks.
+\item \textbf{Rett syndrome.} Useful imaging findings include: Altered sensorimotor and cognitive networks.
+\item \textbf{Tourette syndrome.} Useful imaging findings include: Altered corticostriatal motor circuitry.
+\item \textbf{Williams syndrome.} Useful imaging findings include: Altered visuospatial and social processing networks.
+\end{enumerate}
+
+\subsection{Demyelinating and inflammatory neurological diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Anti-NMDA receptor encephalitis.} Useful imaging findings include: Altered hippocampal and large-scale connectivity.
+\item \textbf{Autoimmune encephalitis.} Useful imaging findings include: Disrupted cognitive and limbic networks.
+\item \textbf{Multiple sclerosis.} Useful imaging findings include: Altered functional connectivity and compensatory cortical activation.
+\item \textbf{Neuromyelitis optica spectrum disorder.} Useful imaging findings include: Altered visual and sensorimotor networks.
+\item \textbf{Neuropsychiatric systemic lupus erythematosus.} Useful imaging findings include: Altered cognitive and emotional networks.
+\end{enumerate}
+
+\subsection{Traumatic brain injuries and disorders of consciousness}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Cognitive motor dissociation.} Useful imaging findings include: Task-related brain activation despite absent observable behavioral response.
+\item \textbf{Diffuse axonal injury.} Useful imaging findings include: Reduced or altered functional network connectivity.
+\item \textbf{Disorders of consciousness.} Useful imaging findings include: Altered default mode and frontoparietal networks.
+\item \textbf{Hypoxic brain injury.} Useful imaging findings include: Disrupted cortical and subcortical connectivity.
+\item \textbf{Mild traumatic brain injury.} Useful imaging findings include: Altered functional connectivity.
+\item \textbf{Minimally conscious state.} Useful imaging findings include: Variable preservation of higher-order functional networks.
+\item \textbf{Moderate traumatic brain injury.} Useful imaging findings include: Disruption of large-scale neural networks.
+\item \textbf{Post-concussion syndrome.} Useful imaging findings include: Altered attention and executive networks.
+\item \textbf{Severe traumatic brain injury.} Useful imaging findings include: Extensive functional network abnormalities.
+\item \textbf{Unresponsive wakefulness syndrome.} Useful imaging findings include: Reduced connectivity in consciousness-related networks; occasional covert task responses.
+\end{enumerate}
+Assessment of covert consciousness is an important emerging clinical application of task-based fMRI.
+
+\subsection{Chronic pain and headache disorders}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Chronic lower back pain.} Useful imaging findings include: Altered pain and emotional processing networks.
+\item \textbf{Chronic pelvic pain.} Useful imaging findings include: Altered central pain-processing connectivity.
+\item \textbf{Cluster headache.} Useful imaging findings include: Altered hypothalamic network activity.
+\item \textbf{Complex regional pain syndrome.} Useful imaging findings include: Altered sensorimotor and pain networks.
+\item \textbf{Fibromyalgia.} Useful imaging findings include: Altered central pain-processing networks.
+\item \textbf{Irritable bowel syndrome.} Useful imaging findings include: Altered brain-gut processing networks.
+\item \textbf{Migraine.} Useful imaging findings include: Altered sensory and pain-processing networks.
+\item \textbf{Migraine with aura.} Useful imaging findings include: Altered visual cortical activity and hemodynamic responses.
+\item \textbf{Neuropathic pain.} Useful imaging findings include: Abnormal somatosensory and pain-related connectivity.
+\item \textbf{Phantom limb pain.} Useful imaging findings include: Altered sensorimotor cortical organization.
+\item \textbf{Temporomandibular disorders.} Useful imaging findings include: Altered central pain-processing networks.
+\item \textbf{Trigeminal neuralgia.} Useful imaging findings include: Altered pain-processing network activity.
+\end{enumerate}
+
+\subsection{Sensory disorders}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Acquired blindness.} Useful imaging findings include: Altered visual cortical connectivity.
+\item \textbf{Amblyopia.} Useful imaging findings include: Reduced or altered visual cortical responses.
+\item \textbf{Anosmia.} Useful imaging findings include: Reduced olfactory-related cortical activation.
+\item \textbf{Congenital blindness.} Useful imaging findings include: Cross-modal reorganization of the visual cortex.
+\item \textbf{Congenital deafness.} Useful imaging findings include: Cross-modal reorganization of auditory regions.
+\item \textbf{Glaucoma.} Useful imaging findings include: Altered visual pathway functional connectivity.
+\item \textbf{Optic neuritis.} Useful imaging findings include: Altered visual cortical activation.
+\item \textbf{Sensorineural hearing loss.} Useful imaging findings include: Altered auditory cortical activity.
+\item \textbf{Tinnitus.} Useful imaging findings include: Altered auditory and limbic network activity.
+\item \textbf{Vestibular disorders.} Useful imaging findings include: Altered vestibular processing networks.
+\end{enumerate}
+
+\subsection{Sleep disorders}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Chronic insomnia.} Useful imaging findings include: Altered arousal and default mode networks.
+\item \textbf{Narcolepsy.} Useful imaging findings include: Altered arousal and sleep regulation networks.
+\item \textbf{Obstructive sleep apnea.} Useful imaging findings include: Altered cognitive and executive networks.
+\item \textbf{REM sleep behavior disorder.} Useful imaging findings include: Altered motor and brainstem-associated networks.
+\item \textbf{Restless legs syndrome.} Useful imaging findings include: Altered sensorimotor connectivity.
+\end{enumerate}
+
+\subsection{Metabolic and systemic diseases}
+\begin{enumerate}[leftmargin=*,itemsep=0.45em,topsep=0.4em]
+\item \textbf{Chronic kidney disease.} Useful imaging findings include: Altered cognitive network connectivity.
+\item \textbf{Hepatic encephalopathy.} Useful imaging findings include: Disrupted large-scale functional connectivity.
+\item \textbf{HIV-associated neurocognitive disorders.} Useful imaging findings include: Altered executive and cognitive networks.
+\item \textbf{Long COVID.} Useful imaging findings include: Reported alterations in functional connectivity.
+\item \textbf{Myalgic encephalomyelitis/chronic fatigue syndrome.} Useful imaging findings include: Reported alterations in cognitive and other functional networks.
+\item \textbf{Obesity.} Useful imaging findings include: Altered reward and food-processing networks.
+\item \textbf{Type 1 diabetes mellitus.} Useful imaging findings include: Altered cognitive and functional connectivity patterns.
+\item \textbf{Type 2 diabetes mellitus.} Useful imaging findings include: Altered hippocampal and default mode connectivity.
+\end{enumerate}
+
+\subsection{Summary of catalogue}
+\begin{center}
+\begin{tabular}{@{}p{0.70\textwidth}r@{}}
+\toprule
+\textbf{Disease category} & \textbf{Entries} \\
+\midrule
+Brain tumors and presurgical planning & 9 \\
+Cerebrovascular diseases & 10 \\
+Chronic pain and headache disorders & 12 \\
+Demyelinating and inflammatory diseases & 5 \\
+Epilepsy & 10 \\
+Metabolic and systemic diseases & 8 \\
+Neurodegenerative diseases & 12 \\
+Neurodevelopmental disorders & 11 \\
+Psychiatric disorders & 18 \\
+Sensory disorders & 10 \\
+Sleep disorders & 5 \\
+Traumatic brain injuries and consciousness disorders & 10 \\
+\midrule
+\textbf{Total} & \textbf{120} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Types of functional MRI}
+\begin{longtable}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Technique} & \textbf{Primary application} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Technique} & \textbf{Primary application} \\
+\midrule
+\endhead
+Arterial spin labeling (ASL) & Measurement of cerebral blood flow \\
+BOLD fMRI & Blood oxygenation-dependent functional assessment \\
+Calibrated fMRI & Estimation of physiological parameters associated with brain activation \\
+Cerebrovascular reactivity MRI & Assessment of vascular responses to physiological stimuli \\
+EEG-fMRI & Correlation between electrophysiological and hemodynamic activity \\
+Multi-echo fMRI & Improved separation of BOLD signals from certain artifacts \\
+Pharmacological fMRI & Brain responses to pharmacological agents \\
+Real-time fMRI & Neurofeedback and real-time functional monitoring \\
+Resting-state fMRI (rs-fMRI) & Intrinsic functional connectivity \\
+Task-based fMRI & Functional localization during specific tasks \\
+\bottomrule
+\end{longtable}
+
+\subsection{Major functional brain networks}
+\begin{longtable}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Functional network} & \textbf{Primary function} \\
+\midrule
+\endfirsthead
+\toprule
+Auditory network & Auditory processing \\
+\midrule
+\endhead
+Central executive network (CEN) & Executive function and working memory \\
+Cerebellar networks & Motor coordination and cognitive processing \\
+Default mode network (DMN) & Internally directed cognition \\
+Dorsal attention network (DAN) & Goal-directed attention \\
+\textbf{Functional network} & \textbf{Primary function} \\
+Language network & Language comprehension and production \\
+Limbic network & Emotion and memory \\
+Reward network & Motivation and reinforcement \\
+Salience network (SN) & Detection of behaviorally relevant stimuli \\
+Sensorimotor network & Motor and sensory processing \\
+Ventral attention network (VAN) & Stimulus-driven attention \\
+Visual network & Visual information processing \\
+\bottomrule
+\end{longtable}
+
+\subsection{Clinical applications versus research applications}
+\begin{longtable}{@{}p{0.40\textwidth}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Application} & \textbf{Clinical status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Application} & \textbf{Clinical status} \\
+\midrule
+\endhead
+Brain--computer interfaces & Experimental \\
+Cerebrovascular reactivity mapping & Specialized clinical application \\
+Chronic pain diagnosis & Experimental \\
+Detection of covert consciousness & Emerging clinical application \\
+Epileptic activity localization with EEG-fMRI & Specialized and investigational \\
+Language lateralization in epilepsy & Established \\
+Neurodegenerative disease classification & Predominantly research \\
+Neurodevelopmental disease diagnosis & Experimental \\
+Presurgical language mapping & Established \\
+Presurgical memory mapping & Specialized clinical application \\
+Presurgical motor mapping & Established \\
+Presurgical sensory mapping & Established in selected cases \\
+Psychiatric disease diagnosis & Experimental \\
+Stroke rehabilitation assessment & Predominantly research \\
+Treatment response prediction & Experimental \\
+\bottomrule
+\end{longtable}
+
+\subsection{Published fMRI datasets}
+\begin{longtable}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Source} & \textbf{Primary utility} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Source} & \textbf{Primary utility} \\
+\midrule
+\endhead
+ABIDE & Autism spectrum disorder \\
+ADHD-200 & Attention deficit hyperactivity disorder \\
+ADNI & Alzheimer disease and cognitive impairment \\
+Human Connectome Project & Human functional brain connectivity \\
+Neurosynth & Large-scale neuroimaging meta-analysis \\
+NeuroVault & Published statistical brain activation maps \\
+NITRC & Neuroimaging datasets and computational tools \\
+OpenNeuro & Task-based and resting-state fMRI datasets \\
+PubMed Central & Published clinical and experimental studies \\
+UK Biobank & Population-scale neuroimaging \\
+\bottomrule
+\end{longtable}
+
+\subsection{Recommended metadata for an fMRI dataset}
+\begin{longtable}{@{}p{0.45\textwidth}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Attribute} & \textbf{Example} \\
+\midrule
+Acquisition duration & 600 seconds \\
+Acquisition paradigm & Task-based \\
+Cognitive task & Verbal fluency \\
+Dataset organization & BIDS \\
+Diagnostic reference standard & Independently established clinical diagnosis \\
+Disease & Temporal lobe epilepsy \\
+Echo time & 30 ms \\
+Functional connectivity & Pearson correlation \\
+Functional network & Language network \\
+Head motion & Framewise displacement \\
+Hemodynamic response function & Canonical HRF \\
+Image format & NIfTI \\
+Imaging modality & BOLD fMRI \\
+Magnetic field strength & 3 Tesla \\
+Number of temporal volumes & 300 \\
+Publication reference & DOI or PMID \\
+Repetition time & 2,000 ms \\
+Spatial coordinate system & MNI152 \\
+Statistical measurement & Z-score \\
+Statistical threshold & FDR-corrected $p < 0.05$ \\
+Voxel dimensions & $2 \times 2 \times 2$ mm \\
+\bottomrule
+\end{longtable}
+
+\subsection{Imaging dimensionality and research considerations}
+Unlike conventional MRI, fMRI is fundamentally a four-dimensional spatiotemporal imaging modality.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Modality} & \textbf{Data dimensionality} \\
+\midrule
+Conventional ultrasound & $X, Y$; optionally time \\
+Conventional X-ray & $X, Y$ \\
+CT & $X, Y, Z$ \\
+Echocardiography & $X, Y$, time; optionally $Z$ \\
+fMRI & $X, Y, Z$, time \\
+Mammography & $X, Y$ \\
+Structural MRI & $X, Y, Z$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The colored regions in an fMRI image are generally pseudocolored statistical or quantitative maps superimposed on structural brain images. They are not direct photographs of neuronal activity. For AI-based medical image diagnosis, fMRI is substantially less suitable than structural MRI or CT when the input consists exclusively of static images. Analysis generally requires temporal signals, statistical parametric maps, functional connectivity matrices, and acquisition metadata.
+
