@@ -14,24 +14,24 @@ In the past, X-ray images were printed on large sheets of film that had to be st
     \item Comparing with old images meant pulling physical folders from storage.
 \end{itemize}
 
-Today, all medical images are born digital. They are stored electronically on secure servers, can be viewed simultaneously by multiple doctors at different locations, and can be compared instantly with previous studies. This means:
+Today, most medical images are acquired digitally or digitized. They are stored electronically on secure servers, can be viewed simultaneously by multiple doctors at different locations, and can be compared instantly with previous studies. This means:
 \begin{itemize}
     \item Your images are available within minutes of the scan being completed.
     \item If you change hospitals, your images can be transferred electronically.
     \item Your doctor can review your images on a screen in the clinic, in the operating theatre, or on a secure tablet.
-    \item Images are backed up and cannot be ``lost'' in the way that physical films could be.
+    \item Backups reduce the risk of loss, but failures, cyberattacks and incorrect indexing can still make images unavailable.
 \end{itemize}
 
 
 \section*{2. DICOM --- The Language of Medical Images}
 
 \subsection*{What Is DICOM?}
-DICOM (Digital Imaging and Communications in Medicine) is the international standard that defines how medical images are formatted, stored, transmitted, and displayed. Every scanner manufacturer (Siemens, GE, Philips, Canon, etc.) must produce DICOM-compliant images so that images from any scanner can be viewed on any DICOM-compliant viewer.
+DICOM (Digital Imaging and Communications in Medicine) is the international standard that defines how medical images are formatted, stored, transmitted, and displayed. Many scanners support DICOM, but interoperability depends on the supported object types, transfer syntaxes and services. Conformance statements and integration testing are important.
 
 Think of DICOM as the ``language'' that all medical imaging devices speak. Without it, a Siemens CT scan could not be opened on a GE workstation.
 
 \subsection*{What Is in a DICOM File?}
-A DICOM file contains two components:
+A typical DICOM image file contains the following components; other DICOM objects, such as structured reports, may contain no pixel data:
 \begin{enumerate}
     \item \textbf{Pixel data}: The actual image (the greyscale or color information that you see on screen).
     \item \textbf{Metadata (header)}: A rich set of tags describing the image, including:
@@ -40,7 +40,7 @@ A DICOM file contains two components:
         \item Study date and time.
         \item Modality (CT, MRI, US, etc.).
         \item Body part examined.
-        \item Acquisition parameters (slice thickness, kVp, mT, TR, TE).
+        \item Acquisition parameters (slice thickness, kVp, magnetic field strength, TR, TE).
         \item Institution and referring physician.
         \item Unique identifiers (Study UID, Series UID, SOP Instance UID).
     \end{itemize}
@@ -62,7 +62,7 @@ DICOM organises data in a hierarchy:
 \hline
 3 & Series & A group of images acquired with the same technique (e.g., ``axial 3mm chest CT'' is one series; ``coronal reformats'' is another). \\
 \hline
-4 & Image (SOP Instance) & A single image within a series. \\
+4 & SOP Instance & An individual object, potentially containing multiple frames or non-image information. \\
 \hline
 \end{tabular}
 \end{table}
@@ -82,7 +82,7 @@ Before interpreting any image, verify the patient name, date of birth, and study
 \hline
 (0008,0020) & Study Date & When the examination was performed. \\
 \hline
-(0008,0050) & Accession Number & Unique study identifier linking to RIS. \\
+(0008,0050) & Accession Number & Order or examination identifier, typically scoped to the issuing organization. \\
 \hline
 (0008,0060) & Modality & CT, MR, US, XR, NM, etc. \\
 \hline
@@ -96,11 +96,11 @@ Before interpreting any image, verify the patient name, date of birth, and study
 \hline
 (0018,0015) & Body Part Examined & Ensures correct protocol and hanging protocol selection. \\
 \hline
-(0020,000E) & Study Instance UID & Globally unique study identifier. \\
+(0020,000D) & Study Instance UID & Globally unique study identifier. \\
 \hline
-(0020,0011) & Series Number & Identifies individual series within a study. \\
+(0020,0011) & Series Number & A series numbering attribute; not necessarily unique. \\
 \hline
-(0020,0013) & Instance Number & Identifies individual images within a series. \\
+(0020,0013) & Instance Number & An ordering attribute; not a globally unique identifier. \\
 \hline
 \end{tabular}
 \end{table}
@@ -216,7 +216,7 @@ One of the most powerful features of PACS is the ability to instantly retrieve a
 \end{itemize}
 
 \begin{warnbox}[Always compare with priors]
-A ``new'' 5 mm lung nodule on today's CT may have been present on a chest X-ray from 2 years ago. Without comparison, you may subject a patient to unnecessary invasive investigation. Always check for prior imaging before reporting a finding as new.
+A small lung nodule on today's CT may have been present on an earlier CT; a normal chest radiograph cannot reliably exclude such a small nodule. Without comparison, you may subject a patient to unnecessary invasive investigation. Always check for prior imaging before reporting a finding as new.
 \end{warnbox}
 
 
@@ -232,14 +232,14 @@ DICOM and PACS have made image sharing straightforward:
 
 When sharing images for a second opinion, always include:
 \begin{itemize}
-    \item The relevant DICOM series (not every series from every study).
+    \item The complete relevant examination, including all diagnostically necessary series and prior studies.
     \item The radiology report.
     \item The clinical question and brief history.
     \item Prior comparison images if available.
 \end{itemize}
 
 \begin{pearlbox}[DICOM de-identification]
-Before sharing images for research, education, or external second opinions, DICOM metadata must be reviewed and de-identified. Patient name, date of birth, hospital ID, and referring physician details should be removed unless clinically necessary. Automated de-identification tools exist but must be validated---some tags (e.g., in private creator fields) may not be caught by standard tools.
+For research or education, apply the appropriate de-identification and authorization requirements. For clinical second opinions, authorized secure transfer generally retains identifiers needed for correct patient matching. Patient name, date of birth, hospital ID, and referring physician details should be removed unless clinically necessary. Automated de-identification tools exist but must be validated---some tags (e.g., in private creator fields) may not be caught by standard tools.
 \end{pearlbox}
 
 
@@ -252,19 +252,19 @@ Before sharing images for research, education, or external second opinions, DICO
 \hline
 \textbf{Requirement} & \textbf{Implementation} \\
 \hline
-Audit logging & Every image view, export, and modification is logged with user, time, and IP address. \\
+Audit logging & Configure and review audit logs for access, exports and changes according to policy. \\
 \hline
 Authentication & Users must log in with unique credentials before accessing PACS. \\
 \hline
 Backup and disaster recovery & Regular backups with tested restoration procedures. Off-site or cloud backup. \\
 \hline
-Data retention & Images retained for legally mandated periods (varies by jurisdiction; typically 7--10 years for adults, longer for paediatrics). \\
+Data retention & Images retained for legally mandated periods (varies by jurisdiction; retention periods depend on local law, age and record type). \\
 \hline
-De-identification & Required before research or external sharing. \\
+De-identification & Apply according to purpose, authorization and applicable law. \\
 \hline
 Downtime procedures & Paper-based or offline viewer workflows when PACS is unavailable. \\
 \hline
-Encryption & Images are encrypted in transit (TLS) and at rest (AES-256). \\
+Encryption & Use appropriate encryption in transit and at rest, with secure key management. \\
 \hline
 Least privilege & Access is role-based (radiologist, technologist, referring clinician, student). \\
 \hline
@@ -273,4 +273,48 @@ Least privilege & Access is role-based (radiologist, technologist, referring cli
 
 Interoperability does not remove the need for compliance with data protection legislation (e.g., GDPR, HIPAA), retention policies, cybersecurity controls, and local governance frameworks.
 
+\section*{9. Interoperability and modern standards}
+DICOM defines both information objects and communication services. A study is identified by Study Instance UID (0020,000D), a series by Series Instance UID (0020,000E), and an object by SOP Instance UID (0008,0018). A single object may contain multiple frames. Structured reports, segmentation objects and presentation states can carry information beyond ordinary images.
+
+Traditional DICOM networking supports storage, query and retrieval, and modality worklists. DICOMweb provides HTTP-based services: QIDO-RS searches for studies or objects, WADO-RS retrieves them, and STOW-RS stores them. HL7 version 2 messages commonly exchange orders, demographics and results. FHIR (Fast Healthcare Interoperability Resources) provides structured resources such as ImagingStudy, DiagnosticReport and ServiceRequest. These standards complement rather than replace one another. IHE integration profiles describe coordinated workflows across systems. Actual interoperability requires compatible implementations, patient identity reconciliation and authorization.
+
+\section*{10. Image fidelity, compression and viewing}
+Lossless compression preserves the original pixel values; lossy compression discards some information to reduce file size. Whether lossy compression is acceptable depends on the diagnostic task, modality and applicable policy. A JPEG screenshot may omit slices, metadata, measurements and the original intensity range. For a second opinion, obtain the original DICOM examination whenever possible.
+
+Window width controls the range of intensities displayed and window level controls its center. Changing the window does not normally change the original stored pixels. MRI signal values are generally not standardized like CT Hounsfield units. Diagnostic monitors require appropriate calibration and quality checks; a phone or ordinary laptop may be suitable for personal viewing but not for every diagnostic task.
+
+\section*{11. Cybersecurity and resilience}
+Digital imaging systems require layered protection: access control, multifactor authentication where appropriate, network segmentation, timely security updates, encryption, audit logs and staff training. Ransomware can make images and reports unavailable. Tested backups, isolated or immutable backup copies, disaster recovery plans and downtime procedures help maintain care. Redundant storage is not itself a backup. Recovery plans should address reconciliation of studies and reports created during downtime.
+
+Cloud storage does not automatically guarantee security or compliance. Contracts, data location, access controls, availability and exit or migration arrangements must be evaluated. Retention and access rights depend on local law; ownership of the storage system is distinct from a patient's rights concerning their medical information.
+
+\section*{12. Teleradiology and artificial intelligence}
+Teleradiology enables authorized radiologists to interpret examinations remotely using suitable diagnostic displays, secure connections, clinical history and prior images. Licensing, reporting responsibilities and critical-result communication must be addressed.
+
+AI systems may receive DICOM studies and return segmentations, measurements, structured results or alerts. Integration should preserve patient and study identifiers, model version, provenance and review status. AI outputs are not automatically validated diagnoses. Institutions must monitor errors, interoperability, privacy and clinical performance. Research models should not be treated as authorized clinical devices merely because they can process images.
+
+\section*{13. A practical guide for patients}
+Ask the imaging facility for the final report and the complete original DICOM examination. Depending on the facility, these may be provided through a portal, secure transfer link or physical media. A PDF report alone does not contain the full scan. Confirm that the examination date, body region and identity are correct.
+
+To view a study on a computer, use a reputable DICOM viewer that supports the examination format. Open the study or import its folder rather than selecting a random individual slice. Some discs contain a DICOMDIR index. Keep the original files unchanged and make a separate backup. Viewing images yourself is useful for understanding the examination, but interpretation requires clinical context and appropriate expertise.
+
+For transfer to another hospital, ask the receiving team which secure method it supports. Include relevant prior studies, reports and clinical history. Confirm receipt and readability before the appointment. Do not upload identifiable scans to public websites or unapproved AI services. DICOM files may contain identifiers in standard tags, private tags, embedded text, overlays and even recognizable facial anatomy. Removing a filename or patient-name tag alone is insufficient for research de-identification. Use validated procedures, including the DICOM confidentiality profiles, and assess residual re-identification risk.
+
+\section*{14. Frequently asked questions}
+\begin{itemize}
+\item Can I obtain my original scans? Ask the facility about its access procedure, available formats and applicable legal rights.
+\item Why does my MRI contain hundreds of images? Different sequences, slices and derived views provide complementary information.
+\item Can I send screenshots for a second opinion? Screenshots may help explain a question, but the complete relevant DICOM study is generally preferable.
+\item Can images disappear from a portal? Portal access and archival retention are different; keep copies and ask the facility if older studies are needed.
+\item Can I use an online AI service to interpret my scan? Research or consumer AI may be inaccurate and may expose private information. Do not substitute its output for a qualified clinical interpretation.
+\end{itemize}
+
+\section*{Selected references}
+\begin{itemize}
+\item DICOM Standard, including PS3.3, PS3.4, PS3.15 and PS3.18. \url{https://www.dicomstandard.org/current}
+\item HL7 FHIR specification. \url{https://hl7.org/fhir/}
+\item Integrating the Healthcare Enterprise (IHE). \url{https://www.ihe.net}
+\item National Institute of Standards and Technology. Cybersecurity Framework. \url{https://www.nist.gov/cyberframework}
+\item American College of Radiology. Practice parameters and technical standards for electronic medical imaging. \url{https://www.acr.org}
+\end{itemize}
 \clearpage
