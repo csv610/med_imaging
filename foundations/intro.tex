@@ -1,22 +1,22 @@
 \chapter{Introduction to Medical Imaging}
 \label{ch:intro}
 
-Medical imaging is a cornerstone of modern clinical diagnosis, oncology staging, surgical planning, and therapeutic monitoring. By translating physical energy interactions with human tissues into spatial representations, medical imaging allows clinicians to visualize internal anatomy, physiological processes, and cellular metabolism non-invasively. Yet no single modality answers every clinical question: choosing the right test requires understanding what each modality measures, what it misses, and how its findings integrate with clinical assessment.
+Medical imaging allows healthcare professionals to look inside the body without having to perform surgery simply to see what is there. Images can reveal broken bones, bleeding, infections, tumors, changes in organs, and problems with blood flow. Some tests also show how organs work rather than just what they look like. Imaging helps doctors diagnose disease, plan treatment, guide procedures, and monitor recovery. No scan can answer every medical question, and a scan must be interpreted alongside symptoms, examination findings, and other tests.
 
 \section{Classification of Medical Imaging Modalities}
 Diagnostic imaging modalities can be organized by their physical energy source, radiation profile, and primary clinical objective.
 
 \subsection*{By Physical Energy Source}
 \begin{itemize}
-\item \textbf{Electromagnetic Radiation (X-rays):} High-energy photons are projected through the body and attenuated differentially by tissue density and atomic number. Modalities include planar radiography, fluoroscopy, mammography, and computed tomography (CT).
-\item \textbf{Mechanical Sound Waves:} High-frequency acoustic waves propagate through soft tissue and reflect at interfaces of differing acoustic impedance. Modalities include grayscale ultrasound, Doppler flow analysis, and echocardiography.
-\item \textbf{Magnetic Fields and Radiofrequency (RF) Waves:} Hydrogen nuclei align with a strong static magnetic field and are excited by RF pulses. Modalities include structural magnetic resonance imaging (MRI), functional MRI (fMRI), and diffusion-weighted MRI.
-\item \textbf{Radioactive Decay (Radiopharmaceuticals):} Unstable isotopes bound to physiological or metabolic ligands are administered and detected externally. Modalities include single-photon emission computed tomography (SPECT) and positron emission tomography (PET).
+\item \textbf{Electromagnetic Radiation (X-rays):} X-rays pass through the body. Different tissues absorb or scatter different amounts of radiation, depending on their composition, thickness, and the X-ray energy. Modalities include planar radiography, fluoroscopy, mammography, and computed tomography (CT).
+\item \textbf{Mechanical Sound Waves:} Ultrasound sends high-frequency sound waves into the body and uses returning echoes to form images. Modalities include grayscale ultrasound, Doppler flow analysis, and echocardiography.
+\item \textbf{Magnetic Fields and Radiofrequency (RF) Waves:} MRI uses a strong magnetic field and radio waves to detect signals mainly from hydrogen nuclei in water and fat. Modalities include structural magnetic resonance imaging (MRI), functional MRI (fMRI), and diffusion-weighted MRI.
+\item \textbf{Radioactive Decay (Radiopharmaceuticals):} A small amount of a radioactive tracer is administered, and a scanner detects radiation emitted from within the body. Modalities include single-photon emission computed tomography (SPECT) and positron emission tomography (PET).
 \end{itemize}
 
 \subsection*{By Ionization Hazard}
 \begin{itemize}
-\item \textbf{Ionizing Modalities:} Use radiation of sufficient energy to ionize atoms, carrying a small stochastic risk of DNA damage. Includes radiography, fluoroscopy, mammography, CT, SPECT, and PET.
+\item \textbf{Ionizing Modalities:} Use radiation of sufficient energy to ionize atoms, which can damage DNA and may slightly increase the long-term risk of cancer, depending on the dose. Includes radiography, fluoroscopy, mammography, CT, SPECT, and PET.
 \item \textbf{Non-Ionizing Modalities:} Do not use ionizing radiation. Includes ultrasound and MRI. Modality choice is individualized to the clinical question, especially during pregnancy and in pediatric patients.
 \end{itemize}
 
@@ -38,10 +38,10 @@ Every modality balances spatial resolution, temporal resolution, soft-tissue con
 \textbf{Modality} & \textbf{Spatial / Temporal} & \textbf{Contrast Mechanism} & \textbf{Primary Practical Trade-Off} \\
 \midrule
 Radiography & High spatial / snapshot & X-ray attenuation & 2D projectional overlap; very low dose and portable \\
-Ultrasound & Moderate--high / real-time & Acoustic impedance & No radiation, bedside; operator- and window-dependent \\
+Ultrasound & Moderate--high / real-time & Acoustic impedance & No ionizing radiation, bedside; operator- and window-dependent \\
 CT & High isotropic / fast & X-ray attenuation (HU) & Rapid whole-body coverage; ionizing radiation \\
-MRI & High / slower & Proton relaxation ($T_1$, $T_2$) & Superior soft-tissue contrast; longer scans, implant screening \\
-SPECT / PET & Lower spatial / dynamic & Radiotracer distribution & Sensitive molecular/metabolic signal; ionizing, needs anatomical fusion \\
+MRI & High / slower & Proton density, relaxation ($T_1$, $T_2$), and other sequence-dependent properties & Superior soft-tissue contrast; longer scans, implant screening \\
+SPECT / PET & Lower spatial / dynamic & Radiotracer distribution & Sensitive molecular/metabolic signal; ionizing, often benefits from anatomical fusion \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -49,9 +49,9 @@ SPECT / PET & Lower spatial / dynamic & Radiotracer distribution & Sensitive mol
 \section{The Clinical Imaging Workflow}
 The imaging pathway is a coordinated clinical process involving referring clinicians, radiographers/technologists, medical physicists, and radiologists:
 \begin{enumerate}
-    \item \textbf{Clinical Indication and Question:} The referring clinician defines a specific question (e.g., ``acute focal neurological deficit; exclude intracranial hemorrhage'').
+    \item \textbf{Clinical Indication and Question:} The referring clinician defines a specific question (e.g., ``sudden weakness on one side of the body; check for bleeding in the brain'').
     \item \textbf{Modality Selection and Appropriateness:} Evidence-based referral guidance, such as the American College of Radiology (ACR) \textit{Appropriateness Criteria}, helps match the modality to the clinical question while balancing diagnostic yield, radiation dose, and contrast risk.
-    \item \textbf{Patient Preparation and Screening:} Screening for contraindications, including renal function and prior contrast reactions, pregnancy status, and ferromagnetic implants prior to MRI.
+    \item \textbf{Patient Preparation and Screening:} Screening for contraindications, including renal function and prior contrast reactions, pregnancy status, and all implants, devices, and possible metallic foreign bodies prior to MRI.
     \item \textbf{Image Acquisition:} The technologist positions the patient and executes an optimized, protocol-driven acquisition.
     \item \textbf{Reconstruction and Post-Processing:} Raw data are reconstructed into multiplanar or volumetric datasets and reviewed for artifacts.
     \item \textbf{Interpretation and Reporting:} The radiologist synthesizes imaging findings with clinical context into a structured report.
@@ -59,7 +59,78 @@ The imaging pathway is a coordinated clinical process involving referring clinic
 \end{enumerate}
 
 \begin{pearlbox}[Matching the test to the question]
-The best imaging test is not always the most expensive or highest-resolution scan. A bedside chest radiograph or point-of-care ultrasound often answers an urgent question faster and more safely than cross-sectional imaging, whereas MRI or PET/CT is reserved for questions requiring tissue characterization or whole-body metabolic staging.
+The best imaging test is not always the most expensive or highest-resolution scan. A bedside chest radiograph or point-of-care ultrasound often answers an urgent question faster and more safely than cross-sectional imaging, whereas MRI or PET/CT may be appropriate when detailed tissue information or metabolic information is needed.
 \end{pearlbox}
+
+\section{What Each Imaging Test Can Reveal}
+\begin{description}
+\item[X-ray:] Useful for fractures, chest infections, and some lung and joint problems. Overlapping structures can hide abnormalities; many soft-tissue problems are not visible.
+\item[CT:] Produces cross-sectional images using X-rays. It is particularly useful for major injuries, bleeding, lung disease, and many abdominal emergencies. It uses ionizing radiation and sometimes requires iodine-based contrast.
+\item[MRI:] Provides detailed images of the brain, spinal cord, joints, and other soft tissues. It can also assess blood flow and tissue properties. Motion, metal artifacts, and some implanted devices may limit its use.
+\item[Ultrasound:] Shows organs and movement in real time, including fetal development, heart motion, and blood flow. Bone, bowel gas, and depth can limit visibility.
+\item[Mammography:] Uses low-dose X-rays to examine breast tissue. It can detect small masses and calcifications, but dense breast tissue may hide abnormalities.
+\item[Fluoroscopy:] Uses repeated or continuous X-ray images to show movement, such as swallowing, and guide procedures. Radiation exposure depends on the procedure and duration.
+\item[PET and SPECT:] Show the distribution of radioactive tracers, helping assess metabolism, blood flow, or organ function. Abnormal tracer uptake is not always cancer; inflammation and other conditions may also cause it.
+\end{description}
+
+\section{Why Doctors Order Imaging}
+Imaging may be used to investigate symptoms, screen eligible people for disease before symptoms appear, establish the extent of a known disease, plan surgery or other treatment, guide a needle or catheter, or assess response to treatment. Screening differs from diagnostic testing: screening is offered to selected people without symptoms when evidence suggests that benefits outweigh harms. Not every person needs every screening test.
+
+\section{Preparing for an Examination}
+Preparation varies with the examination and facility. Ask whether you need to fast, drink water, arrive with a full bladder, or arrange transport after sedation. Do not stop prescribed medicines unless your care team instructs you to do so. Bring relevant prior scans and reports, and tell staff about pregnancy or possible pregnancy, allergies or previous contrast reactions, kidney disease, implanted devices, and difficulty lying still. For MRI, provide the exact implant or device details when available. Remove metal objects as directed. Tell staff about claustrophobia or pain before the scan so accommodations can be considered.
+
+\section{What Happens During Imaging}
+A technologist usually explains the procedure, positions you, and may ask you to hold your breath or remain still. Plain X-rays are generally quick; CT acquisition is often brief, while MRI may take considerably longer and produces loud sounds, requiring hearing protection. Ultrasound uses gel and a handheld probe; pressure may cause discomfort over a tender area. Nuclear medicine tests may require a waiting period after tracer administration. Some examinations involve injections, internal probes, or sedation. Ask how long the entire appointment will take and whether you can resume normal activities afterward.
+
+\section{Contrast Agents}
+Contrast agents make selected structures or tissue changes easier to see. Iodine-based agents are commonly used in CT and some X-ray procedures; gadolinium-based agents are used in selected MRI examinations; microbubble agents are used in some ultrasound examinations. Oral contrast may help show the digestive tract. Radiotracers used in nuclear medicine are different from conventional contrast agents.
+
+Not every scan needs contrast. Temporary warmth or nausea may occur with some injections. Allergic-like reactions are possible and severe reactions are uncommon. Kidney function and other risk factors may affect the choice of agent. Tell staff about previous reactions and report pain or swelling at an injection site. Seek urgent help for breathing difficulty or severe swelling after an examination. Follow the facility's specific aftercare instructions.
+
+\section{Safety and Special Circumstances}
+\begin{itemize}
+\item \textbf{Ionizing radiation:} X-rays, CT, fluoroscopy, mammography, PET, and SPECT involve ionizing radiation. Dose varies considerably with the examination and protocol. A justified examination should provide a benefit that outweighs its risk; unnecessary repeat examinations should be avoided. Diagnostic X-rays and CT do not make the patient radioactive.
+\item \textbf{Nuclear medicine:} Tracers remain in the body temporarily. Follow instructions about contact with young children or pregnant people and breastfeeding, which depend on the tracer.
+\item \textbf{MRI:} MRI does not use ionizing radiation, but its magnetic field, radiofrequency energy, and loud noise create other safety concerns. Some implants are safe only under specified conditions. Screening is essential.
+\item \textbf{Ultrasound:} Diagnostic ultrasound does not use ionizing radiation. It should still be used for a medical purpose with appropriate exposure settings.
+\item \textbf{Pregnancy and children:} Tell staff about possible pregnancy. Ultrasound or MRI may be preferred when suitable, but medically necessary X-ray or CT examinations should not automatically be withheld. Pediatric protocols should be adjusted to the child's size and clinical question.
+\item \textbf{Sedation:} Some patients need sedation to tolerate a scan. This has separate risks and may require fasting, monitoring, and an escort home.
+\end{itemize}
+
+\section{Understanding an Imaging Report}
+A report commonly contains the reason for the examination, the technique used, comparison with earlier studies, findings, and an impression. The findings describe what is visible; the impression summarizes the most important conclusions and may recommend follow-up. Terms such as lesion, opacity, and mass describe appearances and do not by themselves establish cancer. A differential diagnosis is a list of possible explanations. An incidental finding is something discovered that was unrelated to the original reason for imaging; some need follow-up and others do not.
+
+A false-positive result suggests a condition that is not actually present. A false-negative result misses a condition that is present. A normal scan does not rule out every disease, particularly when disease is early, outside the scanned region, or poorly detected by that technique. Sometimes further imaging, laboratory tests, biopsy, or clinical observation is needed. Ask the referring clinician what the result means for your symptoms, whether follow-up is necessary, and when it should occur.
+
+\section{Common Patient Questions}
+\begin{description}
+\item[Is the most expensive scan always best?] No. The appropriate test depends on the clinical question, safety, availability, and whether the result will change treatment.
+\item[Will imaging hurt?] Most external scans are painless, although positioning, compression, injections, or internal probes can cause discomfort.
+\item[Can I eat before a scan?] Often yes, but some examinations or sedation require fasting. Follow the instructions for your particular appointment.
+\item[Can I have MRI with an implant?] It depends on the exact device and scanning conditions. Do not assume that all implants are safe or that all implants prevent MRI.
+\item[Does an abnormal scan mean serious disease?] Not necessarily. Benign changes, normal variations, and technical artifacts can appear abnormal.
+\item[Can artificial intelligence replace the radiologist?] AI can assist with selected tasks, but its output can be incorrect and must be interpreted within an appropriate clinical workflow.
+\end{description}
+
+\section{Glossary}
+\begin{description}
+\item[Modality:] A type of imaging test.
+\item[Resolution:] The ability to distinguish small details or changes over time.
+\item[Contrast:] Differences in image appearance that help distinguish tissues.
+\item[Artifact:] An image feature caused by the imaging process rather than the body itself.
+\item[Perfusion:] Blood flow through tissue.
+\item[Metabolism:] Chemical processes that occur in cells.
+\item[Staging:] Assessment of the extent of a disease, particularly cancer.
+\item[Radiologist:] A physician trained in interpreting medical images and, in some cases, performing image-guided procedures.
+\end{description}
+
+\section{Further Reading}
+The following authoritative resources provide patient information and professional guidance. Recommendations and local protocols may change.
+\begin{itemize}
+\item RadiologyInfo, patient information from the ACR and RSNA: \url{https://www.radiologyinfo.org/en}
+\item American College of Radiology, Appropriateness Criteria: \url{https://www.acr.org/Clinical-Resources/ACR-Appropriateness-Criteria}
+\item International Atomic Energy Agency, Radiation Protection of Patients: \url{https://www.iaea.org/resources/rpop}
+\item US Food and Drug Administration, medical imaging information: \url{https://www.fda.gov/radiation-emitting-products/medical-imaging}
+\end{itemize}
 
 \clearpage
