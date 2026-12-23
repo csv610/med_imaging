@@ -174,10 +174,10 @@ Every change of $1\text{ HU}$ corresponds to a $0.1\%$ difference in attenuation
 \subsection{Contrast Media Dynamics: Multi-Phase Physiological Imaging}
 X-ray absorption in soft tissues is limited by relatively uniform effective atomic numbers ($Z_{\text{eff}} \approx 7.4$). Intravascular iodinated contrast media leverage the high atomic number of iodine ($Z=53$) and its K-shell electron binding energy (K-edge $= 33.2\text{ keV}$), which closely matches the mean photon energy of diagnostic CT X-ray beams ($40\text{--}60\text{ keV}$). This match produces marked photoelectric absorption, dramatically increasing attenuation.
 
-Modern clinical protocols rely on non-ionic, low-osmolar monomers (e.g., iohexol, iopamidol, iopromide) or iso-osmolar dimers (iodixanol). Injection via automated power injectors (rates of 3.0 to 6.0\,mL/s) synchronized with real-time bolus-tracking software allows precise multiphase imaging:
+Modern clinical protocols rely on non-ionic, low-osmolar monomers (e.g., iohexol, iopamidol, iopromide) or iso-osmolar dimers (iodixanol). Injection via automated power injectors (often around 3.0 to 6.0\,mL/s, depending on the examination and patient) may be synchronized with bolus tracking for multiphase imaging. The delays below are approximate examples; actual phase timing depends on the protocol, circulation time, and triggering method:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Early Arterial Phase (15--25 seconds)}: Triggered when contrast reaches a threshold (typically 100--150\,HU) in the abdominal aorta. Visualizes arterial anatomy, active arterial hemorrhage (contrast extravasation), and mesenteric ischemia.
-    \item \textbf{Late Arterial / Hepatic Arterial Phase (35--40 seconds)}: Captures peak tumor vascularity in lesions supplied exclusively by the hepatic artery (Hepatocellular Carcinoma, neuroendocrine tumor metastases, focal nodular hyperplasia).
+    \item \textbf{Late Arterial / Hepatic Arterial Phase (35--40 seconds)}: Can demonstrate arterial hyperenhancement in hypervascular liver lesions, including hepatocellular carcinoma, some neuroendocrine tumor metastases, and focal nodular hyperplasia.
     \item \textbf{Portal Venous Phase (65--75 seconds)}: Captures peak enhancement of normal liver parenchyma (which receives 75\% of its blood supply from the portal vein). Serves as the primary workhorse phase for general abdominal oncology, trauma solid organ lacerations, bowel pathology, and venous thrombosis.
     \item \textbf{Nephrographic Phase (90--110 seconds)}: Homogeneous enhancement of both the renal cortex and renal medulla, optimal for identifying small renal cell carcinomas and renal parenchymal infections.
     \item \textbf{Excretory / Delayed Phase (5--15 minutes)}: Contrast clears the renal parenchyma and opacifies the collecting systems, ureters, and urinary bladder (CT Urography), while revealing fibrotic stroma retention in cholangiocarcinomas.
@@ -187,7 +187,7 @@ Modern clinical protocols rely on non-ionic, low-osmolar monomers (e.g., iohexol
 \section{Why Doctors Order CT: Indications Across Organ Systems}
 % =========================================================================
 
-Computed Tomography is ordered whenever high spatial resolution, rapid volume acquisition, bone detail, and precise evaluation of acute hemorrhage or vascular patency are urgently required. Table~\ref{tab:ct_clinical_indications} outlines standard clinical indications by anatomical region.
+CT is often selected when rapid volumetric imaging, high spatial resolution, bone detail, or evaluation of acute hemorrhage or vascular patency is important to the clinical question. The preferred modality and protocol depend on the indication, patient factors, and available alternatives. Table~\ref{tab:ct_clinical_indications} outlines standard clinical indications by anatomical region.
 
 \begin{longtable}{p{3.2cm}p{6cm}p{6cm}}
 \toprule
@@ -365,28 +365,29 @@ Radiation-induced cellular damage is classified into two distinct radiobiologica
 \subsection{Standardized CT Dosimetric Metrics}
 Radiation dose in CT is quantified using internationally standardized parameters displayed on the scanner console and archived in PACS:
 \begin{itemize}
-    \item \textbf{CTDI$_{\text{vol}}$ (Volume CT Dose Index, in mGy)}: Represents the average absorbed radiation dose per slice across a standardized cylindrical polymethylmethacrylate (PMMA) phantom (16\,cm head or 32\,cm body). Accounts for helical pitch:
+    \item \textbf{CTDI$_{\text{vol}}$ (Volume CT Dose Index, in mGy)}: A standardized scanner-output index measured using a cylindrical polymethylmethacrylate (PMMA) phantom (commonly 16\,cm for head and 32\,cm for body protocols). It is not a direct measurement of an individual patient's absorbed dose. For helical scanning:
     \begin{equation}
         \text{CTDI}_{\text{vol}} = \frac{\text{CTDI}_w}{\text{Pitch}}
     \end{equation}
     where $\text{CTDI}_w = \frac{1}{3}\text{CTDI}_{\text{center}} + \frac{2}{3}\text{CTDI}_{\text{periphery}}$.
-    \item \textbf{DLP (Dose-Length Product, in $\text{mGy}\cdot\text{cm}$)}: Quantifies the total radiation energy imparted to the patient across the entire scanned length ($L$ in cm):
+    \item \textbf{DLP (Dose-Length Product, in $\text{mGy}\cdot\text{cm}$)}: The CTDI$_{\text{vol}}$ multiplied by the scan length ($L$ in cm), summarizing scanner output over the examination; it is not the total radiation energy absorbed by the patient:
     \begin{equation}
         \text{DLP} = \text{CTDI}_{\text{vol}} \times L
     \end{equation}
-    \item \textbf{Effective Dose ($E$, in Sieverts or mSv)}: Reflects the total stochastic risk to the entire human body by weighting absorbed organ doses with biological tissue radiosensitivity coefficients ($w_T$). It is approximated using region-specific conversion coefficients ($k$):
+    \item \textbf{Effective Dose ($E$, in sieverts or mSv)}: A radiation-protection quantity that weights organ doses by tissue factors to support broad comparisons of stochastic risk across types of exposure. For CT it is often approximated from DLP using region-specific conversion coefficients ($k$); it is not an individual patient's dose or a precise estimate of that patient's risk:
     \begin{equation}
         E = k \times \text{DLP}
     \end{equation}
     where $k \approx 0.0021\text{ mSv}/(\text{mGy}\cdot\text{cm})$ for head, $0.014$ for chest, and $0.015$ for abdomen/pelvis.
 \end{itemize}
 
-\begin{notebox}[Diagnostic Reference Levels (DRLs)]
-Typical effective doses in clinical CT:
-$\bullet$ Head CT: $\approx 1.5\text{--}2.0\text{ mSv}$ ($\sim 8\text{ months}$ background natural radiation).
-$\bullet$ Chest CT: $\approx 5\text{--}7\text{ mSv}$ ($\sim 2\text{ years}$ background).
-$\bullet$ Abdomen/Pelvis CT: $\approx 8\text{--}12\text{ mSv}$ ($\sim 3\text{--}4\text{ years}$ background).
+\begin{notebox}[Typical Effective-Dose Estimates]
+Illustrative effective-dose estimates vary with scanner, patient size, scan range, and protocol:
+$\bullet$ Head CT: $\approx 1.5\text{--}2.0\text{ mSv}$.
+$\bullet$ Chest CT: $\approx 5\text{--}7\text{ mSv}$.
+$\bullet$ Abdomen/Pelvis CT: $\approx 8\text{--}12\text{ mSv}$.
 $\bullet$ Triple Rule-Out / Polytrauma Pan-Scan: $\approx 15\text{--}25\text{ mSv}$.
+These are broad comparison estimates, not patient-specific dose or risk estimates. Diagnostic reference levels are facility or regional optimization benchmarks generally expressed using CTDI$_{\text{vol}}$ and DLP, not dose limits for individual patients.
 \end{notebox}
 
 \subsection{Dose Reduction Principles and the ALARA Concept}
@@ -400,14 +401,14 @@ The guiding principle in diagnostic imaging is \textbf{ALARA} (\textbf{A}s \text
 
 \subsection{Contrast-Associated Risks and Management}
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Post-Contrast Acute Kidney Injury (PC-AKI)}: Defined as a sudden deterioration in renal function within 48 hours following intravascular iodinated contrast administration. While historically feared, modern large-scale controlled trials indicate that true contrast-induced nephropathy (CI-AKI) is uncommon in patients with stable baseline estimated glomerular filtration rates (eGFR) $\ge 30\text{ mL/min}/1.73\text{m}^2$. In high-risk patients (eGFR $<30\text{ mL/min}/1.73\text{m}^2$, acute kidney injury, or solitary kidney), risk is mitigated via isotonic intravenous volume expansion (normal saline) and avoiding unnecessary repeated contrast boluses. Metformin is withheld at the time of contrast administration in patients with eGFR $<30$ to prevent theoretical lactic acidosis in the rare event of secondary acute renal failure.
-    \item \textbf{Allergic-Like (Anaphylactoid) Contrast Reactions}: Non-IgE-mediated direct histamine and inflammatory mediator release from mast cells and basophils.
+    \item \textbf{Post-Contrast Acute Kidney Injury (PC-AKI)}: Defined as a sudden deterioration in renal function within 48 hours following intravascular iodinated contrast administration. While historically feared, modern large-scale controlled trials indicate that true contrast-induced nephropathy (CI-AKI) is uncommon in patients with stable baseline estimated glomerular filtration rates (eGFR) $\ge 30\text{ mL/min}/1.73\text{m}^2$. For patients with acute kidney injury or eGFR $<30\text{ mL/min}/1.73\text{m}^2$, isotonic intravenous saline prophylaxis may be considered when appropriate and when volume expansion is not contraindicated; a solitary kidney alone is not an independent indication. Under ACR guidance, metformin need not be interrupted for intravenous iodinated contrast when eGFR is at least 30 and there is no AKI. FDA labeling is more conservative for some products and advises temporary discontinuation in specified groups (including eGFR 30--60, selected comorbidities, or intra-arterial contrast), with renal function reassessed after 48 hours before restarting; follow applicable labeling and local policy.
+    \item \textbf{Immediate Hypersensitivity Reactions to Contrast Media}: Reactions may involve IgE-mediated or other mechanisms; clinical severity and treatment do not depend on assuming a single mechanism.
     \begin{itemize}
         \item \textbf{Mild}: Limited urticaria, pruritus, mild rhinitis, nausea. Usually self-limiting; managed with supportive care and oral/IV antihistamines.
-        \item \textbf{Moderate}: Diffuse urticaria, facial/laryngeal edema without hypoxia, wheezing, tachycardia. Treated with supplemental oxygen, inhaled bronchodilators, and subcutaneous/intramuscular epinephrine if progressive.
+        \item \textbf{Moderate}: Diffuse urticaria, facial/laryngeal edema without hypoxia, wheezing, tachycardia. Treatment depends on symptoms and progression; use intramuscular epinephrine promptly if anaphylaxis develops.
         \item \textbf{Severe}: Laryngeal stridor, severe bronchospasm, profound hypotension, respiratory arrest, cardiovascular collapse. \textbf{Immediate first-line therapy is Intramuscular Epinephrine (1:1000 concentration, 0.3\,mg IM into the anterolateral thigh)}, aggressive IV fluid resuscitation, and emergency airway support.
     \end{itemize}
-    \item \textbf{Shellfish and Iodine Misconceptions}: Allergies to shellfish or topical povidone-iodine are caused by parvalbumin proteins and skin irritants, respectively—not elemental iodine. A shellfish allergy does not predict an iodinated contrast reaction any more than an allergy to penicillin or eggs.
+    \item \textbf{Shellfish and Iodinated Contrast}: Shellfish allergy is usually directed against proteins such as tropomyosin, not iodine; it does not confer a special risk of reaction to iodinated contrast. A reported reaction to prior iodinated contrast is a more relevant risk factor and should be documented separately. Reactions to povidone-iodine products also do not imply an allergy to elemental iodine or predict a contrast reaction.
 \end{enumerate}
 
 % =========================================================================
