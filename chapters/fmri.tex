@@ -14,7 +14,6 @@ Unlike conventional MRI, which primarily examines anatomical and pathological ab
 
 fMRI is predominantly a research modality, with relatively limited routine clinical applications. Presurgical motor and language mapping are established clinical uses in selected cases. Many reported associations in the catalogues below are group-level research findings and are not validated as individual diagnostic tests.
 
- Individual findings have not been independently verified against published studies or clinical guidelines.
 
 \section{Introduction and Historical Milestones}
 Functional Magnetic Resonance Imaging (fMRI) has radically transformed human neuroscience, neuropsychiatry, and neurosurgery over the past three decades. By providing a non-invasive, radiation-free window into the functioning human central nervous system in vivo, fMRI bridges the divide between macroscopic neuroanatomy and microscopic neurophysiology. 
@@ -29,7 +28,7 @@ The foundational physical and biochemical discoveries culminating in fMRI unfold
     \item \textbf{First Human Demonstrations (1992):} Within months of each other, independent research groups led by Kenneth Kwong (MGH/Harvard), Seiji Ogawa, and Peter Bandettini (Medical College of Wisconsin) published the first successful human fMRI experiments, demonstrating robust BOLD signal responses in primary visual and motor cortices during photic stimulation and finger tapping.
 \end{enumerate}
 
-Today, fMRI constitutes the overwhelming majority of all published neuroimaging studies and has become an indispensable clinical instrument for presurgical planning in patients harboring brain tumors, vascular malformations, and refractory focal epilepsy.
+fMRI is widely used in neuroscience research and has selected clinical applications, including presurgical functional mapping. In surgical planning it is an adjunct that can help identify task-related activation and language lateralization; results must be interpreted with task performance, anatomy, vascular reactivity, and other mapping findings. It does not by itself define safe resection margins.
 
 \begin{figure}[htbp]
 \centering
@@ -118,11 +117,11 @@ The physical BOLD signal is an indirect proxy for underlying neuronal activity. 
 \subsection{Cellular Machinery of Neurovascular Coupling}
 When a localized population of neurons is stimulated, action potentials and post-synaptic dendritic currents lead to metabolic demands. Energy consumption in the brain is dominated by the ATP-dependent $\text{Na}^+/\text{K}^+$-ATPase pump restoring resting membrane potential following post-synaptic depolarizations.
 
-Rather than being a simple feedback response to hypoxia or hypercapnia, neurovascular coupling is driven primarily by \textbf{feedforward neurotransmitter signaling}:
+Neurovascular coupling involves interacting neuronal, glial, and vascular mechanisms. Neurotransmitter signaling is one important component, alongside other local and systemic influences:
 \begin{itemize}[leftmargin=2em]
     \item \textbf{Astrocytic Endfeet Pathways:} Excitatory synaptic transmission releases glutamate into the synaptic cleft. Glutamate binds to metabotropic glutamate receptors (mGluR) on nearby protoplasmic astrocytes, triggering an intracellular calcium ($\text{Ca}^{2+}$) wave. Elevated astrocytic $\text{Ca}^{2+}$ activates phospholipase $\text{A}_2$ ($\text{PLA}_2$), generating arachidonic acid, which is converted into potent vasodilatory prostaglandins ($\text{PGE}_2$) and epoxyeicosatrienoic acids (EETs). These vasoactive messengers are extruded by astrocytic endfeet that encase cerebral capillaries and precapillary arterioles.
     \item \textbf{Neuronal Nitric Oxide Synthase (nNOS):} Post-synaptic calcium influx via NMDA receptors stimulates nNOS in local interneurons, producing nitric oxide ($\text{NO}$), which diffuses into vascular smooth muscle cells and pericytes, inducing guanylyl cyclase activation, cGMP production, and rapid vasodilation.
-    \item \textbf{Pericytes and Capillary Pre-Gating:} Capillary pericytes actively dilate preceding upstream precapillary arterioles, ensuring an instantaneous and highly localized microvascular blood flow increase within millimeters of active synapses.
+    \item \textbf{Pericytes and Capillary Regulation:} Pericytes and other vascular cells may contribute to local regulation of blood flow. Their roles and the timing of capillary versus upstream arteriolar responses remain areas of active research.
 \end{itemize}
 
 \subsection{The Davis Biophysical Model of the BOLD Signal}
@@ -443,13 +442,13 @@ Because an entire brain volume contains $100,000\text{--}200,000$ active voxels,
 In 1995, Bharat Biswal made the paradigm-shifting discovery that even in the absolute absence of any external stimulus or cognitive task, the BOLD signal across the resting human brain exhibits highly organized, temporally synchronous spontaneous fluctuations in the ultra-low-frequency band ($0.01\text{--}0.1\text{ Hz}$). This heralded the birth of \textbf{Resting-State fMRI (rs-fMRI)}.
 
 \subsection{Physiological Origin of Low-Frequency Fluctuations}
-Spontaneous low-frequency BOLD fluctuations are not random scanner drift or physiological noise. Electrophysiological recordings of local field potentials (LFPs) confirm that these spontaneous oscillations reflect slow modulations of band-limited gamma neuronal firing ($30\text{--}100\text{ Hz}$) that synchronize distributed neuroanatomical networks across cerebral hemispheres.
+Spontaneous low-frequency BOLD fluctuations can reflect organized neural activity, but they also contain contributions from head motion, respiration, cardiac activity, and other systemic vascular processes. Electrophysiological studies support links between some BOLD fluctuations and neural activity; they do not show that the full signal is a direct readout of gamma-band firing or that non-neural contributions are absent.
 
 \subsection{Resting-State Denoising and Nuisance Regression}
 Because rs-fMRI lacks an explicit task design matrix, spurious physiological oscillations (respiratory motion, heartbeat, vasomotion) can easily contaminate connectivity estimates. Rigorous nuisance cleaning requires regressing out:
 \begin{enumerate}
     \item The Friston 24-parameter head motion model.
-    \item Anatomical component-based noise correction (\textbf{aCompCor}): Extracting principal components of the BOLD signal from eroded masks of deep cerebral white matter and lateral ventricles, where no neural BOLD signal is present.
+    \item Anatomical component-based noise correction (\textbf{aCompCor}): Extracting principal components of the BOLD signal from eroded masks of deep cerebral white matter and lateral ventricles, where nuisance components are often modeled, although these regions are not guaranteed to be free of neural or vascular signals.
     \item Motion scrubbing: Detecting individual volumes contaminated by excessive instantaneous motion (Framewise Displacement $\text{FD} > 0.5\text{ mm}$ or root-mean-square intensity change $\text{DVARS} > 3\text{--}5\%$) and removing or censoring them with dedicated delta-function regressors.
 \end{enumerate}
 
@@ -527,13 +526,13 @@ The primary clinical application of fMRI is presurgical planning in patients har
 \begin{notebox}[Presurgical Eloquent Cortex Localization]
 Presurgical fMRI addresses three core surgical mandates:
 \begin{enumerate}
-    \item \textbf{Motor Mapping:} Finger tapping, toe curling, and tongue movement protocols reliably identify the primary motor cortex (precentral gyrus, "hand knob" anatomy) and supplementary motor area (SMA). Determining the exact spatial distance from the tumor margin to the motor strip guides safe surgical margins (a distance $< 5\text{ mm}$ indicates high risk of permanent motor deficit).
+    \item \textbf{Motor Mapping:} Finger tapping, toe movement, or tongue movement tasks can identify task-related activation near primary motor cortex and the supplementary motor area when the patient can perform the task and the BOLD response is reliable. Proximity between activation and a tumor may inform planning, but no single fMRI distance cutoff defines a safe margin or predicts an individual patient's deficit; intraoperative mapping and the full clinical context may be needed.
     \item \textbf{Language Localization and Lateralization:} Functional tasks (e.g., phonemic word generation, verb generation, semantic categorization, passive story listening) activate Broca's area (inferior frontal gyrus, pars opercularis/triangularis) and Wernicke's area (superior temporal gyrus/supramarginal gyrus). Language fMRI determines hemispheric language dominance via the \textbf{Laterality Index (LI)}:
     \begin{equation}
         \text{LI} = \frac{\text{Active Voxels}_{\text{Left}} - \text{Active Voxels}_{\text{Right}}}{\text{Active Voxels}_{\text{Left}} + \text{Active Voxels}_{\text{Right}}}
     \end{equation}
-    where $\text{LI} > +0.2$ indicates left-hemispheric dominance, $\text{LI} < -0.2$ indicates right-hemispheric dominance, and $|\text{LI}| \le 0.2$ indicates bilateral/mixed representation. Language fMRI has largely replaced the invasive, catheter-based intra-carotid sodium amytal (Wada) test in presurgical workups.
-    \item \textbf{Trajectory Optimization for Neuronavigation:} 3D functional activation volumes are co-registered with intraoperative navigation systems and integrated into stereotactic surgical microscopes, allowing neurosurgeons to visualize functional boundaries through the eyepiece in real time.
+    LI thresholds depend on the task, analysis method, and laboratory validation; they should not be treated as universal diagnostic cutoffs. fMRI has reduced the need for the Wada test in some presurgical evaluations, but Wada testing may still be used when fMRI is inconclusive or when additional information about language or memory lateralization is needed.
+    \item \textbf{Neuronavigation Support:} Functional activation maps may be co-registered with structural images and incorporated into preoperative neuronavigation workflows. These maps provide anatomical guidance but do not replace intraoperative assessment of function.
 \end{enumerate}
 \end{notebox}
 
@@ -561,7 +560,7 @@ When adjacent cortical neurons fire during a motor or language task:
     \item The pathological vessels cannot dilate further, preventing functional hyperemia.
     \item Neoplastic tissue may divert blood away from adjacent cortex via a vascular steal phenomenon.
 \end{enumerate}
-This yields a \textbf{false-negative fMRI activation map}: intact, highly eloquent cortical neurons are firing vigorously, but because the local microvasculature fails to respond with hyperoxygenation, no BOLD signal is generated. If a neurosurgeon resects this apparently "silent" tissue, severe irreversible paralysis or aphasia will result. Neuroradiologists must assess baseline vascular reactivity using breath-hold hypercapnia or arterial spin labeling (ASL) whenever tumor tissue abuts eloquent cortex.
+This yields a \textbf{false-negative fMRI activation map}: intact, highly eloquent cortical neurons are firing vigorously, but because the local microvasculature fails to respond with hyperoxygenation, no BOLD signal is generated. If a neurosurgeon resects this apparently "silent" tissue, severe irreversible paralysis or aphasia will result. When tumor-related neurovascular uncoupling is a concern, the team may consider cerebrovascular reactivity assessment (for example, a breath-hold or controlled CO$_2$ challenge) or complementary methods such as ASL, according to local expertise and protocol. These methods can inform interpretation but do not eliminate uncertainty.
 \end{notebox}
 
 \subsection{Venous Susceptibility Displacements (Draining Vein Artifact)}
@@ -638,9 +637,9 @@ To bypass the downstream venous contamination inherent in the BOLD effect, novel
 \end{enumerate}
 
 \subsection{Multimodal Real-Time Neuroimaging and Deep Learning Decoding}
-Integrated \textbf{EEG-fMRI} and \textbf{PET-MRI} platforms now permit simultaneous acquisition of millisecond electrophysiology, high-resolution hemodynamics, and targeted receptor binding. Concurrently, high-bandwidth real-time fMRI neurofeedback (rt-fMRI-NF) enables patients to visually monitor and voluntarily modulate the activity of their own amygdala, anterior cingulate cortex, or motor networks to treat chronic pain, PTSD, and major depression.
+Integrated \textbf{EEG-fMRI} and \textbf{PET-MRI} platforms now permit simultaneous acquisition of millisecond electrophysiology, high-resolution hemodynamics, and targeted receptor binding. Real-time fMRI neurofeedback allows participants to view feedback derived from activity in selected regions or networks and attempt to modulate it. It is being studied for conditions including chronic pain, PTSD, and depression, but remains investigational; therapeutic efficacy is not established for routine care.
 
-Finally, large-scale deep learning models (such as Vision Transformers and Diffusion Models) trained on high-density fMRI connectomes can now \textbf{decode visual perceptions, auditory speech, and mental imagery} directly from continuous functional cortical time courses, charting a transformative course toward clinical brain-computer interfaces (BCIs) and cognitive neuroprosthetics.
+Finally, machine-learning studies have reconstructed or inferred aspects of viewed images and language from fMRI in controlled research settings. These approaches typically require substantial participant-specific data, cooperation, and task constraints; they do not provide general-purpose or clinically validated decoding of thoughts. Translation to brain-computer interfaces remains a research direction.
 
 \section{Summary and Conclusions}
 Functional Magnetic Resonance Imaging stands as one of the most powerful and versatile investigative modalities in modern science and medicine. By transducing localized neurovascular hyperemia into detectable magnetic susceptibility shifts via the BOLD effect, fMRI provides an unparalleled macroscopic and mesoscopic map of the living human mind.
