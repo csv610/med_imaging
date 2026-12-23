@@ -279,13 +279,8 @@ Urinary system & 11 \\
 
 
 % Technical material retained from the former standalone fluoroscopy article.
-\section{Extended technical and clinical reference}
-
-
-
-
-\subsection*{Technical overview}
-Fluoroscopy is the primary real-time, dynamic X-ray projection imaging modality in diagnostic medicine and interventional therapeutics. Operating as continuous or pulsed radiography, fluoroscopy enables live functional visualization of anatomical motion, dynamic intraluminal transit of contrast media, and precise spatial guidance of surgical, endovascular, and non-vascular interventional instrumentation. This comprehensive treatise provides an exhaustive analysis of fluoroscopy, detailing foundational radiation physics, tube thermal management, and the technological evolution from analog fluorescent zinc-cadmium screens to modern electro-optical X-ray Image Intensifiers (XRII) and digital dynamic Flat-Panel Detectors (FPD). Mathematical formulations of brightness gain, minification gain, flux gain, and Automatic Brightness Control (ABC) feedback systems are rigorously derived. We evaluate diagnostic gastrointestinal investigations (modified barium swallow, esophagram, upper GI series, enteroclysis, and barium enema) alongside genitourinary, musculoskeletal, and interventional procedures. Furthermore, this article presents an in-depth framework for radiation dosimetry—quantifying Entrance Skin Air Kerma (ESAK), Cumulative Air Kerma (CAK), and Kerma-Area Product (KAP)—correlating physical dose thresholds with deterministic cutaneous radiation injuries. Standardized ALARA radiation protection protocols, scatter radiation distribution geometry, artifact management, and multi-modality comparative metrics are systematically synthesized.
+\section{Technical Reference: Physics, Procedures, and Dose Management}
+This reference section expands on the concise overview above with detector physics, examination examples, dosimetry, and image-quality considerations. It is intended as supporting detail; the earlier sections provide the practical summary.
 
 
 
@@ -533,7 +528,7 @@ The Modified Barium Swallow Study, also known as the Videofluoroscopic Swallowin
 Assesses structural and functional esophageal disorders from the cricopharyngeus to the gastroesophageal junction:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Zenker's Diverticulum:} Posterior pulsion pseudodiverticulum herniating through Killian's dehiscence between the thyropharyngeus and cricopharyngeus muscle fibers.
-    \item \textbf{Achalasia:} Motility disorder marked by incomplete LES relaxation and absent peristalsis, yielding the pathognomonic \textbf{``bird's beak''} tapering of the distal esophagus with proximal thoracic esophageal dilation.
+    \item \textbf{Achalasia:} Motility disorder marked by incomplete LES relaxation and absent peristalsis, often producing the characteristic \textbf{``bird's beak''} tapering of the distal esophagus with proximal thoracic esophageal dilation.
     \item \textbf{Diffuse Esophageal Spasm (DES):} High-amplitude, uncoordinated, non-propulsive tertiary contractions producing the classic \textbf{``corkscrew esophagus''} appearance.
     \item \textbf{Esophageal Malignancy:} Infiltrating squamous cell or adenocarcinoma producing irregular, eccentric luminal narrowing with shoulder margins (``shelf-like'' overhanging edges) and mucosal destruction.
 \end{itemize}
@@ -559,7 +554,7 @@ Surveillance of the jejunum and ileum:
 
 Surveillance of the large intestine:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Colorectal Carcinoma:} Presents as an annular, constricting, short-segment circumferential lesion with overhanging margins, producing the pathognomonic \textbf{``apple-core''} filling defect.
+    \item \textbf{Colorectal Carcinoma:} An annular, constricting lesion may produce a characteristic \textbf{``apple-core''} appearance. Fluoroscopy can show luminal narrowing, but endoscopy is needed for diagnosis and tissue sampling.
     \item \textbf{Polyp Characterization:} Differentiates sessile polyps from pedunculated polyps based on luminal stalk projection and barium pooling.
     \item \textbf{Pediatric Intussusception Reduction:} Diagnostic and therapeutic fluoroscopically monitored pneumatic or hydrostatic enema reduction, demonstrating the \textbf{``coiled-spring''} sign as barium surrounds the intussusceptum.
 \end{itemize}
@@ -590,26 +585,26 @@ Surveillance of the large intestine:
 
 \section{Radiation Dosimetry and Deterministic Radiation Injuries}
 
-Because fluoroscopy involves continuous or repetitive exposure directed toward a fixed anatomical skin portal over extended durations, it represents the primary source of \textbf{deterministic radiation injury} in diagnostic radiology.
+Prolonged, complex fluoroscopy-guided interventions can deliver high localized skin doses and are an important cause of radiation-induced tissue reactions in diagnostic and interventional imaging. Most routine fluoroscopic examinations do not produce skin injury.
 
 \subsection{Standard Dosimetric Quantities in Fluoroscopy}
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Fluoroscopy Time (FT):} Total cumulative duration of active X-ray beam activation. Regulated by a mandatory \textbf{5-minute audible reset timer}. While legally required, FT is an inaccurate metric of radiation dose because it ignores tube current, voltage, collimation, and patient thickness.
+    \item \textbf{Fluoroscopy Time (FT):} Total cumulative duration of active X-ray beam activation. Equipment may provide audible or visual time alerts, but a five-minute reset timer is not a universal current requirement. FT alone is an imprecise dose indicator because it does not account for output rate, geometry, acquisition runs, or patient size.
     \item \textbf{Cumulative Air Kerma (CAK) / Reference Point Air Kerma ($K_{a,r}$):} The total kinetic energy released per unit mass of air at a specific spatial location called the \textbf{Interventional Reference Point (IRP)}. The IRP is defined by the IEC as a point along the central beam axis located \textbf{$15\,\text{cm}$ from the isocenter toward the X-ray tube}. CAK correlates with the maximum skin dose delivered to the patient.
     \item \textbf{Kerma-Area Product (KAP) / Dose-Area Product (DAP):} The integral of air kerma across the entire cross-sectional area of the X-ray beam:
     \begin{equation}
         \text{KAP} = \int K(x,y) \, dx \, dy \approx K_{\text{mean}} \times \text{Field Area}
     \end{equation}
-    Measured in units of $\text{Gy}\cdot\text{cm}^2$ or $\mu\text{Gy}\cdot\text{m}^2$. Because air kerma decreases with the inverse square of distance while beam area increases proportionally with the square of distance, \textbf{KAP is completely independent of distance from the X-ray tube}. KAP reflects the total radiation energy imparted to the patient, serving as the primary metric for stochastic cancer risk.
+    Measured in units of $\text{Gy}\cdot\text{cm}^2$ or $\mu\text{Gy}\cdot\text{m}^2$. Under idealized beam geometry, air kerma decreases with distance while beam area increases, so \textbf{KAP is approximately independent of distance}. It is a useful indicator of total irradiated energy and population-level stochastic risk, but it is not an individual cancer-risk estimate. Reference air kerma and estimated peak skin dose are more relevant when assessing possible skin injury.
 \end{enumerate}
 
 \subsection{Deterministic Cutaneous Radiation Reactions and Dose Thresholds}
 
-Unlike stochastic effects (cancer induction, where probability increases with dose without a threshold), \textbf{deterministic tissue reactions} exhibit a distinct threshold below which cell killing is repaired without macroscopic clinical injury.
+Unlike stochastic effects, tissue reactions generally have dose thresholds; above the threshold, the probability and severity of an effect tend to increase with dose. Thresholds and timing are approximate and vary with dose distribution, prior exposure, and patient factors.
 
 \begin{warnbox}[Deterministic Skin Reaction Thresholds]
-When prolonged, complex fluoroscopic procedures (e.g., cardiac catheterization, transjugular intrahepatic portosystemic shunts, endovascular aneurysm repairs) deliver high localized skin doses, cutaneous tissue damage progresses through predictable phases:
+After prolonged, complex fluoroscopic procedures, sufficiently high localized skin doses can cause tissue reactions. The dose values and onset times below are approximate reference ranges, not patient-specific predictions:
 
 \begin{center}
 \setlength{\tabcolsep}{4pt}
@@ -630,7 +625,7 @@ When prolonged, complex fluoroscopic procedures (e.g., cardiac catheterization, 
 \label{tab:radiation_injuries}
 \end{center}
 
-The Joint Commission classifies a cumulative peak skin dose exceeding \textbf{$15.0\,\text{Gy}$} or cumulative reference point air kerma exceeding \textbf{$10.0\,\text{Gy}$} as a reportable \textbf{Sentinel Event}, mandating structured patient follow-up for radiation-induced cutaneous necrosis.
+Dose-monitoring and patient follow-up action levels are set by institutional policy and applicable guidance. They are not equivalent to a Joint Commission sentinel-event definition. When a substantial radiation dose level is reached, the facility should document the exposure, assess the need for patient notification, and arrange clinical follow-up under its protocol. Reference air kerma is an indicator and does not equal peak skin dose.
 \end{warnbox}
 
 \section{Radiation Protection Protocols and the ALARA Principle}
@@ -643,10 +638,10 @@ When an X-ray beam enters the patient, Compton scattering causes photons to defl
 
 \begin{itemize}[leftmargin=*]
     \item \textbf{Backward Scatter Predominance:} Compton scatter intensity is greatest at the beam entrance surface where photons first strike patient tissue (backward and lateral scatter).
-    \item \textbf{C-Arm Orientation Principle:} The X-ray tube should \textbf{always be positioned beneath the patient table}, and the flat-panel detector should be positioned \textbf{above the patient}.
+    \item \textbf{C-Arm Orientation Principle:} When the procedure and equipment permit, positioning the X-ray tube beneath the table and the detector above the patient can reduce scatter toward staff standing near the detector side.
     \begin{itemize}
-        \item When the tube is under the table, high-intensity backscatter is directed downward toward the operator's leaded apron and feet.
-        \item If the tube is positioned above the table, intense backscatter radiates upward directly at the operator's unshielded eyes, thyroid, and neck.
+        \item The entrance side of the patient generally produces more scatter; staff should use shielding and position themselves to reduce exposure, following local procedure-specific practice.
+        \item C-arm orientation may need to change for access, anatomy, or image quality, so tube position should be considered alongside operator location and shielding.
     \end{itemize}
 \end{itemize}
 
@@ -752,9 +747,9 @@ Fluoroscopy remains an essential tool in dynamic diagnosis and minimally invasiv
 \toprule
 \textbf{Technological Frontier} & \textbf{Mechanism and Clinical Impact} \\
 \midrule
-\textbf{AI-Driven Deep Denoising} & Convolutional neural networks trained to separate stochastic quantum mottle from true anatomical boundaries, enabling ultra-low dose pulsed acquisition ($1\text{--}2\,\text{pulses/s}$) while synthetically displaying clean, noise-free $30\,\text{fps}$ video streams. \\
+\textbf{AI-Driven Deep Denoising} & Image-processing methods, including deep-learning denoising, may improve perceived image quality at reduced dose. Performance depends on the system, task, and validation; processed images can retain or introduce artifacts and do not guarantee diagnostic equivalence. \\
 \addlinespace
-\textbf{Augmented Reality (AR) Navigation} & Superimposes pre-procedural 3D CT/MRI vascular roadmaps directly onto live 2D fluoroscopic displays in real time, eliminating repetitive contrast injections and fluoroscopic runs. \\
+\textbf{Augmented Reality (AR) Navigation} & Can register pre-procedural 3D CT/MRI roadmaps with live fluoroscopy to support navigation. Registration error, patient motion, and anatomy changes can limit accuracy; these systems do not eliminate the need for verification imaging. \\
 \addlinespace
 \textbf{Cone-Beam CT (CBCT) Integration} & C-arm rotates $200^\circ$ around the patient in $5\text{--}10\,\text{seconds}$, acquiring volumetric cone-beam data that reconstructs volumetric CT datasets directly within the operating room, confirming screw placement or liver tumor embolization. \\
 \bottomrule
@@ -775,5 +770,6 @@ Fluoroscopy remains an essential tool in dynamic diagnosis and minimally invasiv
 \item International Commission on Radiological Protection (ICRP). (2013). Radiological protection in cardiology. \textit{ICRP Publication 120}. Annals of the ICRP, 42(1), 1--125.
 \item Logsdon, D. D. (2008). Quality assurance in fluoroscopy. \textit{Radiologic Technology}, 80(2), 159--174.
 \item Vañó, E., Miller, D. L., Martin, C. J., Rehani, M. M., Kang, K., Rosenstein, M., ... \& Mattsson, S. (2017). ICRP Publication 135: Diagnostic reference levels in medical imaging. \textit{Annals of the ICRP}, 46(1), 1--144.
+\item American Association of Physicists in Medicine. (2022). Medical Physics Practice Guideline 12.a: Fluoroscopy dose management. \textit{Journal of Applied Clinical Medical Physics}, 23(1), e13526.
 \end{enumerate}
 

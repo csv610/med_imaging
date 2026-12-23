@@ -12,23 +12,7 @@ Conventional plain X-ray imaging, also called radiography, produces two-dimensio
 
 This chapter covers plain projection radiographs of the chest, skeleton, abdomen and urinary tract. A radiograph can reveal the shape of a fracture, show how far joint damage has progressed or suggest the cause of an obstruction. What it reveals depends on the projection, the tissue involved and the stage of disease.
 
-\section{How X-rays are produced and detected}
-
-An X-ray tube accelerates electrons from a heated cathode toward a metal anode, commonly tungsten. Their deceleration produces bremsstrahlung photons; electronic transitions in the target produce characteristic X-rays. Tube voltage (kVp) influences photon energies and penetration; tube current multiplied by exposure time (mAs) influences photon quantity. Filtration removes many low-energy photons, collimation limits the exposed field, and grids may reduce scattered radiation reaching the detector.
-
-For a monoenergetic narrow beam, attenuation is approximated by
-
-\[I=I_0\exp\left(-\int_L\mu(s)\,ds\right).\]
-
-Here I is transmitted intensity, I_0 is incident intensity, and the attenuation coefficient mu varies with tissue composition and photon energy. In practice, the beam contains a spectrum of energies and scatter affects the image. Photoelectric absorption and Compton scattering are important interactions. Bone, soft tissue, fat and air attenuate differently, producing contrast. Overlapping anatomy is a fundamental limitation of projection imaging.
-
-Computed radiography uses a photostimulable phosphor plate that is read after exposure. Digital radiography uses electronic detectors, often indirect scintillator-based detectors or direct-conversion materials. Digital processing adjusts display contrast but cannot restore information lost through motion, saturation or inadequate exposure. Exposure indicators and quality assurance help prevent unnecessary dose increases.
-
-\section{Projections, positioning and normal anatomy}
-
-PA means the beam travels from posterior to anterior; AP reverses this direction. An upright PA chest image and a lateral view are common when feasible. Portable AP images are useful for patients who cannot stand but may magnify the heart. Lateral and oblique views reveal structures hidden by overlap. Weight-bearing views can demonstrate alignment or joint-space changes under load. Fractures usually require at least two appropriately oriented views; suspected unstable injuries require safe positioning.
-
-Chest interpretation includes lungs, pleura, heart, mediastinum, diaphragm, bones and visible devices. Skeletal interpretation checks alignment, cortical continuity, trabecular pattern, joints and soft tissues. Abdominal images show bowel gas distribution, selected calcifications and some foreign bodies. A normal image does not exclude disease. Verify patient identifiers, side markers, projection, coverage, rotation, inspiration and motion before interpretation.
+% The technical principles and positioning criteria are covered in the extended reference below.
 
 \section{Patient preparation and examination}
 
@@ -226,7 +210,7 @@ The \href{https://uroweb.org/guidelines/urolithiasis/chapter/guidelines}{Europea
 
 
 \subsection*{Technical overview}
-Projection Radiography (Plain X-ray imaging) represents the foundational modality of diagnostic medical imaging and remains the most frequently performed radiological examination worldwide. By recording the differential transmission of a divergent beam of ionizing electromagnetic X-ray photons through human tissues onto a planar detector, radiography generates high-resolution, two-dimensional shadowgraphic representations of internal anatomy. This comprehensive article provides an exhaustive exploration of projection radiography. We formulate the underlying physics of thermionic X-ray generation, Bremsstrahlung and characteristic emission spectra, the Beer-Lambert attenuation law, and competitive interactions across photoelectric absorption and Compton scatter. We trace the technological evolution from Röntgen's photographic plates and screen-film cassettes to modern Computed Radiography (CR, photostimulable phosphor plates) and Digital Radiography (DR, direct amorphous selenium and indirect cesium iodide flat-panel detectors). We analyze the biophysical basis of the five fundamental radiographic densities (air, fat, soft tissue/fluid, bone/calcium, and metal). We systematically outline primary clinical indications across pulmonary medicine, emergency trauma orthopedics, gastroenterology, and pediatrics. Finally, we establish an analytical reading framework detailing image quality criteria, technical projection geometry (PA vs. AP), pathognomonic radiological signs (including Felson's Silhouette Sign, Air Bronchograms, the Meniscus Sign, and Rigler's Sign), radiation dosimetry (DAP and Effective Dose), and protection protocols.
+This extended reference section develops the physics, detector technology, interpretation framework, and dose concepts introduced above, with examples of common radiographic signs and applications.
 
 
 
@@ -247,11 +231,11 @@ The recording medium used to capture radiographic images has evolved through fou
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Photographic Glass Plates and Early Nitrocellulose Film (1895--1910s)}: Early radiographs required long exposure times (several minutes to half an hour) on glass photographic plates coated with silver halide emulsion, resulting in massive radiation doses to patients and operators.
     \item \textbf{Screen-Film Systems (1920s--1990s)}: The introduction of polyester film coated on both sides with silver halide crystals sandwiched tightly between two \textbf{intensifying screens} (incorporating luminescent phosphors, initially calcium tungstate $\text{CaWO}_4$, and later rare-earth oxysulfides like gadolinium oxysulfide $\text{Gd}_2\text{O}_2\text{S}:\text{Tb}$). Intensifying screens absorb incoming X-ray photons and convert each absorbed photon into hundreds of visible light photons through photoluminescence, exposing the film emulsion. This reduced patient radiation exposure by more than $95\%$, establishing the standard for clinical radiography for seven decades.
-    \item \textbf{Computed Radiography (CR, Photostimulable Phosphor Systems, 1980s--Present)}: CR replaced conventional film with reusable cassettes containing a **Photostimulable Phosphor (PSP)** plate composed of europium-doped barium fluorohalide crystals ($\text{BaFBr/I}:\text{Eu}^{2+}$). When exposed to X-rays, electrons are elevated to higher energy bands and trapped in metastable crystal defects (F-centers), storing a \textbf{latent radiographic image}. The cassette is inserted into an optical reader, where a finely focused red helium-neon or solid-state laser beam ($633\text{ nm}$) scans the plate, stimulating the trapped electrons to return to ground state and releasing emitted blue-violet light ($390\text{--}400\text{ nm}$) via **Photostimulated Luminescence (PSL)**. A photomultiplier tube (PMT) detects the emitted light, digitizes the signal into pixel values, and the plate is erased under intense white light for reuse.
+    \item \textbf{Computed Radiography (CR, Photostimulable Phosphor Systems, 1980s--Present)}: CR replaced conventional film with reusable cassettes containing a \textbf{Photostimulable Phosphor (PSP)} plate composed of europium-doped barium fluorohalide crystals ($\text{BaFBr/I}:\text{Eu}^{2+}$). When exposed to X-rays, electrons are elevated to higher energy bands and trapped in metastable crystal defects (F-centers), storing a \textbf{latent radiographic image}. The cassette is inserted into an optical reader, where a finely focused red helium-neon or solid-state laser beam ($633\text{ nm}$) scans the plate, stimulating the trapped electrons to return to ground state and releasing emitted blue-violet light ($390\text{--}400\text{ nm}$) via \textbf{Photostimulated Luminescence (PSL)}. A photomultiplier tube (PMT) detects the emitted light, digitizes the signal into pixel values, and the plate is erased under intense white light for reuse.
     \item \textbf{Digital Radiography (DR, Flat-Panel Detectors, Late 1990s--Present)}: DR eliminates cassette handling, digitizing X-ray photons in real time within a flat-panel detector (FPD) that displays the image on a review workstation within 2 to 5 seconds. DR architectures are divided into two physical classes:
     \begin{itemize}
         \item \textbf{Indirect Conversion DR}: Employs a structured scintillator layer (needle-like columnar crystals of thallium-doped cesium iodide, $\text{CsI}:\text{Tl}$) that converts incoming X-ray photons into visible green light. The light is detected by an underlying two-dimensional matrix of hydrogenated amorphous silicon ($\text{a-Si}$) photodiodes. Each photodiode corresponds to a pixel and stores an electrical charge read out row-by-row via Thin-Film Transistors (TFT). Columnar CsI crystals act as optical light pipes, minimizing lateral light diffusion and preserving spatial resolution.
-        \item \textbf{Direct Conversion DR}: Dispenses with scintillators entirely. Employs a photoconductor layer composed of **amorphous selenium (a-Se)** sandwiched between a high-voltage top electrode ($5\text{--}10\text{ kV}$) and an underlying TFT charge-storage matrix. Absorbed X-ray photons liberate electron-hole pairs directly within the selenium. Under the strong electrostatic field, charge carriers travel along vertical electric field lines with zero lateral scattering, directly depositing charges onto pixel storage capacitors. Direct DR achieves high Detective Quantum Efficiency (DQE) and exceptional spatial resolution ($>10\text{--}20\text{ line pairs/mm}$), making it the gold standard for digital mammography and high-resolution extremity imaging.
+        \item \textbf{Direct Conversion DR}: Dispenses with scintillators entirely. Employs a photoconductor layer composed of \textbf{amorphous selenium (a-Se)} sandwiched between a high-voltage top electrode ($5\text{--}10\text{ kV}$) and an underlying TFT charge-storage matrix. Absorbed X-ray photons liberate electron-hole pairs directly within the selenium. Under the strong electrostatic field, charge carriers travel along vertical electric field lines with zero lateral scattering, directly depositing charges onto pixel storage capacitors. Direct DR achieves high Detective Quantum Efficiency (DQE) and exceptional spatial resolution ($>10\text{--}20\text{ line pairs/mm}$), making it the gold standard for digital mammography and high-resolution extremity imaging.
     \end{itemize}
 \end{enumerate}
 
@@ -263,7 +247,7 @@ The recording medium used to capture radiographic images has evolved through fou
 Diagnostic X-rays are generated in an evacuated glass or metal-envelope envelope housing two primary components: a negative cathode and a positive anode.
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Thermionic Emission at the Cathode}: A low-voltage heating current passes through a coiled tungsten filament ($Z=74$, melting point $3422^\circ\text{C}$). Thermal energy boils off electrons into an electron cloud (thermionic emission), focused toward the anode by a negatively charged molybdenum focusing cup.
-    \item \textbf{Electrostatic Acceleration}: A high potential difference—the **tube voltage (kVp)**, typically $40\text{ to }150\text{ kilovolts peak}$—accelerates electrons across the vacuum gap toward the anode. The total quantity of accelerated electrons is the **tube current-time product (mAs)**:
+    \item \textbf{Electrostatic Acceleration}: A high potential difference—the \textbf{tube voltage (kVp)}, typically $40\text{ to }150\text{ kilovolts peak}$—accelerates electrons across the vacuum gap toward the anode. The total quantity of accelerated electrons is the \textbf{tube current-time product (mAs)}:
     \begin{equation}
         \text{mAs} = \text{Tube Current (mA)} \times \text{Exposure Time (seconds)}
     \end{equation}
@@ -443,7 +427,7 @@ $\bullet$ Weight-bearing views (knees, feet, pelvis) demonstrate true physiologi
 Interpreting a projection radiograph requires a systematic, disciplined reading algorithm. The physician must mentally reconstruct three-dimensional anatomy from two-dimensional overlapping shadow projections.
 
 \subsection{Standard Diagnostic Terminology}
-Radiographic findings are characterized strictly by **radiodensity**:
+Radiographic findings are characterized strictly by \textbf{radiodensity}:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Radiolucent} (Dark / Black): Allows high X-ray transmission with minimal attenuation (air, normal lung parenchyma, subcutaneous fat).
     \item \textbf{Radiopaque} (Bright / White): Highly attenuates X-rays, preventing them from reaching the detector (cortical bone, calcification, barium, metallic hardware).
@@ -474,10 +458,10 @@ A structured checklist ensures no subtle pathology is missed:
     \item \textbf{F -- Foreign Bodies, Lines, and Tubes}: Confirm endotracheal tube tip sits $3\text{--}5\text{ cm}$ above the carina; central venous line tip terminates at the cavoatrial junction; nasogastric tube passes below the diaphragm into the stomach bubble.
 \end{itemize}
 
-\subsection{Pathognomonic Radiological Signs Radiologists Scrutinize}
+\subsection{Useful Radiographic Signs}
 
 \subsubsection{1. The Silhouette Sign (Benjamin Felson)}
-The **Silhouette Sign** occurs when two structures of identical radiographic density (e.g., heart and fluid, diaphragm and liver) are in direct anatomical contact, causing the anatomical border between them to be obliterated. Conversely, if a lung lesion overlaps an anatomical border on a projection film but does not touch it anatomically (i.e., lies in a different depth plane), the border remains sharply visible.
+The \textbf{silhouette sign} is loss of a normally visible border when adjacent structures have similar radiographic attenuation. In the chest, this can help localize an opacity to a lobe when it contacts the heart or diaphragm. It is a localization clue, not a diagnosis: consolidation, atelectasis, pleural disease, and other adjacent processes can obscure a border.
 \begin{itemize}
     \item Loss of the right heart border $\to$ Localizes consolidation to the \textbf{Right Middle Lobe (RML)}.
     \item Loss of the right hemidiaphragm $\to$ Localizes consolidation to the \textbf{Right Lower Lobe (RLL)}.
@@ -487,8 +471,8 @@ The **Silhouette Sign** occurs when two structures of identical radiographic den
 
 \subsubsection{2. The Air Bronchogram Sign}
 Normally, intrapulmonary bronchi are invisible on plain radiographs because the radiolucent air inside their lumina is surrounded by radiolucent air in surrounding alveolar spaces. When alveolar air is replaced by fluid, pus, blood, or cellular exudate (alveolar consolidation), the fluid-dense consolidated lung surrounds the branching air-filled bronchi. The patent, dark branching airways stand out against the white background.
-\begin{pearlbox}[Pathognomonic Value of Air Bronchograms]
-An \textbf{Air Bronchogram} confirms that pathology originates within the \textbf{lung parenchyma (alveolar space)}, ruling out pleural effusion or anterior mediastinal masses (which do not contain branching bronchial structures). Causes include lobar pneumonia, pulmonary edema, alveolar hemorrhage, and adenocarcinoma in situ.
+\begin{pearlbox}[What an air bronchogram suggests]
+An \textbf{air bronchogram} is a branching, air-filled bronchus made visible against adjacent increased lung opacity. It supports an air-space or parenchymal process and is not specific for a cause; examples include infection, edema, hemorrhage, and some forms of atelectasis. It is not by itself pathognomonic and should be interpreted with the rest of the image and clinical context.
 \end{pearlbox}
 
 \subsubsection{3. Signs of Pneumothorax and Pleural Fluid}
@@ -518,21 +502,15 @@ Radiographic changes progress through three distinct hemodynamic stages based on
         \item On an erect chest or erect abdominal film, as little as $1\text{--}2\text{ mL}$ of free gas accumulates under the right hemidiaphragm, appearing as a thin, crescentic radiolucency between the liver dome and diaphragm.
         \item \textbf{Rigler's Sign (Double Wall Sign)}: On a supine abdominal film, intraluminal gas normally outlines only the inner mucosal surface of the bowel wall. When free air enters the peritoneal cavity, it outlines both the inner mucosal and outer serosal borders, making the bowel wall visible as a sharp, distinct thin white stripe.
     \end{itemize}
-    \item \textbf{Small Bowel Obstruction (SBO)}: Characterized by central dilated bowel loops ($>3\text{ cm}$ diameter) demonstrating thin transverse lines that span the entire loop width (**Valvulae Conniventes** / plicae circulares). On erect films, multiple air-fluid levels arrange in a stepwise ``string-of-pearls'' or ``ladder'' pattern.
+    \item \textbf{Small Bowel Obstruction (SBO)}: Characterized by central dilated bowel loops ($>3\text{ cm}$ diameter) demonstrating thin transverse lines that span the entire loop width (\textbf{valvulae conniventes} / plicae circulares). On erect films, multiple air-fluid levels arrange in a stepwise ``string-of-pearls'' or ``ladder'' pattern.
     \item \textbf{Large Bowel Obstruction (LBO)}: Peripheral dilated colonic loops ($>6\text{ cm}$, cecum $>9\text{ cm}$) showing thick haustra that do not traverse the full width of the bowel.
-    \item \textbf{Sigmoid Volvulus}: Massive distension of an inverted U-shaped closed loop arising from the pelvis and pointing toward the right upper quadrant—the **Coffee Bean Sign**—with loss of haustra.
+    \item \textbf{Sigmoid Volvulus}: Massive distension of an inverted U-shaped closed loop arising from the pelvis and pointing toward the right upper quadrant—the \textbf{coffee-bean sign}—with loss of haustra.
 \end{itemize}
 
 \subsubsection{6. Musculoskeletal Fractures and Periosteal Reactions}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{The Orthopedic Rule of Two}: To avoid missing subtle fractures:
-    \begin{enumerate}
-        \item Two Views: Always obtain at least two orthogonal projections ($90^\circ$ apart, e.g., AP and Lateral). A fracture non-displaced in one projection is visible only on the second.
-        \item Two Joints: Include the joint above and joint below the injured bone (e.g., tibia fractures require knee and ankle views to exclude Monteggia/Galeazzi equivalent injuries).
-        \item Two Occasions: Repeat films at 10 to 14 days for radiographically occult fractures (scaphoid fractures, femoral neck stress fractures), when osteoclastic bone resorption widens the fracture line.
-        \item Two Limbs: Obtain comparative views of the opposite uninjured extremity in pediatric patients to distinguish normal growth plate physes from fracture lines.
-    \end{enumerate}
-    \item \textbf{The Elbow Fat Pad Sign (Sail Sign)}: On a true lateral elbow radiograph, the anterior fat pad normally rests flat within the coronoid fossa, while the posterior fat pad is hidden inside the olecranon fossa. Intra-articular hemorrhage or effusion distends the joint capsule, elevating the anterior fat pad into the shape of a billowing spinnaker sail (\textbf{Sail Sign}) and displacing the **posterior fat pad** backward out of its fossa. A visible posterior fat pad is always abnormal and strongly suggests an occult intra-articular fracture (supracondylar fracture in children; radial head fracture in adults).
+    \item \textbf{Fracture assessment}: Obtain appropriately oriented views that cover the suspected injury; the number and type depend on the body part and clinical question. Imaging of adjacent joints or the opposite limb is reserved for selected situations. If initial radiographs are negative but suspicion for an occult fracture remains, protect the injury and arrange follow-up or additional imaging (often MRI or CT) according to the suspected injury and local guidance. Repeat radiographs may be appropriate in some pathways, but are not a universal rule.
+    \item \textbf{The Elbow Fat Pad Sign (Sail Sign)}: On a true lateral elbow radiograph, the anterior fat pad normally rests flat within the coronoid fossa, while the posterior fat pad is hidden inside the olecranon fossa. Intra-articular hemorrhage or effusion distends the joint capsule, elevating the anterior fat pad into the shape of a billowing spinnaker sail (\textbf{Sail Sign}) and displacing the \textbf{posterior fat pad} backward out of its fossa. A visible posterior fat pad is generally abnormal and raises concern for an occult intra-articular fracture (supracondylar fracture in children; radial head fracture in adults).
 \end{itemize}
 
 % =========================================================================
@@ -592,15 +570,14 @@ Personnel and patient radiation protection operates under the \textbf{ALARA} (\t
     \item \textbf{Shielding}: Use structural lead shielding, mobile lead barriers, and personal protective apparel (lead aprons with $\ge 0.5\text{ mm}$ lead equivalence, thyroid collars, and leaded glass eyewear) to attenuate scatter radiation.
 \end{enumerate}
 
-\subsection{X-ray Imaging in Pregnancy: The 100 mGy Safety Benchmark}
+\subsection{X-ray Imaging in Pregnancy}
 A common clinical dilemma involves diagnostic radiography in female patients of childbearing age or confirmed pregnancy. 
 \begin{warnbox}[Fetal Dose Thresholds and Clinical Guidance]
-According to the International Commission on Radiological Protection (ICRP) and the American College of Obstetricians and Gynecologists (ACOG):
+Radiation effects depend on absorbed fetal dose and gestational stage. For an individual examination, dose depends on the body region, technique, and whether the fetus is in or near the primary beam; consult a qualified radiologist or medical physicist when a patient-specific estimate is needed.
 \begin{itemize}
-    \item Radiation-induced deterministic teratogenic effects (congenital structural malformations, microcephaly, intellectual disability) have a documented physical threshold of \textbf{$100\text{ to }200\text{ mGy}$}.
-    \item Non-pelvic radiographic examinations (CXR, extremity, cervical spine) deliver less than \textbf{$0.001\text{ mGy}$} of scattered radiation to the conceptus—thousands of times below teratogenic thresholds.
-    \item Even direct pelvic radiography (pelvis, hip, lumbar spine) delivers less than \textbf{$1\text{ to }3\text{ mGy}$}.
-    \item \textbf{Clinical Mandate}: Medically indicated diagnostic radiographs (such as a chest radiograph for suspected pneumonia or limb radiograph for trauma) should \textbf{never be withheld or delayed} from a pregnant patient out of fear of fetal radiation exposure. Abdominal shielding is used when feasible.
+    \item Most routine diagnostic examinations expose the fetus to doses below levels associated with deterministic effects, but estimated exposure varies by examination and patient. Avoid presenting a single threshold as a guarantee of no risk.
+    \item When pregnancy is known or possible, discuss the clinical question and suitable alternatives with the imaging team. A clinically indicated examination should not be delayed solely because of pregnancy when delay could harm the patient; select and optimize the examination under current local guidance.
+    \item Routine contact shielding is not universally recommended and may obscure anatomy or interfere with automatic exposure control. Follow current institutional policy rather than assuming shielding should be used.
 \end{itemize}
 \end{warnbox}
 
@@ -623,10 +600,10 @@ Selecting the optimal diagnostic imaging modality requires balancing spatial res
 \textbf{Ionizing Radiation} & \textbf{Minimal} ($0.02\text{--}1.0\text{ mSv}$). & Present ($2\text{--}15\text{ mSv}$ per exam). & \textbf{Zero} (completely non-ionizing). & \textbf{Zero} (completely non-ionizing). \\
 \textbf{Soft-Tissue Contrast} & \textbf{Poor} (superimposed 2D density shadows). & Moderate (differentiates fat, muscle, fluid, organ). & \textbf{Superior} (multi-parametric: $T_1$, $T_2$, DWI). & Good at fluid-solid interfaces; user dependent. \\
 \textbf{Physical Basis} & 2D planar attenuation of ionizing X-rays. & 3D volumetric differential X-ray attenuation. & Radiofrequency excitation of $^1\text{H}$ protons in $B_0$. & High-frequency mechanical sound waves ($2\text{--}18\text{ MHz}$). \\
-\textbf{Portability \& Cost} & \textbf{Highly portable}; lowest capital cost. & Fixed gantry; intermediate cost. & Fixed installation; highest capital cost. & Highest portability; low cost. \\
+\textbf{Portability \& Cost} & Often portable; costs vary by setting. & Usually fixed; costs vary. & Usually fixed; costs vary. & Often portable; costs vary. \\
 \textbf{Scan Acquisition} & \textbf{Milliseconds} (fraction of a second). & Seconds (torso in a single breath-hold). & $20\text{--}60\text{ minutes}$ across multiple sequences. & Real-time dynamic ($15\text{--}30\text{ min}$ exam). \\
-\textbf{Emergency Role} & \textbf{Universal first-line triage} (fractures, chest). & Primary workhorse (trauma, stroke, acute abdomen). & Hyperacute stroke, cord compression, ligament tear. & Bedside POCUS (trauma FAST, DVT, arrest). \\
-\textbf{Spatial Resolution} & \textbf{Highest} ($0.1\text{--}0.2\text{ mm}$ / $>5\text{ lp/mm}$). & High ($0.3\text{--}0.5\text{ mm}$ isotropic voxels). & Moderate ($0.5\text{--}1.0\text{ mm}$). & Variable ($0.1\text{--}0.5\text{ mm}$ superficial axial). \\
+\textbf{Emergency Role} & Useful for selected chest and skeletal questions. & Often used for trauma, stroke, and acute abdomen. & Selected neurologic and soft-tissue questions. & Bedside assessment for selected indications. \\
+\textbf{Spatial Resolution} & High in-plane detail; projection overlap. & High, protocol-dependent. & Protocol- and sequence-dependent. & Variable with depth, probe, and operator. \\
 \bottomrule
 \end{tabular}
 \caption{Cross-modality comparison between Radiography, CT, MRI, and Ultrasound.}
@@ -637,9 +614,9 @@ Selecting the optimal diagnostic imaging modality requires balancing spatial res
 \section{Conclusion and Future Horizons}
 % =========================================================================
 
-Projection radiography remains the primary diagnostic gateway of modern medicine. Contemporary technological frontiers include:
+Projection radiography remains widely used for selected diagnostic questions because it is fast and broadly available. Contemporary technological frontiers include:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Dual-Energy Subtraction (DES) Radiography}: Acquires two rapid sequential exposures at differing tube voltages (e.g., 60\,kVp and 120\,kVp) or uses a dual-layer flat panel detector. Exploiting the differential energy dependence of photoelectric absorption versus Compton scatter, DES mathematically decomposes the projection into a **bone-free soft-tissue image** (revealing lung nodules previously obscured by clavicles and ribs) and a **soft-tissue-free bone image** (revealing subtle rib fractures and calcified granulomas).
+    \item \textbf{Dual-Energy Subtraction (DES) Radiography}: Acquires two rapid sequential exposures at differing tube voltages (e.g., 60\,kVp and 120\,kVp) or uses a dual-layer flat panel detector. Exploiting the differential energy dependence of photoelectric absorption versus Compton scatter, DES mathematically decomposes the projection into a \textbf{bone-free soft-tissue image} (revealing lung nodules previously obscured by clavicles and ribs) and a \textbf{soft-tissue-free bone image} (revealing subtle rib fractures and calcified granulomas).
     \item \textbf{Digital Tomosynthesis}: The X-ray tube moves through a limited angular arc ($\pm 15^\circ\text{ to }\pm 30^\circ$) over the stationary or rotating flat-panel detector, acquiring dozens of low-dose projections. Iterative algorithms reconstruct cross-sectional focal plane slices, eliminating anatomical tissue overlap in digital breast tomosynthesis (DBT) and orthopedic joint evaluations at a fraction of the radiation dose of CT.
     \item \textbf{Artificial Intelligence for Point-of-Care Triage}: Deep convolutional neural networks integrated into mobile digital radiography systems screen images within seconds of exposure, automatically highlighting pneumothorax, pulmonary nodules, endotracheal tube malposition, and acute skeletal fractures to triage emergent cases in busy emergency and resource-limited clinics.
 \end{itemize}
