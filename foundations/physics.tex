@@ -2,17 +2,17 @@
 
 \label{ch:physics}
 
-Medical imaging modalities rely on the interaction of different forms of energy (electromagnetic radiation, acoustic waves, and nuclear magnetic resonance) with human tissue. This chapter details the physical principles underlying the major imaging modalities: X-ray/CT, Ultrasound, MRI, and Nuclear Medicine.
+Medical imaging works by measuring how energy interacts with the body. X-rays pass through tissues, ultrasound listens for echoes, MRI detects signals from hydrogen nuclei in a magnetic field, and nuclear medicine detects radiation from tracers inside the body. Understanding these principles helps explain why different scans reveal different things. The equations in this chapter provide additional scientific detail; readers do not need to solve them to understand the clinical explanations.
 
 
 \section*{1. X-Ray and CT Physics: Ionizing Electromagnetic Radiation}
 X-rays are high-energy photons on the electromagnetic spectrum, exhibiting wave-particle duality.
 
 \subsection*{X-Ray Production}
-X-rays are produced inside an evacuated tube containing a tungsten cathode (filament) and a rotating tungsten anode:
+X-rays are produced inside an evacuated tube containing a tungsten cathode (filament) and an anode, often a rotating tungsten target:
 \begin{enumerate}
     \item \textbf{Thermionic Emission:} Current passes through the cathode filament, heating it and releasing a cloud of electrons.
-    \item \textbf{Acceleration:} A high voltage (typically 50--140 peak kilovoltage, kVp) is applied between the cathode and anode, accelerating electrons toward the anode.
+    \item \textbf{Acceleration:} A high voltage (often 50--140 peak kilovolts (kVp), depending on the examination) is applied between the cathode and anode, accelerating electrons toward the anode.
     \item \textbf{Target Interaction (Bremsstrahlung and Characteristic Radiation):} The high-speed electrons strike the anode, converting most of their kinetic energy into heat ($\approx 99\%$) and a small fraction into X-ray photons ($\approx 1\%$). Two mechanisms produce X-rays:
     \begin{itemize}
         \item \textbf{Bremsstrahlung (Braking Radiation):} Rapid deceleration of incident electrons deflected by the positive electric field of anode nuclei produces a continuous spectrum of X-ray energies.
@@ -23,13 +23,13 @@ X-rays are produced inside an evacuated tube containing a tungsten cathode (fila
 \subsection*{X-Ray Interaction with Matter}
 As X-ray photons pass through tissue, they are attenuated (absorbed or scattered) via two primary diagnostic interactions:
 \begin{itemize}
-    \item \textbf{Photoelectric Effect}: An incoming photon is completely absorbed by an inner-shell electron of a tissue atom, ejecting the electron. This interaction depends strongly on the atomic number of the tissue ($Z^3$). Bone (high calcium, $Z=20$) absorbs much more than soft tissue ($Z \approx 7$), creating contrast.
+    \item \textbf{Photoelectric Effect}: An incoming photon is completely absorbed by an inner-shell electron of a tissue atom, ejecting the electron. Its probability depends strongly on photon energy and atomic composition; a rough dependence on the cube of atomic number is sometimes used away from absorption edges. Bone (high calcium, $Z=20$) absorbs much more than soft tissue ($Z \approx 7$), creating contrast.
     \item \textbf{Compton Scattering}: An incoming photon collides with an outer-shell tissue electron, ejecting the electron and scattering the photon in a new direction with lower energy. Compton scattering is the primary source of scatter radiation, which degrades image quality and increases occupational radiation dose.
 \end{itemize}
 
 
 \section*{2. Ultrasound Physics: Acoustic Wave Propagation}
-Ultrasound uses mechanical longitudinal sound waves (frequencies between 2 and 18 MHz) that propagate through physical media.
+Ultrasound uses mechanical longitudinal sound waves (commonly frequencies around 2--18 MHz, with other frequencies used for specialised examinations) that propagate through physical media.
 
 \subsection*{Generation and Detection: The Piezoelectric Effect}
 \begin{itemize}
@@ -38,14 +38,14 @@ Ultrasound uses mechanical longitudinal sound waves (frequencies between 2 and 1
 \end{itemize}
 
 \subsection*{Propagation and Acoustic Impedance}
-Ultrasound systems assume an average acoustic speed of \textbf{1,540 m/s} in soft tissue to convert echo arrival time into depth (though actual speeds vary slightly by tissue). Contrast is formed at boundaries between tissues of different \textbf{Acoustic Impedance ($Z$)}:
+Ultrasound systems assume an average acoustic speed of \textbf{1,540 m/s} in soft tissue to convert echo arrival time into depth (though actual speeds vary by tissue). Contrast is formed at boundaries between tissues of different \textbf{Acoustic Impedance ($Z$)}:
 \[
 Z = \rho \cdot c
 \]
 where $\rho$ is tissue density and $c$ is sound velocity.
 \begin{itemize}
-    \item \textbf{Reflection}: When sound hits a boundary between two tissues of different $Z$, a portion of the wave is reflected back to the probe. The amount of reflection is proportional to the difference in impedance ($\Delta Z$).
-    \item \textbf{Acoustic Mismatch}: The interface between soft tissue and air or bone has an extremely large $\Delta Z$. This causes nearly 100\% reflection, preventing sound propagation and explaining why ultrasound cannot image through air (requiring gel) or bone.
+    \item \textbf{Reflection}: When sound hits a boundary between two tissues of different $Z$, a portion of the wave is reflected back to the probe. For perpendicular incidence, the fraction of intensity reflected is $R=((Z_2-Z_1)/(Z_2+Z_1))^2$. Greater impedance mismatch generally produces stronger echoes.
+    \item \textbf{Acoustic Mismatch}: The interface between soft tissue and air or bone has an extremely large $\Delta Z$. Air causes almost complete reflection at a soft-tissue boundary; bone strongly reflects and attenuates sound, but some sound can pass through it. Gel removes the air gap between probe and skin. Special techniques can image through selected bone windows.
 \end{itemize}
 
 
@@ -65,8 +65,8 @@ Hydrogen nuclei possess an intrinsic quantum property called \textbf{spin}, givi
 
 \subsection*{Excitation and Relaxation}
 \begin{itemize}
-    \item \textbf{Excitation}: An RF (radiofrequency) pulse is applied at the Larmor frequency. Protons absorb this energy (resonance), tilting the net magnetization vector into the transverse plane ($xy$-plane).
-    \item \textbf{Relaxation}: When the RF pulse is turned off, protons return to equilibrium, emitting the absorbed RF energy:
+    \item \textbf{Excitation}: An RF (radiofrequency) pulse is applied at the Larmor frequency. Protons absorb this energy (resonance), tilting the net magnetization vector away from its equilibrium direction, potentially into the transverse plane ($xy$-plane).
+    \item \textbf{Relaxation}: When the RF pulse is turned off, the magnetization returns toward equilibrium. Its rotating transverse component induces a measurable voltage in a receiver coil:
     \item \textbf{T1 Relaxation (Spin-Lattice)}: Recovery of longitudinal magnetization ($M_z$) as protons transfer energy to the surrounding lattice.
     \item \textbf{T2 Relaxation (Spin-Spin)}: Decay of transverse magnetization ($M_{xy}$) due to loss of phase coherence (dephasing) among precessing protons.
 \end{itemize}
@@ -78,8 +78,77 @@ Nuclear medicine utilizes unstable atomic nuclei (radionuclides) that undergo sp
 \subsection*{Decay Modalities}
 \begin{itemize}
     \item \textbf{Gamma Decay}: An excited nucleus releases energy as high-energy electromagnetic radiation (gamma photons). Used in single-photon emission computed tomography (SPECT; e.g., technetium-99m, which has a 6-hour half-life and emits 140 keV photons).
-    \item \textbf{Positron Emission ($\beta^+$ decay)}: A proton inside the nucleus decays into a neutron, a positron ($\beta^+$), and a neutrino. Used in positron emission tomography (PET; e.g., fluorine-18).
-    \item \textbf{Annihilation}: The emitted positron travels 1--2 mm in tissue before colliding with a tissue electron. The mass of both particles is converted into two \textbf{511 keV gamma photons} emitted $180^\circ$ apart. Coincidence detection of these photon pairs allows PET reconstruction.
+    \item \textbf{Positron Emission ($\beta^+$ decay)}: A proton inside the nucleus decays into a neutron, a positron ($\beta^+$), and an electron neutrino. Used in positron emission tomography (PET; e.g., fluorine-18).
+    \item \textbf{Annihilation}: The emitted positron travels a variable distance depending on its energy and the tissue before annihilating with an electron. The mass of both particles is converted into two \textbf{511 keV gamma photons} emitted approximately $180^\circ$ apart. Coincidence detection of these photon pairs allows PET reconstruction.
+\end{itemize}
+
+\section*{5. From Physical Signals to Medical Images}
+A scanner measures a physical signal, not a disease directly. A computer converts measurements into an image. A pixel is a small element of a two-dimensional image; a voxel represents a small volume of tissue. Brightness and colour depend on the imaging method and display settings.
+
+\subsection*{X-ray projections and CT reconstruction}
+A plain X-ray combines information from all tissues along each beam path. Bone often looks white because it attenuates more X-rays than surrounding tissue. Air usually looks dark. In CT, measurements from many angles are combined mathematically to estimate attenuation in small volumes. Filtered back projection and iterative reconstruction are examples of reconstruction methods.
+
+CT values are expressed in Hounsfield units (HU):
+\[
+HU=1000\frac{\mu_{\mathrm{tissue}}-\mu_{\mathrm{water}}}{\mu_{\mathrm{water}}}
+\]
+Here $\mu$ represents the linear attenuation coefficient at the relevant effective energy. Water is approximately 0 HU and air approximately $-1000$ HU. Bone generally has positive values. These numbers describe relative X-ray attenuation, not a direct measurement of physical density. Window settings select the range of values displayed, helping doctors examine lung, bone, or soft tissue.
+
+\subsection*{Ultrasound depth, frequency and Doppler}
+An echo returning after time $t$ is assigned a depth $d=ct/2$, where $c$ is the assumed sound speed. Division by two accounts for the outward and return journeys. Higher frequencies generally reveal finer detail but penetrate less deeply. Lower frequencies are useful for deeper organs.
+
+Doppler ultrasound measures frequency changes caused by moving blood cells. For a simplified pulse-echo arrangement,
+\[
+f_D=\frac{2f_0v\cos\theta}{c}.
+\]
+Here $f_0$ is the transmitted frequency, $v$ is blood velocity, and $\theta$ is the angle between the beam and flow. The angle matters: flow perpendicular to the beam produces little conventional Doppler shift. Colour Doppler displays information about flow direction and velocity; colours do not inherently identify arteries or veins. Spectral Doppler displays velocity over time.
+
+\subsection*{MRI spatial encoding and contrast}
+Additional magnetic fields called gradients vary the magnetic field with position. This allows the scanner to encode where signals originate. Computers reconstruct the measured signals into images, commonly using Fourier transforms. Different pulse sequences emphasise different tissue properties, including proton density, T1, T2, diffusion, and blood flow. A bright region on one MRI sequence may appear dark on another. Brightness alone does not identify a disease.
+
+T2-star relaxation includes additional dephasing caused by magnetic field variations. Diffusion-weighted imaging is sensitive to microscopic water motion and can help detect acute ischaemic stroke, among other conditions. MRI does not use ionising radiation, but magnetic fields, radiofrequency heating, and acoustic noise require safety precautions.
+
+\subsection*{Nuclear medicine detection and half-life}
+SPECT cameras detect individual gamma photons and use directional information from collimators to reconstruct tracer distribution. PET scanners detect pairs of annihilation photons arriving within a short coincidence window. Corrections for attenuation, scatter and other effects improve quantitative accuracy. Tracer uptake depends on the biological process being studied; increased uptake is not automatically evidence of cancer.
+
+Radioactive half-life is the time required for the activity of a radionuclide to fall to half its initial value:
+\[
+A(t)=A_0\,2^{-t/T_{1/2}}.
+\]
+Technetium-99m has a physical half-life of about six hours and fluorine-18 about 110 minutes. Biological elimination also affects how long activity remains in the body. Follow tracer-specific instructions after an examination.
+
+\section*{6. Radiation and Its Measurement}
+Ionising radiation can remove electrons from atoms. X-rays and gamma rays can damage biological molecules, including DNA. The likelihood and nature of harm depend on dose, tissue, and exposure conditions. Ultrasound and MRI do not use ionising radiation.
+\begin{description}
+\item[Becquerel (Bq):] One radioactive decay per second; measures activity, not absorbed dose.
+\item[Gray (Gy):] One joule of absorbed energy per kilogram of material.
+\item[Sievert (Sv):] Unit used for radiation protection quantities that account for radiation type and, for effective dose, tissue sensitivity. Effective dose is useful for broad comparisons but is not an exact prediction of an individual patient's risk.
+\item[CTDIvol and DLP:] Standard CT scanner dose indicators; they are not direct measurements of an individual patient's organ dose.
+\end{description}
+Radiation protection relies on justification (performing an examination when its expected benefit outweighs its risk) and optimisation (using an appropriate exposure for the diagnostic task). Diagnostic X-rays and CT do not leave radioactive material inside the body. Nuclear medicine tracers temporarily do.
+
+\section*{7. Image Quality, Artifacts and Safety}
+Spatial resolution describes the ability to distinguish nearby structures. Temporal resolution describes the ability to distinguish changes over time. Contrast resolution describes the ability to distinguish tissues with similar signals. Noise is unwanted variation in measured signals. An artifact is an image feature that does not faithfully represent the underlying anatomy or physiology.
+
+Motion can blur images. Metal can cause streaks in CT or distort MRI signals. Ultrasound may show shadows behind strongly attenuating structures. PET images may be affected by motion or limited spatial resolution. These effects can obscure disease or imitate abnormalities.
+
+Increasing X-ray exposure can reduce quantum noise but increases radiation dose. Longer MRI acquisitions may improve some image properties but increase the opportunity for motion. Ultrasound frequency involves a trade-off between penetration and detail. The goal is adequate image quality for the clinical question, not maximum detail at any cost.
+
+\section*{8. Contrast Agents and Other Imaging Technologies}
+Iodine and barium increase X-ray attenuation and can help distinguish vessels or digestive structures. Gadolinium-based MRI agents alter relaxation properties. Ultrasound microbubbles scatter sound strongly and can improve assessment of blood flow. Nuclear medicine tracers instead provide information about selected biological processes. Each agent has its own indications and safety considerations.
+
+Mammography uses X-rays optimised for breast tissue. Fluoroscopy acquires repeated X-ray images to show motion or guide procedures. Dual-energy X-ray absorptiometry estimates bone mineral density using measurements at two energies. Optical coherence tomography uses interference of light to produce detailed cross-sectional images, particularly in the eye. These technologies illustrate how different physical signals answer different clinical questions.
+
+\section*{9. What Patients Should Understand}
+A scan is a measurement with limitations. A normal result does not exclude every disease, and an unusual signal does not necessarily mean disease. Tell the imaging team about pregnancy, implanted devices, prior contrast reactions and difficulty remaining still. Follow examination-specific preparation instructions. Ask why a particular technique was chosen and whether its results are expected to change treatment.
+
+\section*{10. Further Reading}
+\begin{itemize}
+\item International Atomic Energy Agency. \textit{Diagnostic Radiology Physics: A Handbook for Teachers and Students}.
+\item International Atomic Energy Agency. \textit{Nuclear Medicine Physics: A Handbook for Teachers and Students}.
+\item Bushberg JT and colleagues. \textit{The Essential Physics of Medical Imaging}.
+\item RadiologyInfo: \url{https://www.radiologyinfo.org/en}
+\item IAEA Radiation Protection of Patients: \url{https://www.iaea.org/resources/rpop}
 \end{itemize}
 
 \clearpage
