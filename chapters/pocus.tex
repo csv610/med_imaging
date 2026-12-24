@@ -86,19 +86,17 @@ Because virtually $100\%$ of the acoustic energy reflects at soft-tissue/air bou
 
 \subsection{Tissue Attenuation and Frequency Selection}
 As sound propagates through tissue, its acoustic power exponentially attenuates due to absorption (conversion of acoustic energy into heat), scattering, and reflection:
+In a simplified exponential model, intensity decreases with propagation distance $z$:
 \begin{equation}
-    I(z) = I_0 e^{-\alpha \cdot z}
+    I(z) = I_0 e^{-\mu(f) z}
 \end{equation}
-where $\alpha$ is the tissue attenuation coefficient, which scales linearly with the acoustic frequency ($f$):
-\begin{equation}
-    \alpha \approx \alpha_0 \cdot f \cdot z \quad \left[\text{dB} / \text{cm} / \text{MHz}\right]
-\end{equation}
+where $\mu(f)$ is an attenuation coefficient (for this form, expressed in inverse length) that generally increases with frequency. In clinical descriptions, soft-tissue attenuation is often reported in decibels per unit distance and per megahertz; accumulated attenuation depends on both frequency and path length.
 For general human soft tissue, attenuation averages approximately $0.5\text{--}0.7\text{ dB/cm/MHz}$. 
 
 This linear frequency dependence establishes the universal \textbf{spatial resolution versus depth trade-off}:
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{High Frequency ($7\text{--}15\text{ MHz}$):} Short wavelength ($\lambda = c/f = 0.1\text{--}0.2\text{ mm}$), yielding superb axial resolution ($\approx \lambda/2 \approx 0.1\text{ mm}$), but rapid attenuation restricts penetration to superficial depths ($1\text{--}5\text{ cm}$).
-    \item \textbf{Low Frequency ($1\text{--}5\text{ MHz}$):} Longer wavelength ($\lambda \approx 0.3\text{--}1.5\text{ mm}$), resulting in lower spatial resolution, but minimal attenuation permits deep tissue interrogation down to $20\text{--}30\text{ cm}$.
+    \item \textbf{High Frequency ($7\text{--}15\text{ MHz}$):} Shorter wavelengths (roughly $0.1\text{--}0.2\text{ mm}$ in soft tissue) can support finer spatial resolution, especially near the transducer, but attenuation generally limits penetration.
+    \item \textbf{Low Frequency ($1\text{--}5\text{ MHz}$):} Longer wavelengths (roughly $0.3\text{--}1.5\text{ mm}$) generally provide greater penetration at the cost of spatial detail. Actual resolution and imaging depth depend on pulse characteristics, focusing, target, equipment, and settings.
 \end{itemize}
 
 \subsection{Transducer Architecture and Beam Steering}
@@ -162,7 +160,7 @@ The conventional FAST examination surveys four standard anatomical windows using
     \item \textbf{Right Upper Quadrant (RUQ / Morison's Pouch):}
     \begin{itemize}
         \item \textit{Probe Position:} 8th to 11th intercostal space at the mid-axillary line, indicator oriented toward the patient's head.
-        \item \textit{Critical Targets:} Hepatorenal interface, inferior pole of the right kidney, and the right subdiaphragmatic space. Morison's pouch is the single most sensitive window for detecting hemoperitoneum.
+        \item \textit{Critical Targets:} Hepatorenal interface, inferior pole of the right kidney, and the right subdiaphragmatic space. Morison's pouch is an important dependent window; no single FAST view is consistently the most sensitive in every patient or bleeding pattern.
     \end{itemize}
     \item \textbf{Left Upper Quadrant (LUQ / Splenorenal Window):}
     \begin{itemize}
@@ -188,7 +186,7 @@ The conventional FAST examination surveys four standard anatomical windows using
 \begin{notebox}[Sensitivity Threshold of the FAST Examination]
 A standard FAST examination can reliably detect approximately $200\text{--}250\text{ mL}$ of free intraperitoneal fluid in experienced hands. Under ideal conditions, fluid volumes as low as $100\text{ mL}$ can occasionally be visualized at the inferior pole of the right kidney. 
 
-\textbf{Critical Pitfall:} A negative FAST examination does \textbf{not} rule out intra-abdominal injury. Solid organ lacerations (e.g., Grade I--III splenic or hepatic lacerations) that have not yet extravasated significant blood, as well as retroperitoneal hemorrhages (pelvic fractures, duodenal tears, pancreatic transections), are invisible on FAST. Hemodynamically stable trauma patients with high-energy mechanisms require contrast-enhanced abdominopelvic CT regardless of FAST negativity.
+\textbf{Critical Pitfall:} A negative FAST examination does \textbf{not} rule out intra-abdominal injury. Solid organ lacerations (e.g., Grade I--III splenic or hepatic lacerations) that have not yet extravasated significant blood, as well as retroperitoneal hemorrhages (pelvic fractures, duodenal tears, pancreatic transections), are invisible on FAST. In a hemodynamically stable patient, further imaging such as contrast-enhanced CT should be guided by the mechanism, examination, laboratory findings, and overall clinical suspicion; a negative FAST alone does not exclude injury.
 \end{notebox}
 
 \subsection{The Extended-FAST (E-FAST): Thoracic Pleural Windows}
@@ -201,13 +199,13 @@ When air enters the pleural space (pneumothorax), air separates the visceral and
 
 \begin{notebox}[Diagnostic Sonographic Signs of Pneumothorax]
 \begin{enumerate}[leftmargin=1.5em]
-    \item \textbf{Lung Sliding (B-mode):} A shimmering, sparkling horizontal motion of the pleural line synchronous with respiration. The presence of normal lung sliding possesses a \textbf{negative predictive value of nearly 100\%} for ruling out pneumothorax at that specific intercostal space.
+    \item \textbf{Lung Sliding (B-mode):} A shimmering, sparkling horizontal motion of the pleural line synchronous with respiration. The presence of lung sliding makes pneumothorax at that scanned location unlikely; absent sliding is nonspecific and can occur for other reasons.
     \item \textbf{M-Mode Evaluation:} Placing an M-mode cursor across the pleural line reveals:
     \begin{itemize}
         \item \textit{Normal Lung (Seashore Sign):} Linear, motionless horizontal bands in the superficial chest wall muscles, transitioning into a granular, sandy texture below the pleural line caused by dynamic pulmonary motion.
         \item \textit{Pneumothorax (Stratosphere or Barcode Sign):} Complete loss of the granular pattern; uniform, parallel horizontal linear bands extend across the entire M-mode trace, reflecting the lack of movement beneath the parietal pleura.
     \end{itemize}
-    \item \textbf{The Pathognomonic "Lung Point":} The physical boundary where the collapsed lung intermittently contacts the chest wall during inspiration. On M-mode, the trace abruptly alternates between the seashore sign (visceral pleura in contact) and the barcode sign (separated by intrapleural air). The lung point has a \textbf{specificity of 100\%} for pneumothorax and accurately maps pneumothorax size.
+    \item \textbf{The Pathognomonic "Lung Point":} The physical boundary where the collapsed lung intermittently contacts the chest wall during inspiration. On M-mode, the trace abruptly alternates between the seashore sign (visceral pleura in contact) and the barcode sign (separated by intrapleural air). A lung point strongly supports pneumothorax in the appropriate setting. It may be absent in a large or complete pneumothorax, and ultrasound findings should not be used alone to quantify pneumothorax size. \cite{pocus_ers_tus}
 \end{enumerate}
 \end{notebox}
 
@@ -219,7 +217,7 @@ Hemothorax is assessed by placing the probe in the posterior axillary line super
 \end{itemize}
 
 \section{Pulmonary Critical Care: The BLUE Protocol}
-Conceived by critical care pioneer Daniel Lichtenstein, the \textbf{Bedside Lung Ultrasound in Emergency (BLUE)} protocol revolutionized the management of acute respiratory failure, enabling rapid diagnosis of acute pulmonary edema, pneumonia, COPD exacerbation, asthma, pulmonary embolism, and pneumothorax within three minutes.
+The \textbf{Bedside Lung Ultrasound in Emergency (BLUE)} protocol is a structured approach that uses lung and selected venous findings to support the differential diagnosis of acute respiratory failure. Its profiles are not definitive diagnoses and should be interpreted with the clinical presentation and other tests. \cite{pocus_blue}
 
 \subsection{Acoustic Artifacts in Lung Sonography}
 The aerated lung has traditionally been considered inaccessible to ultrasound. However, Lichtenstein demonstrated that lung ultrasound is an art of \textbf{interpreting acoustic artifacts}:
@@ -238,11 +236,11 @@ The aerated lung has traditionally been considered inaccessible to ultrasound. H
 \addlinespace
 \textbf{B-Lines (Comet Tails)} & Acoustic reverberation in fluid-engorged subpleural interlobular septa & Well-defined vertical hyperechoic rays traversing to depth, erasing A-lines & Interstitial edema; $> 3$ B-lines per intercostal space indicates alveolar-interstitial syndrome. \\
 \addlinespace
-\textbf{Lung Point} & Transition boundary between pneumothorax air and lung contact & M-mode alternates between seashore and barcode pattern & Pathognomonic for pneumothorax ($100\%$ specificity). \\
+\textbf{Lung Point} & Transition boundary between pneumothorax air and lung contact & M-mode alternates between seashore and barcode pattern & Strongly supports pneumothorax when present. \\
 \addlinespace
 \textbf{Lung Pulse} & Cardiac pulsations transmitted to motionless pleura & Pleural shivering synchronized with QRS complex & Indicates complete lung atelectasis / non-ventilation; excludes pneumothorax. \\
 \addlinespace
-\textbf{Lung Sliding} & Dynamic friction between visceral and parietal pleura & Shimmering granular motion ("ants marching on a line") & Excludes pneumothorax at that intercostal space. \\
+\textbf{Lung Sliding} & Dynamic friction between visceral and parietal pleura & Shimmering granular motion ("ants marching on a line") & Makes pneumothorax at the scanned location unlikely when present. \\
 \addlinespace
 \textbf{Pleural Line} & High impedance mismatch between parietal/visceral pleura & Bright horizontal hyperechoic line beneath ribs & Anatomical landmark for pleural space. \\
 \addlinespace
@@ -261,15 +259,15 @@ The BLUE protocol standardizes acoustic interrogation across three specific thor
     \item \textbf{Assess Lung Sliding and Artifact Profile at Anterior BLUE Points:}
     \begin{itemize}
         \item \textbf{Profile B (Bilateral Anterior Diffuse B-Lines with Preserved Sliding):}
-        Indicates \textbf{Acute Cardiogenic Pulmonary Edema (ACPE)} ($> 95\%$ diagnostic accuracy). Hydrostatic capillary leakage engorges subpleural interlobular septa bilaterally, generating diffuse vertical B-lines (``lung rockets'').
+        Supports acute cardiogenic pulmonary edema (ACPE), especially when bilateral and interpreted alongside cardiac and clinical findings; B-lines are not specific to cardiogenic edema. Hydrostatic capillary leakage engorges subpleural interlobular septa bilaterally, generating diffuse vertical B-lines (``lung rockets'').
         \item \textbf{Profile A (Preserved Lung Sliding with Horizontal A-Lines):}
         Aerated, dry lung. Next step: \textbf{Venous Compression Sonography for DVT}.
         \begin{itemize}
-            \item \textit{DVT Positive:} Diagnostic of \textbf{Pulmonary Embolism (PE)}.
+            \item \textit{DVT Positive:} Supports venous thromboembolism and may increase suspicion for PE; it does not by itself establish that a current PE is present.
             \item \textit{DVT Negative:} Examine the posterolateral base (PLAPS point).
             \begin{itemize}
-                \item \textit{PLAPS Positive (Effusion or Consolidation):} Indicates \textbf{Pneumonia}.
-                \item \textit{PLAPS Negative:} Normal sliding, dry lung, no DVT: Indicates \textbf{COPD Exacerbation or Severe Acute Asthma}.
+                \item \textit{PLAPS Positive (Effusion or Consolidation):} Supports a peripheral pulmonary process, including pneumonia, but is not specific for it.
+                \item \textit{PLAPS Negative:} This pattern may be seen with obstructive airway disease, including COPD or asthma, after considering other causes.
             \end{itemize}
         \end{itemize}
         \item \textbf{Profile A/B or C (Asymmetric B-lines or Consolidation):}
@@ -297,7 +295,7 @@ Using a phased array probe in subxiphoid, parasternal, and apical positions, the
     \item \textbf{Pericardial Tamponade:}
     \begin{itemize}
         \item An anechoic fluid stripe within the pericardial space.
-        \item \textit{Hemodynamic Compromise Signs:} Diastolic collapse of the thin-walled Right Ventricle (RV), late systolic collapse of the Right Atrium (RA), and a plethoric, non-collapsing IVC. Tamponade is a clinical-sonographic emergency necessitating immediate pericardiocentesis.
+        \item \textit{Hemodynamic Compromise Signs:} Diastolic collapse of the thin-walled Right Ventricle (RV), late systolic collapse of the Right Atrium (RA), and a plethoric, non-collapsing IVC. Tamponade with hemodynamic compromise is an emergency requiring urgent treatment; the decision and method of drainage depend on the clinical situation and local expertise. An effusion without tamponade physiology does not by itself mandate pericardiocentesis.
     \end{itemize}
     \item \textbf{Left Ventricular Contractility:}
     \begin{itemize}
@@ -308,7 +306,7 @@ Using a phased array probe in subxiphoid, parasternal, and apical positions, the
     \begin{itemize}
         \item Normal RV diameter is approximately $2/3$ of the LV diameter.
         \item \textit{Acute RV Strain:} RV dilates equal to or larger than the LV ($\text{RV}/\text{LV} \ge 1.0$). The interventricular septum is flattened during diastole, causing a "D-shaped" LV in short axis.
-        \item \textbf{McConnell's Sign:} Severe hypokinesia or akinesia of the RV mid-free wall with preserved, hyperdynamic apical contraction—highly specific for \textbf{Massive Pulmonary Embolism}.
+        \item \textbf{McConnell's Sign:} Severe hypokinesia or akinesia of the RV mid-free wall with preserved, hyperdynamic apical contraction—associated with acute RV dysfunction and can occur with PE, but is not specific to PE and does not establish its severity or cause.
     \end{itemize}
 \end{enumerate}
 
@@ -322,7 +320,7 @@ Volume assessment establishes whether the patient is hypovolemic, fluid-responsi
         \begin{equation}
             \text{IVC Collapsibility Index} = \frac{\text{IVC}_{\text{max}} - \text{IVC}_{\text{min}}}{\text{IVC}_{\text{max}}} \times 100\%
         \end{equation}
-        An $\text{IVC}_{\text{max}} < 1.5\text{ cm}$ with $> 50\%$ inspiratory collapse indicates low central venous pressure ($\text{CVP} < 5\text{ mmHg}$) and predicts volume responsiveness ("Flat Tank"). Conversely, a dilated IVC ($> 2.1\text{ cm}$) with $< 50\%$ collapse suggests elevated CVP ($> 10\text{--}15\text{ mmHg}$).
+        IVC size and respiratory variation may contribute to an estimate of right-sided filling pressure, but fixed cutoffs are imperfect and do not reliably predict fluid responsiveness in isolation. Interpret them with respiratory effort, cardiac function, ventilation, and the rest of the hemodynamic assessment.
         \item \textit{Mechanically Ventilated Patients:} Positive pressure ventilation reverses hemodynamics: positive inspiratory pressure impedes venous return, causing IVC distension. The \textbf{Distensibility Index} ($(\text{IVC}_{\text{max}} - \text{IVC}_{\text{min}})/\text{IVC}_{\text{min}} > 18\%$) predicts fluid responsiveness in passive, volume-controlled ventilation.
     \end{itemize}
     \item \textbf{FAST peritoneal/pleural survey:} Identifies internal blood loss ("leaking tank") into the peritoneum or thorax.
@@ -383,13 +381,13 @@ The stroke volume ($\text{SV}$) ejected by the left ventricle with each cardiac 
     \begin{equation}
         \text{Cardiac Output (CO)} = \text{SV} \times \text{Heart Rate (HR)} \times 10^{-3} \quad [\text{L/min}]
     \end{equation}
-    During a Passive Leg Raise (PLR) maneuver or rapid fluid challenge, a \textbf{$\Delta\text{VTI} \ge 10\text{--}15\%$} serves as the gold standard non-invasive index of fluid responsiveness.
+    During a passive leg raise or fluid challenge, a reproducible increase in VTI (often around 10\% or more, depending on protocol and measurement quality) can support fluid responsiveness. It is one component of assessment rather than a universal gold standard.
 \end{enumerate}
 
 \subsubsection{Tricuspid Annular Plane Systolic Excursion (TAPSE)}
 Right ventricular longitudinal shortening accounts for approximately $70\text{--}80\%$ of total RV stroke volume. TAPSE measures the longitudinal systolic excursion of the lateral tricuspid valve annulus toward the apex:
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{Measurement Technique:} In the apical 4-chamber view, align an M-mode cursor along the lateral tricuspid annulus parallel to the vector of RV free wall contraction.
+    \item \textbf{Measurement Technique:} In the apical 4-chamber view, align an M-mode cursor along the lateral tricuspid annulus parallel to the vector of RV free wall contraction. Interpret TAPSE with other measures of RV function and clinical findings.
     \item \textbf{Interpretation:}
     \begin{equation}
         \text{TAPSE} \ge 17\text{ mm} \implies \text{Normal RV Systolic Function}
@@ -401,14 +399,14 @@ Right ventricular longitudinal shortening accounts for approximately $70\text{--
 \end{itemize}
 
 \subsection{Systemic Venous Congestion: The VExUS Protocol}
-While resuscitation traditionally focused on restoring arterial perfusion pressure, excessive fluid administration causes pathologically elevated systemic venous pressure. This backward venous hypertension impairs organ perfusion gradients (where effective perfusion pressure equals $\text{MAP} - \text{CVP}$), directly precipitating congestive acute kidney injury and mesenteric ischemia.
+While resuscitation traditionally focused on restoring arterial perfusion pressure, excessive fluid administration causes pathologically elevated systemic venous pressure. This backward venous hypertension impairs organ perfusion gradients (where effective perfusion pressure equals $\text{MAP} - \text{CVP}$), potentially contributing to organ congestion and impaired perfusion; the relationship and clinical consequences vary by patient and require broader assessment.
 
 The \textbf{Venous Excess Ultrasound (VExUS)} protocol provides a standardized bedside methodology for staging venous congestion across four Doppler windows:
 \begin{enumerate}[leftmargin=2em]
-    \item \textbf{Inferior Vena Cava (IVC):} An IVC diameter $< 2.0\text{ cm}$ indicates the absence of severe systemic venous hypertension. A dilated IVC ($\ge 2.0\text{ cm}$) with minimal collapsibility is the mandatory prerequisite for advancing to downstream organ Doppler interrogation.
+    \item \textbf{Inferior Vena Cava (IVC):} IVC size is considered alongside hepatic, portal, and intrarenal venous Doppler patterns. A dilated IVC can support systemic venous congestion but is not a definitive measure, and the protocol should be interpreted in clinical context.
     \item \textbf{Hepatic Vein Doppler:} Interrogated in the right hepatic vein via subcostal or mid-axillary windows:
     \begin{itemize}
-        \item \textit{Normal (Triphasic):} Displays an antegrade retrograde $A$-wave (atrial contraction), followed by a dominant forward systolic wave ($S$-wave) and a smaller diastolic wave ($D$-wave), where $|S| > |D|$.
+        \item \textit{Normal (Triphasic):} Shows a retrograde $A$-wave during atrial contraction, followed by forward systolic ($S$) and diastolic ($D$) waves; in a typical normal pattern, the systolic wave is larger than the diastolic wave ($|S| > |D|$).
         \item \textit{Mildly Abnormal:} Systolic blunting where $|S| < |D|$.
         \item \textit{Severely Abnormal (Systolic Reversal):} The $S$-wave inverts completely, reversing above the baseline due to severe tricuspid regurgitation and transmission of right atrial systolic pressure spikes.
     \end{itemize}
@@ -425,7 +423,7 @@ The \textbf{Venous Excess Ultrasound (VExUS)} protocol provides a standardized b
     \begin{itemize}
         \item \textit{Normal:} Continuous venous flow throughout the entire cardiac cycle.
         \item \textit{Mildly Abnormal (Biphasic):} Flow separates into distinct, discontinuous systolic and diastolic flow peaks.
-        \item \textit{Severely Abnormal (Monophasic Diastolic):} Complete cessation of renal venous outflow during ventricular systole; venous egress occurs exclusively during diastole, causing extreme renal parenchymal venous hypertension and acute oliguric kidney injury.
+        \item \textit{Severely Abnormal (Monophasic Diastolic):} Complete cessation of renal venous outflow during ventricular systole; venous egress occurs exclusively during diastole, and can be seen with marked venous congestion; it should be interpreted with the full clinical and Doppler assessment.
     \end{itemize}
 \end{enumerate}
 
@@ -436,7 +434,7 @@ The \textbf{Venous Excess Ultrasound (VExUS)} protocol provides a standardized b
     \item \textbf{Grade 2 (Moderate Congestion):} IVC $\ge 2.0\text{ cm}$ combined with at least one severely abnormal Doppler pattern.
     \item \textbf{Grade 3 (Severe Congestion):} IVC $\ge 2.0\text{ cm}$ combined with two or more severely abnormal Doppler patterns (e.g., reversed hepatic $S$-wave + pulsatile portal vein $\ge 50\%$).
 \end{itemize}
-Patients exhibiting VExUS Grade 3 congestion face a $> 2\text{--}3\times$ elevated risk of developing acute kidney injury; immediate fluid restriction and aggressive decongestive therapy (loop diuretics, ultrafiltration) are indicated.
+Higher VExUS grades have been associated with venous congestion in selected populations, but evidence and thresholds are still evolving. A grade alone does not predict kidney injury reliably or prescribe fluid restriction, diuretics, or ultrafiltration; treatment should follow the full clinical assessment. \cite{pocus_vexus}
 \end{notebox}
 
 \section{Procedural Guidance and Vascular Access}
@@ -445,7 +443,7 @@ Blind anatomical landmark-guided invasive procedures carry known failure and com
 \subsection{Static versus Dynamic Ultrasound Guidance}
 \begin{itemize}[leftmargin=2em]
     \item \textbf{Static Guidance:} The target structure (e.g., fluid pocket or vein) is identified with ultrasound, its depth and skin projection marked with a pen, the probe removed, and the needle inserted blindly. This approach is prone to failure if the patient moves or anatomical shifting occurs.
-    \item \textbf{Dynamic Real-Time Guidance:} The clinician operates the ultrasound probe with one hand while advancing the needle with the other, tracking the needle tip continuously on screen until it enters the target lumen. Dynamic guidance is the undisputed standard of care.
+    \item \textbf{Dynamic Real-Time Guidance:} The clinician operates the ultrasound probe with one hand while advancing the needle with the other, tracking the needle tip continuously on screen until it enters the target lumen. Dynamic guidance is preferred for many procedures, including vascular access, when feasible and when the operator is trained; the appropriate approach depends on the procedure and setting. \cite{pocus_aium_access}
 \end{itemize}
 
 \subsection{Out-of-Plane (Short Axis) vs. In-Plane (Long Axis) Needle Visualization}
@@ -462,7 +460,7 @@ Two fundamental needle tracking trajectories exist:
     The transducer is aligned parallel along the longitudinal axis of the vessel. The needle is inserted along the long axis of the probe face.
     \begin{itemize}
         \item \textit{Appearance:} The entire needle shaft and bevel are tracked continuously in real time as an echogenic line entering the anterior wall.
-        \item \textit{Advantage:} Absolute certainty of needle tip location; completely prevents posterior wall puncture.
+        \item \textit{Advantage:} Can improve needle-tip visualization, but continuous tip tracking requires practice and does not eliminate posterior-wall puncture or other complications.
         \item \textit{Disadvantage:} Maintaining the thin acoustic beam plane ($1\text{ mm}$) exactly coincident with a $0.8\text{ mm}$ needle requires advanced hand-eye coordination.
     \end{itemize}
 \end{enumerate}
@@ -536,15 +534,15 @@ In acute flank pain and suspected nephrolithiasis, POCUS detects secondary urina
 \subsection{Ocular Ultrasound: Optic Nerve Sheath Diameter (ONSD)}
 The optic nerve is an anatomical extension of the central nervous system encased by all three meningeal layers (pia, arachnoid, and dura mater). The subarachnoid space surrounding the optic nerve communicates directly with intracranial subarachnoid CSF. Consequently, elevations in Intracranial Pressure (ICP) transmit immediately into the optic nerve sheath, causing ballooning dilatation.
 
-\begin{notebox}[ONSD Measurement Protocol for ICP Surveillance]
+\begin{notebox}[ONSD Measurement as an Adjunct in Suspected Raised ICP]
 Using a high-frequency linear probe placed gently over a closed eyelid with generous acoustic coupling gel:
 \begin{enumerate}[leftmargin=1.5em]
     \item Identify the optic disc and the retrobulbar hypoechoic optic nerve.
     \item Measure the external diameter of the hyperechoic optic nerve sheath exactly \textbf{$3.0\text{ mm}$ posterior to the retina}:
     \begin{itemize}
         \item At this specific $3\text{ mm}$ distance, the dura mater is thinnest and most distensible.
-        \item An \textbf{ONSD $\ge 5.8\text{ mm}$} demonstrates a sensitivity and specificity exceeding $90\%$ for detecting pathologically elevated ICP ($> 20\text{ mmHg}$).
-        \item An ONSD $< 5.0\text{ mm}$ reliably excludes intracranial hypertension.
+        \item An enlarged ONSD may support concern for raised ICP, but proposed thresholds vary across populations, equipment, technique, and reference standards; it is an adjunct and does not replace definitive clinical assessment.
+        \item A value below a proposed threshold cannot reliably exclude intracranial hypertension in every patient. \cite{pocus_onsd_review}
     \end{itemize}
 \end{enumerate}
 Ocular POCUS also rapidly identifies \textbf{retinal detachment} (undulating hyperechoic membrane tethered to the optic disc) and \textbf{vitreous hemorrhage} ("washing machine" swirling echogenic debris).
@@ -563,14 +561,14 @@ In female patients of reproductive age presenting with acute pelvic pain or vagi
 \begin{enumerate}[leftmargin=2em]
     \item \textbf{Definite Intrauterine Pregnancy (IUP):}
     \begin{itemize}
-        \item The \textbf{discriminatory zone} of human chorionic gonadotropin ($\beta\text{-hCG}$) represents the threshold above which an IUP must be visualized ($1500\text{--}2000\text{ mIU/mL}$ transvaginally, $3000\text{--}5000\text{ mIU/mL}$ transabdominally).
+        \item Serum $\beta$-hCG values should not be used alone to determine pregnancy location or viability. If a discriminatory level is used to guide follow-up, a conservative value (as high as $3500\text{ mIU/mL}$ for transvaginal ultrasound) may reduce the risk of misclassifying a potentially viable intrauterine pregnancy; serial assessment and clinical context are important. \cite{pocus_acog_ectopic}
         \item A true gestational sac is confirmed only by visualizing a \textbf{yolk sac} (a round echogenic ring within the gestational sac at $5.0\text{--}5.5\text{ weeks}$) or a \textbf{fetal pole with cardiac motion} ($> 6\text{ weeks}$). An isolated fluid collection without a yolk sac is non-diagnostic and may represent a decidual cast or pseudogestational sac.
     \end{itemize}
     \item \textbf{Ectopic Pregnancy:}
     \begin{itemize}
-        \item An empty uterine cavity in a patient with $\beta\text{-hCG}$ above the discriminatory zone.
+        \item An empty uterine cavity with a positive pregnancy test is a pregnancy of unknown location until resolved; it warrants clinical follow-up, often including serial hCG and repeat transvaginal ultrasound. It does not alone diagnose ectopic pregnancy.
         \item A complex, extra-ovarian adnexal mass displaying the \textbf{"Tubal Ring" Sign} (hyperechoic concentric ring surrounding an extrauterine gestational sac) and a peripheral hypervascular \textbf{"Ring of Fire"} on color Doppler.
-        \item \textbf{Ruptured Ectopic Pregnancy:} Identification of complex, echogenic free fluid (hemoperitoneum with clotted blood) filling the rectouterine pouch of Douglas and extending into Morison's pouch mandates immediate surgical laparoscopy/laparotomy.
+        \item \textbf{Suspected Ruptured Ectopic Pregnancy:} Complex free fluid in a patient with suspected ectopic pregnancy is concerning for hemoperitoneum and requires urgent clinical and gynecologic assessment. Hemodynamic instability or strong suspicion of rupture requires emergency management; the intervention depends on the patient's condition and local specialist guidance.
     \end{itemize}
     \item \textbf{Ovarian Torsion:}
     \begin{itemize}
@@ -623,10 +621,9 @@ Historically, bedside ultrasound examinations were performed as "ghost scans" wi
 \end{enumerate}
 
 \subsection{Competency Milestones and Credentialing}
-Major professional societies (American College of Emergency Physicians [ACEP], Society of Critical Care Medicine [SCCM], World Federation for Ultrasound in Medicine and Biology [WFUMB]) have established clear training milestones:
+Professional societies publish training and competency guidance, but requirements vary by specialty, application, and local credentialing policy:
 \begin{itemize}[leftmargin=2em]
-    \item Initial didactic and hands-on simulation training ($16\text{--}24\text{ hours}$).
-    \item Supervised completion of a minimum of $150\text{--}300$ proctored clinical scans across core applications.
+    \item Didactic instruction, hands-on practice, supervised examinations, and competency assessment appropriate to the intended application. Training and scan-volume expectations vary by specialty, credentialing body, and local policy. \cite{pocus_acep_training}
     \item Ongoing Quality Assurance: Blinded expert review of a random sample of archived scans (typically $5\text{--}10\%$) scored on a standardized 5-point quality scale (1 = uninterpretable, 5 = perfect image optimization).
 \end{itemize}
 
@@ -634,23 +631,23 @@ Major professional societies (American College of Emergency Physicians [ACEP], S
 The integration of deep learning neural networks directly into handheld POCUS hardware represents the frontier of bedside imaging:
 \begin{enumerate}[leftmargin=2em]
     \item \textbf{Real-Time Quality Guidance:} Convolutional Neural Networks (CNNs) analyze video feeds in real time, displaying graphical directional cues that guide novice operators to optimize transducer tilt, rotation, and depth to obtain standard acoustic planes (e.g., parasternal long axis).
-    \item \textbf{Automated Ejection Fraction Computation:} Automated segmentation algorithms track endocardial border excursions across cardiac cycles, outputting Simpson's biplane Ejection Fraction and stroke volume within seconds without manual caliper placement.
-    \item \textbf{Automated B-Line Quantification:} Machine learning models identify, track, and enumerate individual vertical B-lines across lung intercostal spaces, generating an objective "lung wetness score" to guide heart failure titration.
-    \item \textbf{Automated VTI and Hemodynamic Trending:} Automated pulsed-wave Doppler tracing of the Left Ventricular Outflow Tract Velocity Time Integral (LVOT VTI), calculating real-time stroke volume index ($\text{SVI}$) during fluid challenge testing.
+    \item \textbf{Automated Cardiac Measurements:} Some systems provide automated view guidance or measurements such as ejection fraction for specific tasks. Performance and availability vary, and outputs require operator review and validation for the intended use.
+    \item \textbf{Automated B-Line Quantification:} Some systems are being studied for B-line detection and quantification. Automated scores should not be treated as a stand-alone measure or used to direct treatment without clinical validation.
+    \item \textbf{Automated VTI and Hemodynamic Trending:} Some systems support Doppler tracing or measurement assistance. Results remain dependent on image quality, acquisition technique, and clinical interpretation.
 \end{enumerate}
 
 \section{Summary and Conclusions}
 Point-of-Care Ultrasonography has fundamentally reshaped clinical diagnostic reasoning and resuscitation across medical specialties:
 
 \begin{itemize}[leftmargin=2em]
-    \item \textbf{Acoustic Foundations:} Ultrasonic wave behavior is governed by tissue impedance mismatches ($\Delta Z$) and frequency-dependent attenuation ($\alpha = \alpha_0 f d$). Selecting the appropriate transducer (curvilinear for deep abdomen, phased array for cardiac intercostal spaces, linear for superficial pleura/vessels) is critical for diagnostic success.
+    \item \textbf{Acoustic Foundations:} Ultrasonic wave behavior is governed by tissue impedance mismatches ($\Delta Z$) and frequency-dependent attenuation (attenuation increases with frequency and accumulated path length). Selecting the appropriate transducer (curvilinear for deep abdomen, phased array for cardiac intercostal spaces, linear for superficial pleura/vessels) is critical for diagnostic success.
     \item \textbf{FAST / E-FAST Protocols:} Bedside acoustic interrogation of dependent peritoneal recesses (Morison's pouch, splenorenal space, pouch of Douglas) and pleural interfaces rapidly identifies occult internal hemorrhage, cardiac tamponade, and pneumothorax in unstable trauma patients.
-    \item \textbf{The BLUE Protocol:} Lung ultrasound decodes acoustic artifacts. Differentiating horizontal A-lines from vertical comet-tail B-lines, identifying preserved versus abolished lung sliding, and locating the pathognomonic lung point resolves acute respiratory failure within three minutes.
+    \item \textbf{The BLUE Protocol:} Lung ultrasound decodes acoustic artifacts. Differentiating horizontal A-lines from vertical comet-tail B-lines, identifying preserved versus abolished lung sliding, and using lung artifacts and selected additional findings can support a rapid differential diagnosis of respiratory failure.
     \item \textbf{The RUSH Protocol:} Systematically interrogating "The Pump" (LV contractility, RV strain, tamponade), "The Tank" (IVC collapsibility, internal bleeding, interstitial fluid), and "The Pipes" (AAA rupture, DVT) guides targeted resuscitation in undifferentiated shock.
-    \item \textbf{Advanced Hemodynamics \& VExUS:} Stroke volume calculation via LVOT VTI and systemic venous congestion staging via the VExUS score (hepatic, portal, and intrarenal Doppler) prevent congestive acute kidney injury and guide precision fluid management.
+    \item \textbf{Advanced Hemodynamics \& VExUS:} Stroke volume calculation via LVOT VTI and systemic venous congestion staging via the VExUS score (hepatic, portal, and intrarenal Doppler) help assess venous congestion as one part of individualized fluid management.
     \item \textbf{Procedural Mastery:} Real-time dynamic ultrasound guidance minimizes procedural failure and iatrogenic complications during vascular cannulation, thoracentesis, paracentesis, and pericardiocentesis.
     \item \textbf{Multi-Organ Applications:} Biliary Murphy's sign, hydronephrosis grading, ONSD intracranial pressure surveillance, soft tissue abscess differentiation, first-trimester ectopic pregnancy, and pediatric emergencies (pyloric stenosis and intussusception) demonstrate the broad scope of bedside sonography.
-    \item \textbf{Technological Horizons:} Solid-state CMUT silicon sensors, automated PACS middleware archiving, and embedded artificial intelligence algorithms continue to expand the power, precision, and democratization of bedside ultrasonography.
+    \item \textbf{Technological Horizons:} Handheld devices, image archiving, and decision-support software continue to develop; device capabilities and clinical validation vary.
 \end{itemize}
 
 
@@ -1094,7 +1091,7 @@ Many sonographic signs are not pathognomonic and must be interpreted in the clin
 \midrule
 \endfirsthead
 \toprule
-Broadband handheld transducer & Device-dependent & Multiple bedside applications \\
+\textbf{Transducer} & \textbf{Typical frequency} & \textbf{Applications} \\
 \midrule
 \endhead
 Curvilinear array & 2--6 MHz & Abdominal, renal, obstetric and trauma imaging \\
@@ -1102,7 +1099,6 @@ Endocavitary & 5--12 MHz & Transvaginal and pelvic imaging \\
 Linear array & 7--18 MHz & Vascular, musculoskeletal, soft tissue and ocular imaging \\
 Microconvex array & 3--10 MHz & Pediatric and selected abdominal imaging \\
 Phased array & 1--5 MHz & Cardiac and thoracic imaging \\
-\textbf{Transducer} & \textbf{Typical frequency} & \textbf{Applications} \\
 \bottomrule
 \end{longtable}
 
@@ -1340,8 +1336,11 @@ Three-dimensional ultrasound & X, Y, Z \\
 \toprule
 \textbf{Application} & \textbf{Clinical status} \\
 \midrule
-Clinical application & Clinical status \\
-Clinical application & Clinical status \\
+\endfirsthead
+\toprule
+\textbf{Application} & \textbf{Clinical status} \\
+\midrule
+\endhead
 Abdominal aortic aneurysm detection & Established \\
 Appendicitis assessment & Established in trained settings \\
 Autonomous AI-based disease diagnosis & Investigational \\
@@ -1397,3 +1396,14 @@ For machine-learning research, POCUS is question-driven, dynamic and closely int
 
 
 
+
+
+\begin{thebibliography}{99}
+\bibitem{pocus_acog_ectopic} American College of Obstetricians and Gynecologists. (2018). ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy. \textit{Obstetrics \& Gynecology}, 131(3), e91--e103. doi:10.1097/AOG.0000000000002560.
+\bibitem{pocus_blue} Lichtenstein, D. A., \& Mezi\`ere, G. A. (2008). Relevance of lung ultrasound in the diagnosis of acute respiratory failure: The BLUE protocol. \textit{Chest}, 134(1), 117--125. doi:10.1378/chest.07-2800.
+\bibitem{pocus_ers_tus} Laursen, C. B., Clive, A., Hallifax, R., et al. (2021). European Respiratory Society statement on thoracic ultrasound. \textit{European Respiratory Journal}, 57(3), 2001519. doi:10.1183/13993003.01519-2020.
+\bibitem{pocus_onsd_review} Dubourg, J., Javouhey, E., Geeraerts, T., Messerer, M., \& Kassai, B. (2011). Ultrasonography of optic nerve sheath diameter for detection of raised intracranial pressure: A systematic review and meta-analysis. \textit{Intensive Care Medicine}, 37, 1059--1068. doi:10.1007/s00134-011-2224-3.
+\bibitem{pocus_aium_access} American Institute of Ultrasound in Medicine. (2019). AIUM practice parameter for the use of ultrasound to guide vascular access procedures. \textit{Journal of Ultrasound in Medicine}, 38(9), E4--E18.
+\bibitem{pocus_acep_training} American College of Emergency Physicians. (2017). Point-of-care ultrasonography by pediatric emergency medicine physicians: Technical report. ACEP.
+\bibitem{pocus_vexus} Beaubien-Souligny, W., Rola, P., Haycock, K., et al. (2020). Quantifying systemic congestion with point-of-care ultrasound: Development of the venous excess ultrasound grading system. \textit{The Ultrasound Journal}, 12, 16. doi:10.1186/s13089-020-00163-w.
+\end{thebibliography}
