@@ -28,27 +28,11 @@ The biomedical translation of the Doppler effect commenced in the late 1950s whe
 
 When an ultrasound transducer insonates a blood vessel, the transmitting piezoelectric element acts as a stationary source emitting acoustic pulses at a known carrier frequency $f_0$. Red blood cells (erythrocytes), whose diameters ($7\text{--}8\,\mu\text{m}$) are substantially smaller than clinical ultrasound wavelengths ($\lambda \approx 150\text{--}750\,\mu\text{m}$), act as moving Rayleigh scatterers. 
 
-The physical interaction involves a double Doppler shift:
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{First Shift (Transducer to Moving Erythrocyte):} The moving red blood cell acts as a moving receiver intercepting the incoming wavefronts. The frequency $f_1$ perceived by the erythrocyte moving with velocity $v$ at an angle $\theta$ relative to the ultrasound beam axis is:
-    \begin{equation}
-        f_1 = f_0 \left( \frac{c - v \cos\theta}{c} \right)
-    \end{equation}
-    where $c$ is the average acoustic speed in human soft tissue ($c \approx 1540\,\text{m/s}$). Because physiological erythrocyte velocities ($v \le 5\,\text{m/s}$) are negligible compared to $c$ ($v/c \ll 1$), this frequency shift can be approximated linearly:
-    \begin{equation}
-        \Delta f_1 = f_1 - f_0 = - \frac{f_0 v \cos\theta}{c}
-    \end{equation}
-
-    \item \textbf{Second Shift (Moving Erythrocyte to Stationary Transducer):} The erythrocyte reradiates the scattered acoustic energy in all directions, functioning as a moving source transmitting back to the stationary receiving transducer element. The frequency $f_r$ received by the transducer is:
-    \begin{equation}
-        f_r = f_1 \left( \frac{c}{c + v \cos\theta} \right) \approx f_1 \left( 1 - \frac{v \cos\theta}{c} \right)
-    \end{equation}
-\end{enumerate}
-
-Substituting $f_1$ into the equation for $f_r$ and neglecting higher-order terms of $(v/c)^2$ yields the total Doppler frequency shift $\Delta f$:
+The wave undergoes a Doppler shift as it reaches a moving scatterer and again as the scattered wave returns to the transducer. Since blood velocity is much smaller than sound speed in tissue, the magnitude of the total shift is approximated by:
 \begin{equation}
-    \Delta f = f_r - f_0 = \frac{2 f_0 v \cos\theta}{c}
+    |\Delta f| = |f_r - f_0| \approx \frac{2 f_0 v |\cos\theta|}{c}
 \end{equation}
+The sign of the shift indicates motion toward or away from the transducer according to the system convention.
 
 Solving explicitly for the velocity of erythrocyte flow $v$:
 \begin{equation}
@@ -73,18 +57,18 @@ The insonation angle $\theta$ represents the geometric angle between the emitted
 \centering
 \begin{tabular}{ccccc}
 \toprule
-\textbf{Insonation Angle ($\theta$)} & $\boldsymbol{\cos\theta}$ & \textbf{Doppler Shift Magnitude} & \textbf{Measurement Reliability} & \textbf{Angular Error Sensitivity ($d(\cos\theta)/d\theta$)} \\
+\textbf{Insonation Angle ($\theta$)} & $\boldsymbol{\cos\theta}$ & \textbf{Doppler Shift Magnitude} & \textbf{Relative Angle Sensitivity} & \textbf{Angular Error Sensitivity ($d(\cos\theta)/d\theta$)} \\
 \midrule
-$0^\circ$ & $1.000$ & Maximum ($100\%$) & Ideal (Echocardiography) & $0.000$ (Minimal error) \\
-$30^\circ$ & $0.866$ & High ($86.6\%$) & Excellent & $-0.500$ \\
-$45^\circ$ & $0.707$ & Moderate ($70.7\%$) & Excellent & $-0.707$ \\
-$60^\circ$ & $0.500$ & Threshold ($50.0\%$) & Acceptable limit (Vascular) & $-0.866$ (Steep slope) \\
-$70^\circ$ & $0.342$ & Poor ($34.2\%$) & Unacceptable ($>15\%$ error) & $-0.940$ \\
-$80^\circ$ & $0.174$ & Very poor ($17.4\%$) & Highly erroneous ($>30\%$ error) & $-0.985$ \\
-$90^\circ$ & $0.000$ & Zero shift ($0\%$) & Complete loss of signal & $-1.000$ (Maximal error) \\
+$0^\circ$ & $1.000$ & Maximum & Low relative angle sensitivity & $0.000$ \\
+$30^\circ$ & $0.866$ & High & Low relative angle sensitivity & $-0.500$ \\
+$45^\circ$ & $0.707$ & Moderate & Moderate relative angle sensitivity & $-0.707$ \\
+$60^\circ$ & $0.500$ & Half the aligned shift & Common upper angle for vascular velocity estimation & $-0.866$ \\
+$70^\circ$ & $0.342$ & Lower shift & High relative angle sensitivity & $-0.940$ \\
+$80^\circ$ & $0.174$ & Low shift & Very high relative angle sensitivity & $-0.985$ \\
+$90^\circ$ & $0.000$ & No axial Doppler shift & Conventional velocity measurement is not possible & $-1.000$ (Maximal slope) \\
 \bottomrule
 \end{tabular}
-\caption{Mathematical relationship between insonation angle, cosine multiplier, and measurement sensitivity.}
+\caption{The Doppler shift falls as the insonation angle approaches $90^\circ$; relative velocity error becomes increasingly sensitive to angle error.}
 \label{tab:doppler_doppler_angle}
 \end{figure}
 
@@ -93,10 +77,10 @@ The rate of change of $\cos\theta$ with respect to $\theta$ is given by its deri
     \frac{d(\cos\theta)}{d\theta} = -\sin\theta
 \end{equation}
 
-When $\theta = 0^\circ$, $\sin 0^\circ = 0$, meaning small errors in angle estimation produce virtually zero velocity calculation error. Conversely, as $\theta$ exceeds $60^\circ$, $\sin\theta$ approaches $1.0$, and the slope of the cosine curve steepens precipitously. Consequently, a minor $2^\circ$ operator miscalculation at $\theta = 75^\circ$ results in a catastrophic $\ge 25\text{--}30\%$ error in peak systolic velocity estimation. 
+Relative velocity error increases as the insonation angle approaches $90^\circ$. Small angle errors can therefore materially affect calculated velocities at high angles; no single error percentage applies to every measurement.
 
 \begin{notebox}[The 60-Degree Insonation Rule]
-In peripheral and visceral vascular sonography, angle correction must \textbf{never exceed $60^\circ$}. The angle cursor must be aligned precisely parallel to the longitudinal axis of the vessel wall and flow stream. At $\theta = 90^\circ$, $\cos 90^\circ = 0$, producing no detectable Doppler shift regardless of flow velocity, falsely simulating complete vessel occlusion or thrombosis.
+For many peripheral vascular velocity measurements, angle correction is kept at or below about $60^\circ$ and aligned with the flow direction. At $90^\circ$, the axial Doppler shift is zero, so flow may not be measured with conventional Doppler; this does not establish vessel occlusion.
 \end{notebox}
 
 \section{Doppler Ultrasound Instrumentation and Operational Modes}
@@ -109,7 +93,7 @@ Continuous Wave Doppler systems employ dedicated transducers containing two sepa
 
 \begin{itemize}[leftmargin=*]
     \item \textbf{Circuit Architecture:} The received signal is mixed with a reference signal from the master oscillator in a quadrature phase detector, filtering out the high-frequency carrier wave and extracting the low-frequency Doppler shift $\Delta f$.
-    \item \textbf{Diagnostic Advantage:} Because transmission and reception occur uninterrupted without temporal gating, CW Doppler has \textbf{no Nyquist limit}. It can measure extraordinarily high velocities ($> 6\text{--}8\,\text{m/s}$) without aliasing, making it the gold standard in echocardiography for quantifying severe aortic stenosis and regurgitant tricuspid jets.
+    \item \textbf{Diagnostic advantage:} Because transmission and reception occur continuously without range gating, CW Doppler can measure high velocities without the pulsed-wave Nyquist limit. It is used in echocardiography to assess high-velocity valvular jets, including aortic stenosis, but measurements require appropriate alignment and clinical interpretation.
     \item \textbf{Physical Limitation:} CW Doppler possesses \textbf{zero range resolution} (range ambiguity). Signals are simultaneously gathered from every acoustic scatterer along the entire focal volume of the intersecting beams (the ``sensitive zone''). It cannot determine the exact anatomical depth from which a flow signal originates.
 \end{itemize}
 
@@ -175,9 +159,9 @@ The amplitude of the Doppler signal is directly proportional to the total volume
 \begin{itemize}[leftmargin=*]
     \item \textbf{Clinical Advantages:}
     \begin{enumerate}
-        \item \textit{Extreme Sensitivity to Slow Flow:} PDI is $3\text{--}5$ times more sensitive than conventional CDI, enabling visualization of slow, low-volume capillary perfusion in renal cortical parenchyma, thyroid nodules, testicular parenchyma during suspected torsion, and inflamed synovial tissue in rheumatoid arthritis.
-        \item \textit{Angle Independence:} Because it does not measure $\cos\theta$, PDI does not suffer from signal dropout when vessels course perpendicular ($90^\circ$) to the ultrasound beam.
-        \item \textit{Complete Immunity to Aliasing:} Amplitude is entirely unaffected by the PRF Nyquist threshold.
+        \item \textit{Sensitivity to low flow:} Power Doppler can be more sensitive to low-flow signals than conventional color Doppler, but performance depends on equipment and settings and may be limited by motion and clutter.
+        \item \textit{Angle and direction:} It is generally less angle-dependent than velocity Doppler, but is not angle-independent and does not show flow direction.
+        \item \textit{Aliasing:} It does not encode velocity in the same way as spectral Doppler, but its display can still be affected by scale, motion, and processing artifacts.
     \end{enumerate}
     \item \textbf{Clinical Limitations:} PDI conveys no directional information (flow cannot be categorized as antegrade or retrograde) and provides no numerical velocity metrics. Furthermore, it is exceptionally vulnerable to tissue motion artifacts (flash artifact).
 \end{itemize}
@@ -186,12 +170,12 @@ The amplitude of the Doppler signal is directly proportional to the total volume
 
 Tissue Doppler Imaging adapts pulsed and color Doppler technology to evaluate myocardial tissue motion rather than erythrocyte transit. Erythrocyte signals are characterized by low acoustic amplitude and high velocity ($10\text{--}150\,\text{cm/s}$). In contrast, myocardial muscle displacement produces \textbf{high acoustic amplitude} (reflectivity $40\,\text{dB}$ greater than blood) and \textbf{low velocity} ($1\text{--}15\,\text{cm/s}$).
 
-By adjusting the amplitude threshold and bandpass wall filters, TDI eliminates blood flow echoes and isolates myocardial tissue dynamics. In echocardiography, placing the sample volume at the lateral and septal mitral valve annulus quantifies early diastolic myocardial relaxation velocity ($e'$), late atrial contraction velocity ($a'$), and peak systolic velocity ($s'$), providing definitive grading of left ventricular diastolic dysfunction and elevated filling pressures ($E/e'$ ratio).
+By adjusting thresholds and wall filters, TDI emphasizes myocardial motion over blood flow signals. Measurements at the mitral annulus can quantify early diastolic ($e'$), late diastolic ($a'$), and systolic ($s'$) tissue velocities. These measures contribute to diastolic function assessment; no single value or ratio definitively grades dysfunction or filling pressure.
 
 \subsection{Emerging and Advanced Doppler Modalities}
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{B-Flow Imaging:} Utilizes coded acoustic pulse excitation to display erythrocyte reflectors directly in gray-scale without Doppler subtraction algorithms. It operates completely independent of insonation angle and is entirely free from aliasing and blooming artifacts, delineating carotid ulcerated plaques and complex stenotic flow jets with microscopic edge clarity.
+    \item \textbf{B-flow imaging:} Displays moving blood reflectors in grayscale using coded pulses. It may complement conventional Doppler, but does not provide a universally angle-independent or artifact-free assessment of flow.
     \item \textbf{Contrast-Enhanced Ultrasound (CEUS):} Intravenous administration of encapsulated perfluorocarbon or sulfur hexafluoride microbubbles ($1\text{--}4\,\mu\text{m}$) that resonate nonlinearly under low mechanical index acoustic fields. CEUS displays microvascular tumor angiogenesis (e.g., wash-in and wash-out kinetics in hepatocellular carcinoma) without nephrotoxicity.
     \item \textbf{Vector Flow Imaging (VFI):} Overcomes directional angle dependence by utilizing multi-angle plane wave transmissions and transverse Doppler oscillations, calculating both axial and lateral velocity vectors to display complex vortices, wall shear stresses, and flow separations in real time.
 \end{enumerate}
@@ -231,7 +215,7 @@ The resulting spectral display plots:
 
 \subsection{Quantitative Hemodynamic Indices}
 
-In addition to absolute peak velocities, clinicians rely on dimensionless mathematical ratios that reflect downstream vascular resistance and compliance, independent of the insonation angle.
+In addition to absolute velocities, clinicians use dimensionless ratios and waveform indices. These are affected by sampling, angle, cardiac output, vascular compliance, and other physiologic factors; they are not independent of all acquisition conditions.
 
 \begin{figure}[htbp]
 \centering
@@ -239,7 +223,7 @@ In addition to absolute peak velocities, clinicians rely on dimensionless mathem
 \toprule
 \textbf{Metric / Index} & \textbf{Mathematical Formula} & \textbf{Physiological Meaning \& Clinical Utility} \\
 \midrule
-\textbf{Acceleration Index (AI)} & $\displaystyle \text{AI} = \frac{\Delta v_{\text{systole}}}{\text{AT}}$ & Slope of early systolic upstroke. Reduced ($< 3.0\,\text{m/s}^2$) indicates significant proximal inflow obstruction. \\
+\textbf{Acceleration index (AI)} & $\displaystyle \text{AI} = \frac{\Delta v_{\text{systole}}}{\text{AT}}$ & Describes the systolic upstroke; protocol-specific interpretation may support assessment of proximal inflow disease. \\
 \addlinespace
 \textbf{Acceleration Time (AT)} & Time from onset of systolic upstroke to peak systole ($t_{\text{peak}} - t_{\text{onset}}$) & Prolonged ($> 0.07\text{--}0.10\,\text{s}$) distal to severe arterial inflow stenosis (Tardus-Parvus phenomenon). \\
 \addlinespace
@@ -249,7 +233,7 @@ In addition to absolute peak velocities, clinicians rely on dimensionless mathem
 \addlinespace
 \textbf{Pulsatility Index (PI)} & $\displaystyle \text{PI} = \frac{\text{PSV} - \text{EDV}}{V_{\text{mean}}}$ & Gosling Index. Measures waveform pulsatility; incorporates mean velocity. Used in transcranial Doppler and fetal umbilical/cerebral artery assessment. \\
 \addlinespace
-\textbf{Resistive Index (RI)} & $\displaystyle \text{RI} = \frac{\text{PSV} - \text{EDV}}{\text{PSV}}$ & Quantifies downstream arteriolar vascular resistance (Pourcelot Index). Highly predictive of renal graft rejection, medical renal disease, and hepatic cirrhosis. \\
+\textbf{Resistive Index (RI)} & $\displaystyle \text{RI} = \frac{\text{PSV} - \text{EDV}}{\text{PSV}}$ & Describes waveform resistance. It is influenced by systemic and local factors and is not specific for a single disease. \\
 \addlinespace
 \textbf{Systolic/Diastolic Ratio (S/D)} & $\displaystyle \text{S/D Ratio} = \frac{\text{PSV}}{\text{EDV}}$ & Classic obstetrical parameter for monitoring placental bed perfusion resistance in intrauterine growth restriction. \\
 \bottomrule
@@ -266,7 +250,7 @@ Arterial flow throughout the human body is segregated into two fundamental hemod
 Vital organs requiring constant, uninterrupted nutrient perfusion across both systole and diastole (e.g., the brain supplied by the internal carotid artery, kidneys supplied by renal arteries, and liver supplied by the hepatic artery) feature widely dilated distal capillary/arteriolar beds.
 \begin{itemize}[leftmargin=*]
     \item \textbf{Waveform Morphology:} Broad systolic peaks followed by continuous, robust forward flow throughout the entire diastolic interval.
-    \item \textbf{Typical Normal Values:} $\text{RI} = 0.55\text{--}0.70$. The baseline is never touched or crossed by the spectral waveform during diastole.
+    \item Waveform appearance and reference values vary by vessel, patient, and clinical state; continuous forward diastolic flow is not a universal requirement for every low-resistance bed.
 \end{itemize}
 
 \subsubsection{High-Resistance Flow Pattern}
@@ -285,26 +269,23 @@ Resting musculoskeletal vascular beds (e.g., femoral, brachial, and external car
 
 \subsection{Cerebrovascular and Carotid Doppler}
 
-Extracranial carotid duplex ultrasound is the first-line screening and surveillance modality for atherosclerotic occlusive disease preventing ischemic cerebrovascular stroke.
+Extracranial carotid duplex is used to assess selected patients for carotid atherosclerotic disease and to follow known disease. It is not a universal screening test for asymptomatic adults; clinical indications and interpretation standards should follow current guidance and laboratory protocol.
 
 \subsubsection{Diagnostic Criteria for Internal Carotid Artery (ICA) Stenosis}
-The Society of Radiologists in Ultrasound (SRU) Consensus Conference established standardized criteria correlating Doppler velocity parameters with catheter angiography (NASCET standard):
+Carotid stenosis grading combines plaque appearance, velocities, ratios, and other waveform findings. Laboratories should use a validated protocol. The original SRU thresholds have been modified; the IAC recommends higher PSV criteria than the original $125\,\text{cm/s}$ threshold for labs without validated internal criteria.
 
 \begin{figure}[htbp]
 \centering
-\begin{tabular}{p{3.8cm}cccp{4.2cm}}
+\begin{tabular}{p{4.2cm}p{9.5cm}}
 \toprule
-\textbf{Stenosis Grade (NASCET)} & \textbf{ICA PSV (cm/s)} & \textbf{Plaque Estimate} & \textbf{ICA/CCA PSV Ratio} & \textbf{ICA EDV (cm/s)} \\
+\textbf{Interpretation element} & \textbf{Clinical use} \\
 \midrule
-\textbf{$50\text{--}69\%$ Stenosis} & $125\text{--}230$ & $\ge 50\%$ diameter & $2.0\text{--}4.0$ & $40\text{--}100$ \\
-\textbf{$\ge 70\%$ to Near-Occl.} & $> 230$ & $\ge 50\%$ diameter & $> 4.0$ & $> 100$ \\
-\textbf{$< 50\%$ Stenosis} & $< 125$ & $< 50\%$ diameter & $< 2.0$ & $< 40$ \\
-\textbf{Near Occlusion} & High, low, or undetectable & Variable / severe & Variable & Variable (string sign) \\
-\textbf{Normal} & $< 125$ & None & $< 2.0$ & $< 40$ \\
-\textbf{Total Occlusion} & Undetectable & $100\%$ lumen filled & Not applicable & Undetectable (internal carotid thud) \\
+Velocity and ratio & Compare with validated laboratory thresholds; do not grade stenosis from PSV alone. \\
+Plaque and waveform & Assess plaque, spectral broadening, distal waveform, and technical quality. \\
+Near occlusion & May have high, low, or undetectable velocities; use morphology and confirmatory imaging when indicated. \\
 \bottomrule
 \end{tabular}
-\caption{Society of Radiologists in Ultrasound consensus criteria for internal carotid artery stenosis.}
+\caption{Carotid duplex interpretation combines velocity, ratios, plaque, waveform, and technical quality under a current validated protocol.}
 \label{tab:doppler_carotid_criteria}
 \end{figure}
 
@@ -321,19 +302,19 @@ Doppler interrogation of the ipsilateral vertebral artery demonstrates progressi
 \subsubsection{Transcranial Doppler (TCD) Sonography}
 TCD utilizes low-frequency ($1.5\text{--}2.0\,\text{MHz}$) pulsed Doppler to penetrate thin acoustic cranial windows (transtemporal, transorbital, transforaminal/suboccipital). Key applications include:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Subarachnoid Hemorrhage Vasospasm:} Serial tracking of middle cerebral artery (MCA) mean velocity. Mean velocity $> 120\,\text{cm/s}$ suggests mild vasospasm, while $> 200\,\text{cm/s}$ or a Lindegaard Ratio ($\text{MCA}_{\text{mean}} / \text{Extracranial ICA}_{\text{mean}} > 6.0$) indicates severe arterial spasm.
-    \item \textbf{Sickle Cell Anemia Screening:} Primary stroke prevention via STOP trial criteria. Transcranial time-averaged maximum mean velocity (TAMMV) in the distal ICA/MCA $\ge 200\,\text{cm/s}$ mandates chronic blood transfusion therapy.
-    \item \textbf{Brain Death Confirmation:} Complete arrest of cerebral perfusion demonstrating small systolic spikes with total absence of diastolic forward flow, progressing to reverberating ``to-and-fro'' biphasic oscillations.
+    \item \textbf{Subarachnoid hemorrhage vasospasm:} Serial MCA mean velocities and the Lindegaard ratio can support vasospasm assessment. Thresholds are suggestive, not definitive, and must be interpreted with the neurological examination, timing, and other imaging.
+    \item \textbf{Sickle cell disease screening:} TCD is used for stroke-risk screening in children with sickle cell disease under validated protocols. Elevated time-averaged mean maximum velocity requires clinical interpretation and discussion of preventive management; one result alone does not automatically mandate transfusion.
+    \item \textbf{Cerebral circulatory arrest assessment:} Some protocols use TCD as an ancillary test in selected patients. Waveforms and requirements vary; TCD does not independently establish death by neurologic criteria and must follow applicable clinical and legal standards.
 \end{itemize}
 
 \subsection{Peripheral Venous System and Deep Vein Thrombosis (DVT)}
 
-Lower extremity venous duplex sonography is the definitive diagnostic imaging modality for deep vein thrombosis (DVT) and chronic venous insufficiency.
+Lower-extremity venous duplex is a key imaging test for suspected DVT and venous reflux. Protocol, technical adequacy, and pretest probability affect interpretation.
 
 \subsubsection{Diagnostic Criteria for Acute DVT}
 Complete diagnostic assessment incorporates three sequential evaluations:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Direct B-Mode Compression Test:} The most sensitive and specific criterion. Under gentle, direct transducer pressure applied in the transverse plane, a normal patent vein collapses completely, with total coaptation of anterior and posterior walls. \textbf{Inability to completely compress the venous lumen is pathognomonic for thrombosis}.
+    \item \textbf{Direct B-mode compression test:} Incomplete compressibility is the principal sonographic sign of DVT. Assess the veins specified by the examination protocol; isolated findings and technically limited segments require clinical correlation.
     \item \textbf{Color Flow Filling:} Acute thrombus appears as an intraluminal color void or filling defect outlined by peripheral flow streams.
     \item \textbf{Spectral Doppler Characteristics:} Normal venous flow exhibits four key acoustic features:
     \begin{itemize}
@@ -342,7 +323,7 @@ Complete diagnostic assessment incorporates three sequential evaluations:
         \item \textit{Augmentation:} Manual compression of the calf or foot distal to the transducer induces an instantaneous surge in forward venous velocity.
         \item \textit{Non-Pulsatility:} Flow lacks cardiac pulsatility under normal right atrial pressures.
     \end{itemize}
-    Loss of respiratory phasicity (continuous continuous monophasic venous flow) indicates proximal, central venous obstruction (e.g., iliac vein thrombosis or retroperitoneal mass compression).
+    Loss of respiratory phasicity or continuous monophasic flow may suggest proximal obstruction, but is not specific and requires clinical correlation.
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -352,20 +333,17 @@ Complete diagnostic assessment incorporates three sequential evaluations:
 \textbf{Feature} & \textbf{Acute Deep Vein Thrombosis} & \textbf{Chronic Venous Thrombosis / Changes} \\
 \midrule
 \textbf{Collateral Vessels} & Absent or minimal & Prominent dilated collateral venous pathways \\
-\textbf{Echogenicity} & Hypoechoic to anechoic (soft, deformable) & Hyperechoic, heterogeneous, calcified \\
-\textbf{Thrombus Texture} & Smooth, loosely attached to endothelial wall & Irregular, rigid, firmly adhered with synechiae \\
-\textbf{Valve Function} & Incompetence obscured by occlusive cast & Retracted, thickened, rigid valves with reflux \\
-\textbf{Vein Caliber} & Distended (caliber $> 2\times$ accompanying artery) & Contracted, small, attenuated, or cord-like \\
+\textbf{Appearance} & Variable echogenicity and vein caliber; ultrasound cannot reliably date thrombus by appearance alone. & Chronic post-thrombotic changes may include wall thickening, residual material, synechiae, collaterals, or reflux. \\
 \bottomrule
 \end{tabular}
-\caption{Differentiating acute deep vein thrombosis from post-thrombotic chronic venous changes.}
+\caption{Duplex findings can support DVT or chronic post-thrombotic change but cannot reliably date thrombus by morphology alone.}
 \label{tab:doppler_dvt_differentiation}
 \end{figure}
 
 \subsubsection{Chronic Venous Insufficiency and Reflux Testing}
 To detect valvular incompetence, the patient is examined in an upright, reverse Trendelenburg ($45^\circ$) position. Following distal manual compression and rapid release (or Valsalva maneuver), retrograde flow through incompetent valves is quantified:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Pathological Reflux Duration:} Retrograde flow exceeding $500\,\text{ms}$ in the great saphenous vein, small saphenous vein, or perforators ($> 1000\,\text{ms}$ in deep femoral or popliteal veins) confirms clinically significant venous incompetence.
+    \item Reflux duration thresholds depend on the vein segment and adopted guideline. Document patient position and provocation method, and interpret reflux with symptoms and the clinical question.
 \end{itemize}
 
 \subsection{Peripheral Arterial Occlusive Disease (PAD)}
@@ -375,9 +353,8 @@ Peripheral arterial duplex ultrasound identifies the anatomical location, length
 \begin{itemize}[leftmargin=*]
     \item \textbf{Hemodynamic Criteria for Arterial Stenosis:}
     \begin{enumerate}
-        \item \textit{$50\text{--}74\%$ Stenosis:} Focal PSV increase $\ge 100\%$ relative to the adjacent pre-stenotic normal segment ($\text{Velocity Ratio } V_R = \text{PSV}_{\text{stenosis}} / \text{PSV}_{\text{pre-stenosis}} \ge 2.0$), accompanied by spectral broadening.
-        \item \textit{$\ge 75\%$ Critical Stenosis:} Velocity ratio $V_R \ge 4.0$ ($\text{PSV} > 400\,\text{cm/s}$), with loss of early diastolic flow reversal and marked post-stenotic turbulence.
-        \item \textit{Distal Hemodynamics:} Distal to a hemodynamically significant ($\ge 70\%$) stenosis, the normal crisp triphasic waveform degenerates into a low-velocity, rounded, monophasic waveform termed \textbf{Tardus-Parvus}.
+        \item Use the vascular laboratory's validated criteria, combining focal velocity change, waveform, plaque, and downstream findings. Thresholds vary by artery, protocol, and equipment.
+        \item Distal to a significant stenosis, a damped or delayed waveform may occur; it is not specific and should be correlated with the whole examination.
     \end{enumerate}
     \item \textbf{Iatrogenic Femoral Pseudoaneurysms:} Common complications of endovascular catheterization. Color Doppler reveals the diagnostic \textbf{``Yin-Yang'' sign} (turbulent swirling bidirectional flow within the false aneurysmal sac), while pulsed Doppler within the communicating neck shows a high-velocity bidirectional \textbf{``to-and-fro''} spectral waveform (systolic flow into the sac, diastolic flow back into the native artery).
 \end{itemize}
@@ -385,11 +362,11 @@ Peripheral arterial duplex ultrasound identifies the anatomical location, length
 \subsection{Abdominal and Visceral Doppler Applications}
 
 \subsubsection{Portal Hypertension and Cirrhosis}
-The liver receives $75\%$ of its blood supply from the portal vein and $25\%$ from the hepatic artery. Normal portal flow is continuous, hepatopetal (directed toward the liver), with gentle respiratory undulating velocity ranging between $16$ and $40\,\text{cm/s}$.
+The portal vein normally carries hepatopetal (toward the liver) flow, often with respiratory variation. Flow velocity varies with measurement technique, patient state, and clinical context.
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Portal Hypertension Hallmarks:} Loss of respiratory velocity undulations, progressive slowing of mean velocity ($< 12\text{--}15\,\text{cm/s}$), biphasic flow, and ultimately \textbf{hepatofugal flow} (retrograde flow directed away from the liver into portosystemic collateral networks).
+    \item \textbf{Portal hypertension findings:} Slow or reversed portal flow and portosystemic collaterals can support the diagnosis, but normal flow direction or velocity does not exclude portal hypertension.
     \item \textbf{Recanalized Umbilical Vein (Cruveilhier-Baumgarten Syndrome):} Identifies an antegrade hepatofugal channel running in the falciform ligament from the left portal vein to the systemic epigastric veins.
-    \item \textbf{Transjugular Intrahepatic Portosystemic Shunt (TIPS) Surveillance:} TIPS patency is monitored using direct velocity criteria. Normal shunt velocities range between $90$ and $190\,\text{cm/s}$. Malfunction (stenosis or thrombosis) is identified by PSV $< 50\,\text{cm/s}$ (hypoperfusion), PSV $> 200\,\text{cm/s}$ (focal in-stent stenosis), or a velocity change $> 50\,\text{cm/s}$ compared to baseline.
+    \item \textbf{TIPS surveillance:} Interpret shunt velocities and interval change with the study protocol, symptoms, and other signs of dysfunction. No single velocity cutoff reliably establishes patency or malfunction across all patients and systems.
 \end{itemize}
 
 \subsubsection{Renal Artery Stenosis (RAS) and Renovascular Hypertension}
@@ -397,8 +374,7 @@ Renal duplex sonography evaluates secondary hypertension caused by atherosclerot
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Direct Main Renal Artery Criteria:}
     \begin{itemize}
-        \item Main Renal Artery $\text{PSV} \ge 180\text{--}200\,\text{cm/s}$.
-        \item Renal-Aortic Ratio ($\text{RAR} = \text{PSV}_{\text{renal}} / \text{PSV}_{\text{aorta}}$) $\ge 3.5$.
+        \item Apply laboratory-validated peak velocity and renal-aortic ratio thresholds with adequate visualization and angle correction; thresholds vary by protocol and patient factors.
     \end{itemize}
     \item \textbf{Indirect Intrarenal Segmental Artery Criteria:} Interrogation of interlobar/segmental parenchymal vessels distal to the stenosis reveals the Tardus-Parvus effect:
     \begin{itemize}
@@ -406,12 +382,12 @@ Renal duplex sonography evaluates secondary hypertension caused by atherosclerot
         \item Acceleration Index ($\text{AI}$) blunted $< 3.0\,\text{m/s}^2$.
         \item Loss of the early systolic peak (ESP / notch).
     \end{itemize}
-    \item \textbf{Renal Parenchymal Resistive Index:} Measured in arcuate or interlobar arteries. Normal $\text{RI} = 0.58\text{--}0.70$. An $\text{RI} > 0.80$ signifies severe, irreversible nephrosclerosis, predicting a lack of clinical response to renal artery revascularization or stenting.
+    \item \textbf{Renal parenchymal resistive index:} RI is influenced by age, compliance, hemodynamics, and other disease. It cannot by itself diagnose irreversible nephrosclerosis or predict an individual's response to revascularization.
 \end{enumerate}
 
 \subsection{Obstetric and Fetal-Maternal Doppler}
 
-Doppler ultrasonography provides essential hemodynamic surveillance of placental function, fetal growth restriction (FGR), and fetal hypoxia.
+Doppler ultrasonography supports assessment of placental and fetal circulation in selected pregnancies, including fetal growth restriction. Which vessels are measured and how results guide care depend on the clinical indication and guideline.
 
 \begin{figure}[htbp]
 \centering
@@ -419,25 +395,25 @@ Doppler ultrasonography provides essential hemodynamic surveillance of placental
 \toprule
 \textbf{Vascular Structure} & \textbf{Normal Hemodynamic Waveform} & \textbf{Pathological Findings \& Clinical Significance} \\
 \midrule
-\textbf{Ductus Venosus (DV)} & Triphasic venous waveform with continuous forward flow: ventricular systole ($S$), diastole ($D$), and atrial contraction ($a$-wave). & \textbf{Reversal of the $a$-wave} reflects elevated right atrial pressure and right ventricular end-diastolic decompensation, serving as a primary trigger for emergency delivery. \\
+\textbf{Ductus venosus (DV)} & Triphasic venous waveform with forward flow in typical normal conditions. & Absent or reversed $a$-wave can indicate fetal hemodynamic compromise in selected high-risk settings; it is not a stand-alone delivery trigger. \\
 \addlinespace
-\textbf{Middle Cerebral Artery (MCA)} & High-resistance waveform in normal fetuses; continuous forward flow but low diastolic component. & \textbf{1. Brain-sparing effect:} Vasodilation yielding increased diastolic flow and reduced PI in chronic fetal hypoxia.\newline\textbf{2. Fetal Anemia:} MCA PSV $> 1.5$ Multiples of the Median (MoM) detects moderate-to-severe fetal anemia (e.g., Rh alloimmunization or parvovirus B19). \\
+\textbf{Middle cerebral artery (MCA)} & Forward diastolic flow; indices vary with gestational age and reference range. & Lower MCA pulsatility may reflect cerebral redistribution in some growth-restricted fetuses. MCA peak systolic velocity above $1.5$ MoM can indicate fetal anemia in an appropriate clinical setting and requires specialist assessment. \\
 \addlinespace
-\textbf{Umbilical Artery (UA)} & High diastolic flow with low resistance; progressive drop in RI and PI as gestational age advances. & Increased resistance indices; \textbf{Absent End-Diastolic Velocity (AEDV)} or \textbf{Reversed End-Diastolic Velocity (REDV)} indicates $> 70\%$ obliteration of placental tertiary villi, signaling imminent fetal compromise. \\
+\textbf{Umbilical artery (UA)} & Forward end-diastolic flow is expected in uncomplicated pregnancy; indices are interpreted against gestational-age references. & Increased resistance or absent/reversed end-diastolic flow is associated with placental vascular disease and increased fetal risk. Management depends on gestational age and the complete fetal assessment. \\
 \addlinespace
-\textbf{Uterine Arteries} & Low-resistance flow during second/third trimester without early diastolic notching. & Persistence of a prominent \textbf{early diastolic notch} or $\text{RI} > 0.58$ beyond 24 weeks gestation identifies defective trophoblast invasion, predicting preeclampsia and placental insufficiency. \\
+\textbf{Uterine arteries} & Waveform indices and notching vary with gestation and technique. & Elevated indices can be associated with placental dysfunction or hypertensive disease but do not diagnose either condition on their own. \\
 \bottomrule
 \end{tabular}
-\caption{Critical obstetrical Doppler assessment territories and pathological thresholds.}
+\caption{Selected obstetric Doppler findings. Interpret with gestational-age references and the full clinical assessment.}
 \label{tab:doppler_ob_doppler}
 \end{figure}
 
 \subsection{Genitourinary and Scrotal Emergencies}
 
-In acute testicular scrotal pain, color and spectral Doppler provide immediate differentiation between surgical emergencies and medical conditions:
+In acute scrotal pain, color and spectral Doppler can help assess perfusion and inflammatory change, but clinical suspicion for torsion requires urgent action:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Testicular Torsion:} Complete absence of intra-testicular arterial and venous flow on color and power Doppler. Identification of the pathognomonic ``whirlpool sign'' (torsion of the spermatic cord). Immediate urological surgery is required within 6 hours to prevent testicular necrosis.
-    \item \textbf{Acute Epididymo-orchitis:} Marked inflammatory hyperemia exhibiting extensive color flow filling throughout the enlarged, hypoechoic epididymis and testis, characterized by low-resistance spectral arterial waveforms with increased end-diastolic velocities ($\text{RI} < 0.50$).
+    \item \textbf{Testicular torsion:} A twisted spermatic cord (whirlpool sign) and reduced or absent testicular perfusion support torsion. Preserved flow does not exclude partial or intermittent torsion. Suspected torsion requires urgent surgical assessment; imaging should not delay care when clinical suspicion is high.
+    \item \textbf{Acute epididymo-orchitis:} An enlarged, hyperemic epididymis and increased testicular flow can support inflammation. Findings vary and should be correlated with symptoms and examination.
 \end{itemize}
 
 \section{Radiological Interpretation, Waveforms, and Artifacts}
@@ -453,12 +429,12 @@ A standardized five-step approach ensures accurate Doppler interrogation:
     \item \textbf{Step 5: Spectral Waveform Interrogation:} Document peak systolic velocity, end-diastolic velocity, resistive index, envelope symmetry, and the presence of spectral broadening or aliasing.
 \end{enumerate}
 
-\subsection{Pathognomonic Waveform Patterns}
+\subsection{Common Waveform Patterns}
 
 \subsubsection{The Tardus-Parvus Waveform}
 Derived from the Latin \textit{tardus} (slow/late) and \textit{parvus} (small/weak), this waveform is characterized by a prolonged systolic acceleration time ($\text{AT} > 0.07\text{--}0.10\,\text{s}$) with a flattened, rounded systolic peak and blunted overall amplitude.
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Pathophysiology:} Occurs downstream (distal) from a high-grade, hemodynamically significant ($\ge 70\%$) arterial stenosis or coarctation. The proximal obstruction attenuates the systolic pressure pulse wave and delays transit time.
+    \item \textbf{Interpretation:} May occur distal to a hemodynamically significant proximal stenosis or coarctation. It is not specific to one lesion and must be interpreted with the vessel and clinical context.
     \item \textbf{Clinical Locations:} Intrarenal segmental arteries in proximal renal artery stenosis, hepatic artery branches following hepatic artery stenosis in liver allografts, or distal lower extremity arteries in aortoiliac occlusion.
 \end{itemize}
 
@@ -469,7 +445,7 @@ In smooth laminar flow, red blood cells travel at uniform velocity, generating a
 \end{itemize}
 
 \subsubsection{The Water-Hammer / Bidirectional Biphasic Waveform}
-Demonstrates rapid, tall systolic forward spikes followed by immediate retrograde flow during late systole and diastole. Characteristically seen in aortic regurgitation, severe distal peripheral vascular occlusion (interrogating pre-occlusion vessels), or brain death.
+Bidirectional flow can occur in several settings. Interpret the waveform with its vascular location and clinical context; a waveform alone does not establish a diagnosis.
 
 \subsection{Artifacts in Doppler Ultrasound: Physics and Troubleshooting}
 
@@ -489,7 +465,7 @@ Recognizing artifacts is essential to avoid misinterpreting physical phenomena a
 \addlinespace
 \textbf{Blooming Artifact} & Color signal extending outside anatomical vessel margins due to excessive color gain. & 1. Reduce color gain until color is contained strictly within the vascular lumen. \\
 \addlinespace
-\textbf{Twinkling Artifact} & Rapidly fluctuating, mosaic color pattern behind highly reflective, rough specular surfaces (nephrolithiasis, gallstones). & Diagnostic benefit: Confirms presence of renal or ureteral calculi without acoustic shadowing. \\
+\textbf{Twinkling artifact} & Rapidly fluctuating color behind some rough, highly reflective surfaces. & May support detection of a calculus, but is not specific and does not replace grayscale assessment or clinical correlation. \\
 \bottomrule
 \end{tabular}
 \caption{Physics, manifestations, and corrective techniques for major Doppler artifacts.}
@@ -504,13 +480,13 @@ Although diagnostic ultrasound does not use ionizing radiation, pulsed and color
 
 Ultrasound waves transfer energy to biological tissues through two primary mechanisms:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Thermal Mechanisms:} Acoustic attenuation in tissue occurs predominantly via absorption, converting acoustic energy into heat. Because spectral Doppler systems repeatedly transmit long pulse trains along a single stationary line of sight, the spatial-peak temporal-average intensity ($I_{\text{SPTA}}$) can reach $1000\text{--}1500\,\text{mW/cm}^2$, compared to $< 100\,\text{mW/cm}^2$ for routine B-mode imaging.
+    \item \textbf{Thermal mechanisms:} Absorption converts some acoustic energy into heat. Heating depends on mode, output, dwell time, tissue, and perfusion; spectral Doppler can have higher output than B-mode, so minimize exposure time when appropriate.
     \item \textbf{Nonthermal (Mechanical) Mechanisms:} Acoustic cavitation involves the expansion, contraction, and potential violent collapse of gas microbubbles in an acoustic pressure field, generating localized shock waves, microstreaming, and free radical generation.
 \end{enumerate}
 
 \subsection{Standardized Safety Indices: Thermal Index and Mechanical Index}
 
-Modern ultrasound platforms are required by international regulatory standards (FDA, AIUM, WFUMB) to display two real-time on-screen safety indices:
+Many diagnostic ultrasound systems display real-time Thermal Index (TI) and Mechanical Index (MI) estimates under applicable device standards. These are modeled indicators, not direct measurements of tissue temperature or bioeffects.
 
 \subsubsection{Thermal Index (TI)}
 The Thermal Index is the ratio of total acoustic power emitted by the transducer to the acoustic power required to raise tissue temperature by $1.0^\circ\text{C}$ under specified model assumptions:
@@ -520,21 +496,21 @@ The Thermal Index is the ratio of total acoustic power emitted by the transducer
 The index is categorized based upon the anatomical tissue model:
 \begin{itemize}[leftmargin=*]
     \item \textbf{TIS (Soft Tissue Thermal Index):} Used in homogeneous abdominal, vascular, and early pregnancy scanning.
-    \item \textbf{TIB (Bone Thermal Index):} Applied when bone lies in the focal zone (e.g., late second/third-trimester fetal head, adult musculoskeletal). Bone absorbs acoustic energy up to 10 times more efficiently than soft tissue.
+    \item \textbf{TIB (Bone Thermal Index):} Used when bone is near the focus, such as later pregnancy when fetal bone lies in the beam.
     \item \textbf{TIC (Cranial Bone Thermal Index):} Applied when bone lies adjacent to the transducer face (e.g., adult transcranial Doppler, pediatric neurosonography).
 \end{itemize}
 
 \subsubsection{Mechanical Index (MI)}
-The Mechanical Index predicts the likelihood of mechanical bio-effects and acoustic cavitation:
+The Mechanical Index is related to the potential for mechanical bioeffects; it does not directly predict whether cavitation will occur:
 \begin{equation}
     \text{MI} = \frac{P_{\text{neg}}}{\sqrt{f_0}}
 \end{equation}
-where $P_{\text{neg}}$ is the peak rarefactional pressure derated for tissue attenuation (in $\text{MPa}$) and $f_0$ is the carrier frequency (in $\text{MHz}$). Regulatory limits restrict maximum clinical diagnostic output to $\text{MI} \le 1.9$.
+where $P_{\text{neg}}$ is the peak rarefactional pressure (in $\text{MPa}$) and $f_0$ is the carrier frequency (in $\text{MHz}$). Device output limits vary by application and jurisdiction; a regulatory maximum is not a routine-use target.
 
 \begin{notebox}[Prudent Use in Early Fetal Sonography]
-The developing human embryo is exceptionally sensitive to thermal elevations. Hyperthermia ($> 1.5\text{--}2.0^\circ\text{C}$) during embryonic organogenesis can induce microcephaly, cardiac defects, and neural tube closure failure. 
+Because fetal effects depend on exposure, gestational stage, and other factors, use diagnostic ultrasound in pregnancy only when indicated and apply conservative output and dwell-time practices.
 \begin{itemize}[leftmargin=*]
-    \item \textbf{First-Trimester Guideline:} Spectral pulsed Doppler should \textbf{never be routinely used} to document embryonic cardiac activity in the first trimester. Clinicians must utilize M-mode or low-power B-mode imaging instead.
+    \item \textbf{First-trimester use:} Avoid routine spectral Doppler for documenting embryonic cardiac activity. Use M-mode or B-mode when appropriate; use Doppler only for a clinical indication, at low output and for the shortest needed duration.
     \item \textbf{The ALARA Principle:} All Doppler examinations must strictly adhere to the \textbf{ALARA} (\textit{As Low As Reasonably Achievable}) principle, minimizing acoustic power output and dwell time while maximizing receiver gain.
 \end{itemize}
 \end{notebox}
@@ -551,19 +527,19 @@ Selecting the optimal vascular imaging technique requires balancing diagnostic s
 \toprule
 \textbf{Parameter} & \textbf{Doppler Ultrasound} & \textbf{CT Angiography (CTA)} & \textbf{MR Angiography (MRA)} & \textbf{Catheter DSA} \\
 \midrule
-\textbf{Cost / Availability} & Inexpensive; ubiquitous & Moderate; widely available 24/7 & Expensive; restricted availability & Highly expensive; requires specialized surgical team \\
+\textbf{Cost / availability} & Varies by service and setting & Varies by service and setting & Varies by service and setting & Requires a specialized interventional imaging team \\
 \addlinespace
 \textbf{Hemodynamics} & Direct quantitative velocities, pulsatility, and resistance indices & Static luminal caliber and opacification & Flow velocity via phase-contrast MRA; perfusion maps & Real-time temporal transit and fluoroscopic wash-in \\
 \addlinespace
-\textbf{Ionizing Radiation} & None & High ($3\text{--}15\,\text{mSv}$) & None & Moderate to High ($5\text{--}20\,\text{mSv}$) \\
+\textbf{Ionizing radiation} & None & Dose varies by protocol and patient & None & Dose varies by procedure and patient \\
 \addlinespace
-\textbf{Nephrotoxicity} & Zero (no contrast required) & High (iodinated contrast-induced nephropathy) & Low to moderate (NSF risk with GBCAs in renal failure) & High (direct intra-arterial iodinated contrast load) \\
+\textbf{Contrast considerations} & Usually no contrast; ultrasound contrast has separate risks and indications & Iodinated contrast risks depend on patient factors and clinical context & Gadolinium agent and renal status require consideration; risk varies by agent & Iodinated contrast and procedural risks depend on the intervention \\
 \addlinespace
 \textbf{Physical Basis} & Acoustic Doppler frequency shift & X-ray attenuation via iodinated contrast & RF excitation and phase-contrast / gadolinium & Fluoroscopic X-ray with intra-arterial iodinated contrast \\
 \addlinespace
 \textbf{Portability / Access} & Bedside point-of-care; instantaneous evaluation & Fixed scanner; minutes acquisition time & Fixed scanner; $30\text{--}45$ minutes acquisition & Dedicated angiography suite; fluoroscopy time \\
 \addlinespace
-\textbf{Primary Limitations} & Operator-dependent; limited by bowel gas and bone; deep vessel attenuation & Blooming from heavy wall calcification; ionizing radiation & Motion artifacts; claustrophobia; metal implants & Invasive; arterial puncture complications; stroke risk ($0.5\%$) \\
+\textbf{Primary limitations} & Operator-dependent; limited by bowel gas, bone, and depth & Calcification artifacts and ionizing radiation & Motion, access, and device-specific compatibility & Invasive, with vascular and other procedure-related risks \\
 \addlinespace
 \textbf{Spatial Resolution} & Excellent axial resolution ($< 0.5\,\text{mm}$); poor deep penetration & High spatial resolution ($0.4\text{--}0.6\,\text{mm}$ isotropic) & Moderate ($0.8\text{--}1.2\,\text{mm}$) & Outstanding spatial resolution ($0.1\text{--}0.2\,\text{mm}$) \\
 \bottomrule
@@ -887,9 +863,11 @@ For establishing diagnostic ground truth, individual clinical guideline verifica
 \item Baker, D. W. (1970). Pulsed ultrasonic Doppler blood-flow sensing. \textit{IEEE Transactions on Sonics and Ultrasonics}, 17(3), 170--185.
 \item Kasai, C., Namekawa, K., Koyano, A., \& Omoto, R. (1985). Real-time two-dimensional blood flow imaging using an autocorrelation technique. \textit{IEEE Transactions on Sonics and Ultrasonics}, 32(3), 458--464.
 \item Grant, E. G., Benson, C. B., Moneta, G. L., Alexandrov, A. V., Baker, J. D., Bluth, E. I., ... \& Polak, J. F. (2003). Carotid artery stenosis: gray-scale and Doppler US diagnosis—Society of Radiologists in Ultrasound Consensus Conference. \textit{Radiology}, 226(2), 298--308.
+\item Intersocietal Accreditation Commission. (2023). \href{https://intersocietal.org/document/carotid-stenosis-interpretation-criteria/}{Updated recommendations for carotid stenosis interpretation criteria}.
 \item Pellerito, J. S., \& Polak, J. F. (2012). \textit{Introduction to Vascular Ultrasonography} (6th ed.). Saunders Elsevier.
 \item Rumack, C. M., \& Levine, D. (2017). \textit{Diagnostic Ultrasound} (5th ed.). Elsevier.
 \item American Institute of Ultrasound in Medicine (AIUM). (2016). Recommended practices for the safe use of diagnostic ultrasound. \textit{Journal of Ultrasound in Medicine}, 35(5), 1--28.
+\item Society for Maternal-Fetal Medicine. \href{https://publications.smfm.org/publications/289-society-for-maternal-fetal-medicine-consult-series-52/}{Consult Series #52: Diagnosis and management of fetal growth restriction}.
 \item North American Symptomatic Carotid Endarterectomy Trial Collaborators. (1991). Beneficial effect of carotid endarterectomy in symptomatic patients with high-grade carotid stenosis. \textit{New England Journal of Medicine}, 325(7), 445--453.
 \item Alexandrov, A. V. (2004). \textit{Cerebrovascular Ultrasound in Stroke Prevention and Treatment}. Blackwell Publishing.
 \item Bascom, P. A. J., \& Cobbold, R. S. C. (1996). Origin of the Doppler ultrasound spectrum from blood. \textit{IEEE Transactions on Biomedical Engineering}, 43(6), 562--571.

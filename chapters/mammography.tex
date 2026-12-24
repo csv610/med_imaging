@@ -12,7 +12,7 @@ Digital mammography depicts masses, calcifications, and changes in the arrangeme
 
 \section{Introduction and Foundational Soft-Tissue X-Ray Physics}
 
-Radiographic interrogation of the breast presents a formidable physical challenge in diagnostic radiology. Unlike chest or skeletal radiography—where pronounced subject contrast exists between air, bone, and soft tissue—the female breast consists entirely of soft tissues with nearly identical physical densities and effective atomic numbers ($Z_{\text{eff}}$). Mammography overcomes this intrinsic physical limitation through specialized X-ray tube engineering, low-energy photon spectra, mechanical tissue compression, and ultra-high-resolution flat-panel digital detectors.
+Breast imaging must distinguish lesions from overlapping adipose and fibroglandular tissue, whose X-ray attenuation can be similar. Dedicated low-energy X-ray techniques, positioning, compression, and digital detectors improve image quality, but do not eliminate masking or false-negative examinations.
 
 \subsection{Historical Milestones in Breast Imaging}
 
@@ -22,7 +22,7 @@ Radiographic interrogation of the breast presents a formidable physical challeng
     \item \textbf{1960 (Robert Egan's Reproducible Technique):} Robert Egan at the MD Anderson Cancer Center developed a standardized, low-voltage, high-milliampere-second industrial film technique, establishing the clinical efficacy of screening asymptomatic women.
     \item \textbf{1966 (The First Dedicated Mammography System):} Charles Gros and the Compagnie Générale de Radiologie (CGR) engineered the ``Senographe,'' the first commercial X-ray system engineered exclusively for breast imaging, featuring a specialized molybdenum target and a $0.03\,\text{mm}$ molybdenum filter.
     \item \textbf{2000 (Full-Field Digital Mammography - FFDM):} The US Food and Drug Administration (FDA) approved the first commercial digital mammography unit (GE Senographe 2000D), replacing analog film-screen emulsions with digital flat-panel detectors, separating image acquisition, processing, and display.
-    \item \textbf{2011 (Digital Breast Tomosynthesis - DBT):} The introduction of quasi-three-dimensional tomosynthesis revolutionized breast imaging by acquiring multiple low-dose angular projections, reconstructing $1\,\text{mm}$ tomographic slices that mitigate anatomical tissue superimposition.
+    \item \textbf{2010s (Digital Breast Tomosynthesis - DBT):} DBT became available for clinical breast imaging. It acquires projections over a limited angular range and reconstructs sections that can reduce the effect of overlapping tissue; protocols and reconstruction thickness vary by system.
 \end{itemize}
 
 \subsection{Physics of Soft-Tissue Radiography: Photoelectric Dominance}
@@ -39,26 +39,26 @@ The female breast is composed of varying proportions of adipose tissue, fibrogla
 \toprule
 \textbf{Tissue / Structure} & \textbf{Effective Atomic Number ($Z_{\text{eff}}$)} & \textbf{Mass Density ($\text{g/cm}^3$)} & \textbf{Primary Attenuation Mechanism} \\
 \midrule
-\textbf{Adipose Tissue (Fat)} & $6.3\text{--}6.5$ & $0.92\text{--}0.93$ & Low attenuation; natural contrast \\
-\textbf{Fibroglandular Tissue} & $7.4\text{--}7.5$ & $1.04\text{--}1.05$ & Intermediate attenuation \\
-\textbf{Invasive Carcinoma} & $7.5\text{--}7.6$ & $1.06\text{--}1.08$ & Attenuation nearly identical to fibroglandular \\
-\textbf{Microcalcifications ($\text{Ca}_{10}(\text{PO}_4)_6(\text{OH})_2$)} & $14.0\text{--}14.5$ & $3.0\text{--}3.15$ & Extreme photoelectric absorption \\
+\textbf{Adipose tissue} & Lower than fibroglandular tissue & Lower than fibroglandular tissue & Usually appears relatively radiolucent \\
+\textbf{Fibroglandular tissue} & Similar to many lesions & Higher than adipose tissue & Appears relatively radiopaque \\
+\textbf{Many soft-tissue lesions} & Often similar to fibroglandular tissue & Variable & May be obscured by tissue overlap \\
+\textbf{Calcifications} & Higher than soft tissue & Variable by composition and size & Can be conspicuous; morphology and distribution matter \\
 \bottomrule
 \end{tabular}
 \caption{Physical properties and effective atomic numbers of breast tissues and pathology.}
 \label{tab:mammo_breast_physics}
 \end{figure}
 
-The physical density difference between benign fibroglandular stroma and invasive ductal carcinoma is less than $3\%$, and their effective atomic numbers differ by less than $1.5\%$. A conventional higher-energy skeletal radiograph is not optimized for breast imaging: the similar attenuation of many lesions and fibroglandular tissue, combined with tissue overlap, can make lesions difficult to detect. Mammography uses a lower-energy spectrum and dedicated positioning and compression to improve soft-tissue contrast, but lesions can still be occult.
+Many breast lesions and fibroglandular tissue have similar X-ray attenuation, and tissue overlap can obscure lesions. A conventional skeletal radiograph is not optimized for breast imaging. Mammography uses dedicated positioning, compression, and exposure techniques to improve contrast, but findings can remain occult.
 
 \subsubsection{The Photoelectric Effect Mathematical Formulation}
-The linear attenuation coefficient due to the photoelectric interaction ($\tau$) is strongly dependent on the atomic number of the absorber ($Z$) and the incident X-ray photon energy ($E$):
+The photoelectric contribution to attenuation increases strongly with absorber atomic number and decreases with photon energy; simplified power laws are approximations and vary around absorption edges:
 \begin{equation}
     \tau \propto \rho \cdot \frac{Z^3}{E^3}
 \end{equation}
-where $\rho$ is mass density. In contrast, Compton scattering ($\sigma$) depends primarily on electron density and exhibits minimal energy dependence in the diagnostic range:
+where $\rho$ is mass density. Compton scattering depends primarily on electron density and photon energy; it is not completely energy-independent across the diagnostic range:
 \begin{equation}
-    \sigma \propto \rho \cdot \frac{1}{E}
+    \sigma \propto \text{electron density and photon energy}
 \end{equation}
 
 \begin{notebox}[The Energy Optimization Window]
@@ -68,15 +68,14 @@ To maximize subject contrast ($C_s$) between fibroglandular tissue and carcinoma
 \end{equation}
 the imaging system must operate in the narrow photon energy window where photoelectric absorption dominates over Compton scatter. 
 \begin{itemize}[leftmargin=*]
-    \item If photon energy is too high ($> 25\text{--}30\,\text{keV}$), Compton scattering predominates, creating forward-scattered background noise and destroying tissue contrast.
-    \item If photon energy is too low ($< 15\,\text{keV}$), all photons are absorbed within the superficial breast tissue, delivering excessive radiation dose without penetrating to the detector.
-    \item \textbf{The Optimal Energy Band:} A quasi-monochromatic spectrum confined to \textbf{$17\text{ to }24\,\text{keV}$} maximizes contrast-to-noise ratio (CNR) per unit absorbed glandular dose.
+    \item The spectrum is selected to balance tissue contrast, detector signal, penetration, and glandular dose.
+    \item There is no single photon-energy band that optimizes every breast, view, or detector; tube voltage and target/filter selection are adapted to thickness, composition, and equipment.
 \end{itemize}
 \end{notebox}
 
 \subsection{X-Ray Tube Target and Filter Combinations}
 
-Achieving a photon energy spectrum concentrated within $17\text{--}24\,\text{keV}$ requires specialized anode target metals and matching filtration materials that exploit the $K$-edge absorption phenomenon.
+Mammography systems use target and filter combinations selected to produce spectra appropriate for breast imaging. Available materials and protocols vary by system; the examples below are representative rather than universal settings.
 
 \subsubsection{Molybdenum (Mo) Target and Filter}
 Molybdenum ($Z = 42$) has $K$-shell binding energy of $20.0\,\text{keV}$. When bombarded by energetic electrons ($26\text{--}30\,\text{kVp}$), molybdenum generates characteristic X-rays:
@@ -90,7 +89,7 @@ A matching $0.03\,\text{mm}$ ($30\,\mu\text{m}$) pure molybdenum filter is place
     \item Low-energy bremsstrahlung photons ($< 15\,\text{keV}$) are filtered out by photoelectric absorption.
     \item The characteristic $17.5\,\text{keV}$ and $19.6\,\text{keV}$ photons pass through the filter with minimal attenuation.
 \end{enumerate}
-This yields a sharply peaked spectrum ideal for imaging thin to average-thickness ($< 4\text{--}5\,\text{cm}$), predominantly fatty breasts.
+This combination can be useful for thinner breasts on systems that offer it. Automatic exposure control and protocol selection determine the technique for an individual examination.
 
 \subsubsection{Rhodium (Rh) Target and Filter}
 Rhodium ($Z = 45$) possesses a higher $K$-edge at $23.2\,\text{keV}$, producing characteristic emission lines at:
@@ -98,10 +97,10 @@ Rhodium ($Z = 45$) possesses a higher $K$-edge at $23.2\,\text{keV}$, producing 
     \item $K_{\alpha}$: $20.2\,\text{keV}$
     \item $K_{\beta}$: $22.7\,\text{keV}$
 \end{itemize}
-When paired with a $0.025\,\text{mm}$ ($25\,\mu\text{m}$) rhodium filter, the transmitted spectrum has an average energy approximately $2\text{--}3\,\text{keV}$ higher than Mo/Mo, providing superior beam penetration for dense, fibrous, or thick ($> 5\text{--}6\,\text{cm}$) breasts while maintaining acceptable exposure times.
+Rhodium combinations can provide a more penetrating spectrum than molybdenum combinations. Their use depends on system design, breast thickness, and exposure-control settings.
 
 \subsubsection{Tungsten (W) Targets in Digital Mammography and DBT}
-In modern digital mammography and tomosynthesis systems, tungsten ($Z = 74$) targets are paired with rhodium (Rh), silver (Ag), or aluminum (Al) filters. Because digital detectors possess a wide linear dynamic range and post-processing software can adjust contrast, tungsten targets provide high bremsstrahlung output efficiency at $28\text{--}35\,\text{kVp}$, substantially reducing tube heating and exposure durations during rapid tomosynthesis sweeps.
+Many modern digital systems use tungsten targets with filters such as rhodium, silver, or aluminum. The spectrum and technique are selected by the system for the examination; digital processing does not recover information lost to inadequate exposure or motion.
 
 \begin{figure}[htbp]
 \centering
@@ -110,16 +109,16 @@ In modern digital mammography and tomosynthesis systems, tungsten ($Z = 74$) tar
 \toprule
 \textbf{Target / Filter} & \textbf{kVp Range} & \textbf{Mean Energy} & \textbf{Optimal Clinical Indication} \\
 \midrule
-\textbf{Mo / Mo ($30\,\mu\text{m}$)} & $24\text{--}28$ & $17.5\,\text{keV}$ & Thin to average compressed breasts ($< 4.5\,\text{cm}$); fatty parenchyma. \\
+\textbf{Mo / Mo} & System-dependent & Characteristic emission near $17.5\,\text{keV}$ & Available on some systems; technique is selected for the patient and detector. \\
 \addlinespace
-\textbf{Mo / Rh ($25\,\mu\text{m}$)} & $28\text{--}32$ & $19.0\,\text{keV}$ & Intermediate compressed breast thickness ($4.5\text{--}6.0\,\text{cm}$); mixed density. \\
+\textbf{Mo / Rh} & System-dependent & More penetrating than Mo / Mo & Available on some systems; use depends on breast and equipment. \\
 \addlinespace
-\textbf{Rh / Rh ($25\,\mu\text{m}$)} & $29\text{--}34$ & $21.0\,\text{keV}$ & Dense fibroglandular parenchyma; thick breasts ($> 6.0\,\text{cm}$). \\
+\textbf{Rh / Rh} & System-dependent & More penetrating than Mo / Mo & Available on some systems; use depends on breast and equipment. \\
 \addlinespace
-\textbf{W / Rh or W / Ag} & $28\text{--}35$ & $20.0\text{--}23.0\,\text{keV}$ & Modern FFDM and DBT; optimizes dose efficiency across diverse breast densities. \\
+\textbf{W / Rh, W / Ag, or other filters} & System-dependent & Depends on the filter and technique & Common in digital systems; automatic exposure control selects technique based on the examination. \\
 \bottomrule
 \end{tabular}
-\caption{Operational characteristics and clinical deployment of mammographic target/filter combinations.}
+\caption{Illustrative target/filter combinations. Available options and techniques vary by mammography system and patient.}
 \label{tab:mammo_target_filter}
 \end{figure}
 
@@ -153,7 +152,7 @@ Rigid, standardized mechanical breast compression is fundamental to mammographic
 
 \subsection{Biomechanics and Diagnostic Benefits of Breast Compression}
 
-Mechanical compression is applied using a motorized, radiolucent Lexan paddle parallel to the detector bucky surface, typically delivering a standardized force of $111\text{ to }200\,\text{Newtons}$ ($25\text{ to }45\,\text{pounds-force}$).
+Compression is applied with a motorized radiolucent paddle. The force and pressure are controlled by the system and adjusted to obtain adequate, tolerable compression; a single force range does not apply to every patient or machine.
 
 \begin{figure}[htbp]
 \centering
@@ -172,7 +171,7 @@ Mechanical compression is applied using a motorized, radiolucent Lexan paddle pa
 \addlinespace
 \textbf{Substantial Radiation Dose Reduction} & Reducing compressed breast thickness generally decreases attenuation and scatter and may reduce the exposure needed for an adequate image; the dose change depends on breast composition, equipment, and exposure-control settings. \\
 \addlinespace
-\textbf{Uniform Optical Exposure} & Equalizes breast thickness from the retromammary space to the anterior subareolar region, preventing overexposure of the anterior margin and underexposure of the chest wall. \\
+\textbf{More even exposure} & Reduces thickness variation across the breast, helping the system obtain a diagnostic image across the field. Positioning and anatomy still affect tissue inclusion and exposure. \\
 \bottomrule
 \end{tabular}
 \caption{Mechanisms of image quality enhancement resulting from mechanical breast compression.}
@@ -182,9 +181,9 @@ Mechanical compression is applied using a motorized, radiolucent Lexan paddle pa
 \subsection{Anti-Scatter Grids and the Air-Gap Technique}
 
 \subsubsection{Moving Anti-Scatter Grids}
-In standard contact views, Compton scatter accounts for $40\text{--}70\%$ of the total radiation reaching the detector if unmitigated. Mammography units employ specialized moving anti-scatter grids:
+Scattered radiation can reduce image contrast, particularly in thicker breasts. Many mammography systems use an anti-scatter grid for contact views:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Grid Architecture:} Linear or High-Transmission Cellular (HTC) grids with carbon-fiber interspaces and ultra-thin lead septa. Grid ratios are low ($4:1$ to $5:1$) to avoid excessive patient dose penalties (Bucky factor $\approx 2.0\text{--}2.5$).
+    \item Grid construction, ratio, and dose effect depend on the detector and equipment design.
     \item The grid oscillates continuously during X-ray exposure, blurring out lead septum shadow lines.
 \end{itemize}
 
@@ -218,7 +217,7 @@ Indirect-conversion flat-panel detectors utilize a columnar-structured thallium-
 
 \subsection{Digital Breast Tomosynthesis (DBT / 3D Mammography)}
 
-The primary limitation of standard 2D digital mammography is \textbf{anatomical tissue summation}—where normal overlapping fibroglandular densities can either obscure a true underlying malignancy (false-negative) or simulate a non-existent tumor mass (false-positive / unnecessary recall).
+An important limitation of 2D mammography is \textbf{tissue overlap}: superimposed fibroglandular tissue can obscure a lesion or simulate an abnormality.
 
 \begin{figure}[htbp]
 \centering
@@ -231,11 +230,11 @@ The primary limitation of standard 2D digital mammography is \textbf{anatomical 
 \addlinespace
 \textbf{In-Plane vs. Out-of-Plane} & Provides high in-plane spatial resolution ($50\text{--}100\,\mu\text{m}$); limited angular sampling creates out-of-plane artifacts that are minimized using iterative regularization algorithms. \\
 \addlinespace
-\textbf{Low-Dose Projection Train} & Acquires $11\text{ to }25$ discrete ultra-low-dose projection images at $1^\circ\text{--}3^\circ$ intervals. The total cumulative radiation dose of the entire train is comparable to or slightly higher than a single 2D mammogram. \\
+\textbf{Projection train} & Acquires multiple low-dose projections over a limited angle. The number, angular range, and dose vary by system and protocol. \\
 \addlinespace
-\textbf{Synthetic 2D Views (C-View)} & Mathematical summation of tomosynthesis slices generates a synthesized 2D image, eliminating the need for a separate physical 2D exposure and reducing total radiation dose by $40\text{--}50\%$. \\
+\textbf{Synthetic 2D views} & Reconstructed from the DBT data and may avoid a separate 2D exposure. Dose savings depend on the system and protocol. \\
 \addlinespace
-\textbf{Volumetric Reconstruction} & Filtered Back-Projection (FBP) or Iterative Reconstruction (IR) algorithms reconstruct a three-dimensional dataset composed of multiple parallel $1.0\,\text{mm}$ thick slices. \\
+\textbf{Reconstruction} & Algorithms reconstruct sections from the projection data; slice thickness and reconstruction method vary by system. \\
 \bottomrule
 \end{tabular}
 \caption{System parameters and physical reconstruction characteristics of Digital Breast Tomosynthesis.}
@@ -257,8 +256,8 @@ Contrast-Enhanced Mammography combines conventional mammography with the physiol
 \begin{itemize}[leftmargin=*]
     \item \textbf{Dual-Energy Subtraction Physics:} Following intravenous administration of iodinated contrast under the facility protocol, paired low- and high-energy exposures are obtained. Agent, dose, and injection rate depend on the protocol and patient factors:
     \begin{enumerate}
-        \item \textit{Low-Energy Exposure ($26\text{--}32\,\text{kVp}$):} Emitted spectrum lies completely below the iodine $K$-edge ($33.2\,\text{keV}$). The resulting image is identical to a standard 2D digital mammogram, displaying structural parenchymal details and microcalcifications.
-        \item \textit{High-Energy Exposure ($45\text{--}49\,\text{kVp}$):} Emitted spectrum operates above the iodine $K$-edge ($33.2\,\text{keV}$). Copper filtration suppresses photons below $40\,\text{keV}$, maximizing photoelectric absorption by intravascular iodine atoms.
+        \item A low-energy image provides conventional mammographic structural information; technique depends on the system.
+        \item A higher-energy image is acquired with the protocol's filtration and exposure settings to support iodine-sensitive subtraction.
     \end{enumerate}
     \item \textbf{Recombination Display:} Weighted logarithmic subtraction of the low-energy image from the high-energy image subtracts background fibroglandular stroma, highlighting regions of iodinated contrast enhancement. CEM can be considered in selected diagnostic settings when MRI is unavailable or unsuitable. Comparative performance depends on the indication and population; it is not a universal substitute for MRI, and iodinated contrast risks must be considered.
 \end{itemize}
@@ -277,7 +276,7 @@ The CC view evaluates the medial and central breast parenchyma:
 
 \subsection{The Mediolateral Oblique (MLO) Projection}
 
-The MLO projection is the single most critical mammographic view, as it captures the maximum volume of breast tissue, including the upper outer quadrant, the axillary tail of Spence, and the deep pre-pectoral spaces.
+The MLO projection captures a large volume of breast tissue, including the upper outer breast and axillary tail. Together, CC and MLO views provide complementary coverage.
 
 \begin{itemize}[leftmargin=*]
     \item \textbf{Angulation Calibration:} The X-ray tube and detector bucky are angled parallel to the patient's pectoralis major muscle plane (typically $40^\circ\text{ to }50^\circ$ for average patients; $30^\circ\text{--}40^\circ$ for tall, asthenic patients; $50^\circ\text{--}60^\circ$ for short, stocky patients).
@@ -388,13 +387,13 @@ Microcalcifications are calcium hydroxyapatite or calcium oxalate crystals depos
 \addlinespace
 & Milk of calcium & Semilunar, crescentic layering in horizontal lateral views; smudgy round in CC view (cystic fibrocystic microcysts). \\
 \addlinespace
-& Coarse heterogeneous & Irregular, distinct, variable calcifications ($0.5\text{--}1.0\,\text{mm}$); intermediate suspicion ($15\text{--}20\%$). \\
+\textbf{Suspicious Morphology} & Coarse heterogeneous & Irregular, conspicuous particles of varying size; the finding is assessed with its distribution and prior studies. \\
 \midrule
-& Fine pleomorphic & Discrete calcifications with varying sizes, geometric angles, and shapes ($< 0.5\,\text{mm}$, ``crushed glass''; $30\text{--}40\%$ malignancy risk). \\
+& Fine pleomorphic & Small irregular calcifications varying in shape and size; suspicion depends on distribution and the full imaging context. \\
 \addlinespace
-& \textbf{Fine linear / branching} & Thin, irregular, linear, discontinuous calcifications ($< 0.5\,\text{mm}$) filling ductal lumina. \textbf{High positive predictive value ($> 70\text{--}80\%$) for high-grade comedo DCIS}. \\
+& \textbf{Fine linear / branching} & Thin, irregular, linear or branching calcifications that may follow a ductal distribution; suspicious findings commonly require biopsy. Imaging does not determine histology. \\
 \addlinespace
-\textbf{Suspicious Morphology} & Amorphous & Hazy, indistinct, tiny sand-like calcifications lacking distinct shapes ($20\%$ malignancy risk). \\
+\textbf{Suspicious Morphology} & Amorphous & Hazy, indistinct, tiny calcifications without a clearly defined shape; assessment depends on distribution and clinical context. \\
 \addlinespace
 \textbf{Typically Benign} & Skin / Dermal calcifications & Polygonal, lucent-centered calcifications within sebaceous glands of the skin dermis. \\
 \bottomrule
@@ -406,11 +405,11 @@ Microcalcifications are calcium hydroxyapatite or calcium oxalate crystals depos
 \subsubsection{Distributional Hierarchy of Microcalcifications}
 Distribution often carries greater diagnostic significance than individual particle morphology:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Diffuse / Scattered:} Widely distributed throughout the entire breast; virtually always benign.
+    \item \textbf{Diffuse / Scattered:} Widely distributed through the breast; often benign, but morphology, symmetry, and clinical context still matter.
     \item \textbf{Regional:} Spanning a large volume ($> 2\,\text{cm}$) of tissue not conforming to a single ductal system.
     \item \textbf{Grouped (Clustered):} Defined as $\ge 5$ calcifications occupying a compact tissue volume $< 1\text{--}2\,\text{cm}^3$.
     \item \textbf{Linear:} Arranged in a straight line, suggesting deposition within a single lactiferous duct.
-    \item \textbf{Segmental:} Conforming to a triangular, branching ductal arborization pointing toward the nipple. \textbf{Segmental distribution of fine pleomorphic or branching calcifications represents the most ominous calcification pattern in mammography}, indicating multifocal DCIS.
+    \item \textbf{Segmental:} Distributed through a ductal system toward the nipple. Suspicious morphology in this distribution raises concern for a ductal process but does not establish DCIS or multifocal disease.
 \end{itemize}
 
 \subsection{Architectural Distortion and Asymmetries}
@@ -451,6 +450,7 @@ In the United States, the Mammography Quality Standards Act (MQSA) enforces nati
     \item \textbf{Dose Constraint:} The Mean Glandular Dose ($D_g$) must not exceed \textbf{$3.0\,\text{mGy}$ ($0.3\,\text{rad}$)} per single view of a standardized $4.2\,\text{cm}$ thick compressed phantom ($50\%$ glandular, $50\%$ adipose).
     \item \textbf{Clinical dose:} Mean glandular dose varies with breast thickness and composition, views, equipment, and technique. Facility-specific dose data are more informative than a single typical value; published ranges are illustrative and are not patient-specific estimates.
     \item \textbf{Quality control:} Facilities must follow current MQSA requirements and the applicable manufacturer quality-control program or FDA-accepted alternative standard. Test schedules and phantom scoring criteria depend on the system and approved program; use current facility policy for operational decisions.
+    \item \textbf{Density reporting:} Current US MQSA regulations require mammography reports and patient summaries to use standardized density categories and include prescribed information about dense tissue. Dense tissue both reduces mammographic sensitivity and is associated with increased breast cancer risk; supplemental imaging decisions should be individualized.
 \end{itemize}
 
 \section{Artifacts, System Pitfalls, and Image Quality Optimization}
@@ -464,7 +464,7 @@ In the United States, the Mammography Quality Standards Act (MQSA) enforces nati
 \midrule
 \textbf{Detector Dead Pixels} & Sharp, linear white or dark streaks at fixed detector coordinates across consecutive patients. & Re-calibrate detector flat-field map; replace damaged detector module. \\
 \addlinespace
-\textbf{Deodorant / Powder Artifact} & Multiple tiny, high-density punctate densities simulating malignant microcalcifications in axilla or upper breast. & Pre-examination hygiene protocol: patients must avoid antiperspirants, talcum powders, and lotions on examination day. \\
+\textbf{Deodorant / Powder Artifact} & External powders or deodorant containing radiopaque particles can mimic calcifications, often near the axilla. & If possible, avoid powder or deodorant on the breast and axilla on the examination day; remove visible residue according to facility instructions. \\
 \addlinespace
 \textbf{Grid Cutoff / Lines} & Uniform horizontal or vertical lines across the image caused by grid motor failure or misalignment. & Calibrate moving grid oscillation drive; verify focal spot-to-grid alignment. \\
 \addlinespace
@@ -509,17 +509,17 @@ In the United States, the Mammography Quality Standards Act (MQSA) enforces nati
 \subsection{Population Screening Guidelines Consensus}
 
 \begin{itemize}[leftmargin=*]
-    \item \textbf{American College of Radiology (ACR) and Society of Breast Imaging (SBI):} Annual screening beginning at age 40 for average-risk women, continuing as long as the woman is in good health with a life expectancy $\ge 10$ years. High-risk women (lifetime risk $\ge 20\%$, $BRCA$ mutation carriers) begin annual screening mammography and supplemental contrast-enhanced breast MRI at age 30.
+    \item \textbf{American College of Radiology (ACR) and Society of Breast Imaging (SBI):} Recommend annual mammography beginning at age 40 for average-risk women. People at increased risk may need earlier or supplemental screening; timing and modality depend on the risk factor and current guideline.
     \item \textbf{United States Preventive Services Task Force (USPSTF, 2024 Update):} Biennial screening mammography for average-risk women aged 40 to 74 years.
 \end{itemize}
 
 \subsection{Artificial Intelligence and Deep Learning in Mammography}
 
-The application of deep convolutional neural networks (CNNs) has transformed mammographic interpretation from basic computer-aided detection (CAD) into robust diagnostic support:
+AI tools for mammography include detection, risk estimation, density assessment, and workflow support. Performance varies across tools and populations; they require appropriate validation and clinical oversight:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Normal Triage:} AI algorithms evaluate screening studies, identifying definitively normal examinations to streamline radiologist workflow.
-    \item \textbf{Automated Breast Density Classification:} Machine learning algorithms provide objective, reproducible volumetric breast density measurements, eliminating inter-radiologist subjectivity in assigning ACR density categories A through D.
-    \item \textbf{Microcalcification and Mass Detection:} Advanced deep learning models achieve areas under the receiver operating characteristic curve (AUC $> 0.90\text{--}0.95$), matching or exceeding subspecialized breast imaging radiologists in detecting subtle invasive lobular carcinomas and early DCIS.
+    \item Some systems prioritize examinations or mark candidate findings; they do not establish that an examination is normal.
+    \item Automated density tools can support assessment, but density categories remain subject to image quality and the applicable reporting standard.
+    \item Detection performance depends on the task, test set, population, and workflow. AUC values do not by themselves show that a system matches radiologists or improves patient outcomes.
 \end{enumerate}
 
 
@@ -683,8 +683,8 @@ The American College of Radiology Breast Imaging Reporting and Data System (BI-R
 \midrule
 \endhead
 0 & Incomplete. Additional imaging or prior mammograms for comparison are needed. & Not applicable \\
-1 & Negative & Essentially 0\% \\
-2 & Benign & Essentially 0\% \\
+1 & Negative & Category does not assign an individual probability \\
+2 & Benign & Category does not assign an individual probability \\
 3 & Probably benign after diagnostic evaluation. Short-interval imaging follow-up is usual. & $0 < p \leq 2\%$ \\
 4A & Low suspicion & $2\% < p \leq 10\%$ \\
 4B & Moderate suspicion & $10\% < p \leq 50\%$ \\

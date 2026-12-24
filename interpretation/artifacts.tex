@@ -21,7 +21,7 @@ Imaging artifacts are features that do not accurately represent the anatomy or p
 Beam hardening & Preferential absorption of lower-energy photons along paths through dense structures & Dark bands or streaks, often between dense structures such as the petrous bones & Use an appropriate higher-kVp or spectral protocol and validated beam-hardening correction; increasing mAs may help when photon starvation also contributes \\
 Metal streak & Metal-related beam hardening, photon starvation, scatter and edge effects & Bright and dark streaks radiating from the metal object & Consider scanner-specific metal-artifact reduction, higher kVp or spectral techniques; protocol adjustments depend on the scanner and clinical task \\
 Motion & Patient movement during acquisition & Blurring, step-like misalignment or duplicated edges & Use coaching, immobilization or a shorter acquisition where appropriate; repeat only when needed and clinically justified \\
-Partial volume & A voxel contains more than one tissue or structure & Averaged attenuation that obscures small structures or blurs boundaries & Use thinner acquired or reconstructed slices when appropriate; this may increase image noise \\
+Partial volume & A voxel contains more than one tissue or structure & Averaged attenuation that obscures small structures or blurs boundaries & Use thinner acquisition or reconstruction when the acquired data support it; this may increase image noise \\
 Truncation & Part of the patient lies outside the reconstruction field of view & Shading, streaks or distortion near the image periphery & Center the patient and select an adequate field of view; use extended-field reconstruction when available \\
 \bottomrule
 \end{tabular}
@@ -41,7 +41,7 @@ Dental fillings, sternotomy wires, surgical clips, and hip prostheses all cause 
 \toprule
 \textbf{Artifact} & \textbf{Cause} & \textbf{Appearance} & \textbf{Management} \\
 \midrule
-Chemical shift & Frequency difference between fat and water protons & Bright or dark band at fat--water interfaces (in-plane or slice-select direction) & Increase receiver bandwidth, use fat--water separation techniques \\
+Chemical shift & Frequency difference between fat and water protons & Type 1 misregistration along the frequency-encoding direction or through-slice displacement; opposed-phase imaging can also produce signal loss at fat--water boundaries & Increase receiver bandwidth to reduce in-plane frequency-encoding shift; through-slice shift depends on slice-select RF bandwidth. Fat suppression or water--fat separation methods may help, depending on the artifact \\
 Motion (ghosting) & Periodic motion (cardiac, respiratory, flowing blood) & Signal replicated in the phase-encoding direction & Use cardiac gating, respiratory triggering, navigator echoes, or motion-robust sequences \\
 Susceptibility & Local magnetic field inhomogeneity at tissue interfaces or near metal & Signal void, geometric distortion; exaggerated on gradient-echo and susceptibility-weighted sequences & Use spin-echo sequences, increase bandwidth, apply metal artefact reduction sequences (MARS) \\
 Truncation (Gibbs ringing) & Finite sampling of k-space at a sharp boundary & Parallel bright and dark lines near high-contrast interfaces (e.g.\ CSF--brain interface) & Acquire higher spatial resolution when appropriate or use k-space filtering/apodisation, recognizing that filtering can blur detail; zero-filling only interpolates the image \\
@@ -74,7 +74,7 @@ Reverberation & Sound bouncing repeatedly between two strong reflectors & Equall
 \end{table}
 
 \section{Recognition}
-An artifact often follows a predictable geometry, crosses tissue boundaries, or changes between sequences, planes, reconstructions, or repeat acquisitions. Compare raw or alternative images when available and correlate with anatomy and clinical findings.
+An artifact may follow a predictable geometry, cross tissue boundaries, or change between sequences, planes, reconstructions, or repeat acquisitions. Compare raw or alternative images when available and correlate with anatomy and clinical findings.
 
 \subsection{Checklist for Artifact Recognition}
 \begin{enumerate}
@@ -86,7 +86,7 @@ An artifact often follows a predictable geometry, crosses tissue boundaries, or 
 \end{enumerate}
 
 \section{Management}
-Report limitations that could affect diagnosis. Repeat or supplement imaging only when it is likely to change management and after considering dose, contrast, and patient burden. Never interpret an artifact as disease without checking its behavior and technical explanation.
+Report limitations that could affect diagnosis. Repeat or supplement imaging only when it is likely to change management and after considering dose, contrast, and patient burden. Before attributing a suspicious appearance to disease, assess whether an artifact or technical limitation could explain it. Artifacts and pathology can coexist, so review the full study and report any limitation that affects confidence.
 
 \begin{pearlbox}[Impression:]
 Artifacts are inherent to every imaging modality. Recognising the characteristic appearance and cause of each artifact prevents misdiagnosis. When in doubt, check whether the finding changes across sequences, planes, or repeat acquisitions before attributing clinical significance.

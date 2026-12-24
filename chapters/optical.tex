@@ -50,7 +50,7 @@ Optical imaging should be treated as a family of distinct modalities, rather tha
 \section{Optical Coherence Tomography: Technical Foundations}
 \subsection{Introduction and Foundational Optical Physics}
 
-Microscopic diagnostic examination of biological tissue has historically required physical biopsy, histological sectioning, chemical staining, and light microscopy. While providing cellular-level resolution, excisional biopsy damages tissue architecture, introduces fixation artifacts, and cannot be executed in delicate, non-regenerative structures such as the human neurosensory retina or coronary arterial wall. Optical Coherence Tomography (OCT) overcomes these barriers by enabling noninvasive, \textit{in vivo} optical biopsy—rendering high-resolution, cross-sectional tomographic images of tissue architecture in real time.
+Optical Coherence Tomography (OCT) provides noninvasive, in vivo cross-sectional images of tissue architecture. The phrase ``optical biopsy'' is sometimes used as a metaphor; OCT does not provide cellular histology and does not replace tissue sampling when pathology is needed.
 
 \subsection{Historical Evolution of Biomedical Low-Coherence Interferometry}
 
@@ -59,8 +59,8 @@ The biomedical conceptualization of low-coherence interferometry began in the la
 The subsequent evolution of OCT occurred across three distinct technological eras:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{First Generation: Time-Domain OCT (TD-OCT, 1990s):} Utilized a mechanically oscillating reference arm mirror to reconstruct axial depth profiles (A-scans) serially at acquisition speeds of $400\text{--}2000\,\text{A-scans/s}$.
-    \item \textbf{Second Generation: Spectral-Domain OCT (SD-OCT / FD-OCT, 2000s):} Replaced the moving reference mirror with a stationary reference arm, a broadband light source, and a high-speed spectrometer coupled to a linear CCD/CMOS line-scan camera. By exploiting the Fourier-domain relationship between the optical interference spectrum and spatial reflectivity, SD-OCT achieved a $20\text{--}30\,\text{dB}$ signal-to-noise ratio (SNR) gain and imaging speeds of $20,000\text{--}100,000\,\text{A-scans/s}$.
-    \item \textbf{Third Generation: Swept-Source OCT (SS-OCT, 2010s--Present):} Utilizes a narrow-linewidth laser whose emission wavelength is swept across a broad spectral bandwidth, paired with single or dual-balanced high-speed photodetectors. SS-OCT enables ultra-high acquisition rates ($100,000\text{--}1,000,000+\,\text{A-scans/s}$) with long center wavelengths ($1050\,\text{nm}$ or $1310\,\text{nm}$), providing deep penetration through pigmented and scattering tissues.
+    \item \textbf{Second Generation: Spectral-Domain OCT (SD-OCT / FD-OCT, 2000s):} Replaced the moving reference mirror with a stationary reference arm, a broadband light source, and a spectrometer. Fourier-domain detection enabled faster acquisition and often improved sensitivity over early time-domain systems; the size of the gain and scan rate vary by instrument and acquisition settings.
+    \item \textbf{Swept-Source OCT (SS-OCT):} Uses a wavelength-swept laser and photodetector. Many ophthalmic systems use longer center wavelengths than SD-OCT, which can improve visualization of deeper structures in some settings. Scan rates and penetration depend on the particular device and protocol.
 \end{enumerate}
 
 \subsection{The Pulse-Echo Optical Analogy and the Time-of-Flight Dilemma}
@@ -213,15 +213,7 @@ where $\gamma(z)$ is the spatial coherence function (point-spread function) of t
 \subsubsection{The Fourier Domain Signal-to-Noise Ratio (SNR) Advantage}
 In TD-OCT, a detector with bandwidth $B$ detects signal from only a single axial depth element $\Delta z$ at any given moment, discarding light scattered from all other depths. In SD-OCT, all depth elements are sampled continuously throughout the entire exposure duration across all $N$ spectrometer pixels.
 
-This fundamental physical difference provides the \textbf{Fourier Domain / Fellgett's Advantage}:
-\begin{equation}
-    \frac{\text{SNR}_{\text{SD-OCT}}}{\text{SNR}_{\text{TD-OCT}}} = \frac{N}{2}
-\end{equation}
-For a modern spectrometer with $N = 2048$ detector pixels, SD-OCT achieves a theoretical SNR gain of:
-\begin{equation}
-    10 \log_{10} \left( \frac{2048}{2} \right) \approx 30.1\,\text{dB}
-\end{equation}
-This $1000$-fold improvement in sensitivity can be traded directly for imaging speed, increasing A-scan rates from $400\,\text{Hz}$ to $> 100,000\,\text{Hz}$ without compromising image quality.
+Fourier-domain OCT acquires depth information from the detected interferogram without mechanically scanning the reference arm. It can improve sensitivity and acquisition speed compared with early time-domain systems, but the gain depends on detector noise, source, system design, and acquisition settings. Faster scans may involve trade-offs in signal quality and image averaging.
 
 \subsection{Swept-Source OCT (SS-OCT)}
 
@@ -237,13 +229,13 @@ Swept-Source OCT represents the contemporary frontier of high-speed ophthalmic a
 \addlinespace
 \textbf{Detection System} & Diffraction grating + High-speed linear CCD/CMOS array spectrometer & Dual-balanced high-speed InGaAs photoreceiver + high-bandwidth digitizer \\
 \addlinespace
-\textbf{Depth Penetration} & Limited choroidal visualization through dense media & Deep choroidal, scleral, and retrobulbar tissue visualization \\
+\textbf{Depth penetration} & Can visualize retina and choroid; quality depends on media and device & Longer wavelengths can improve visualization of deeper choroidal structures in some systems \\
 \addlinespace
 \textbf{Operating Wavelength} & $840\text{--}870\,\text{nm}$ (Retina); $1310\,\text{nm}$ (Cornea) & $1050\text{--}1060\,\text{nm}$ (Chorioretina); $1310\,\text{nm}$ (Intravascular / Skin) \\
 \addlinespace
-\textbf{Scan Acquisition Speed} & $20,000\text{--}85,000\,\text{A-scans/s}$ & $100,000\text{--}1,000,000+\,\text{A-scans/s}$ \\
+\textbf{Scan acquisition speed} & Device-dependent; SD-OCT systems commonly acquire tens of thousands of A-scans/s & Device-dependent; some SS-OCT systems acquire faster scans \\
 \addlinespace
-\textbf{Sensitivity Roll-off} & Pronounced (finite spectrometer pixel size causes cross-talk and phase blurring) & Minimal (narrow instantaneous laser linewidth preserves coherence over deep scan ranges) \\
+\textbf{Sensitivity roll-off} & Depends on spectrometer and system design & Depends on laser, receiver, and system design \\
 \bottomrule
 \end{tabular}
 \caption{System performance comparison between SD-OCT and SS-OCT.}
@@ -277,7 +269,7 @@ PS-OCT exploits the polarization state of light to assess tissue \textbf{birefri
 IV-OCT delivers microscopic intraluminal imaging of coronary and peripheral arteries during cardiac catheterization.
 \begin{itemize}[leftmargin=*]
     \item \textbf{Catheter Mechanics:} Employs a rapid-exchange $2.7\text{--}3.2\,\text{Fr}$ ($0.9\text{--}1.0\,\text{mm}$) fiber-optic catheter containing an internal rotating optical core spun by an external motor drive unit at up to $100\text{--}200\,\text{revolutions/s}$, while simultaneously pulling back longitudinally at $20\text{--}40\,\text{mm/s}$.
-    \item \textbf{Blood Clearance Flush:} Because circulating red blood cells strongly scatter near-infrared light ($1310\,\text{nm}$), IV-OCT requires a brief ($3\text{--}4\,\text{second}$) automated intra-coronary bolus flush of iso-osmolar radiographic contrast or dextran ($3\text{--}4\,\text{mL/s}$) to clear blood from the lumen during pullback acquisition.
+    \item \textbf{Blood clearance:} Coronary OCT requires temporary blood clearance to obtain interpretable images. The flushing agent, delivery method, and volume are selected for the catheter system and clinical protocol; they are not universal fixed values.
 \end{itemize}
 
 \section{What OCT Detects: Optical Tissue Properties and Morphometry}
@@ -465,7 +457,7 @@ A structured review can help clinicians assess retinal OCT scans systematically;
     \end{itemize}
     Focal EZ disruption is associated with visual function in several diseases, but prognosis depends on the cause, extent, duration, and other clinical findings.
     \item \textbf{Step 6: Subretinal Space and RPE Contour Assessment:} Examine the potential space between photoreceptor outer segments and the RPE. Detect subretinal fluid (SRF), subretinal hyper-reflective material (SHRM), and pigment epithelial detachments (drusenoid, serous, or fibrovascular PEDs).
-    \item \textbf{Step 7: Choroid and Scleral Junction Evaluation:} In enhanced-depth imaging (EDI-OCT) or SS-OCT scans, measure subfoveal choroidal thickness (normal: $250\text{--}350\,\mu\text{m}$). Identify choroidal thinning (high myopia, geographic atrophy) or pathological thickening ($> 400\,\mu\text{m}$, pachychoroid spectrum disease, central serous chorioretinopathy).
+    \item \textbf{Step 7: Choroid and scleral junction evaluation:} When visible, assess choroidal thickness and structure using the device's measurement method. Thickness varies with age, axial length, time of day, and disease; there is no single normal range or cutoff that diagnoses pachychoroid disease.
 \end{enumerate}
 
 \subsection{Common OCT Artifacts and Physical Troubleshooting}
@@ -788,7 +780,7 @@ Systematic fundus evaluation requires an understanding of physiological structur
 \addlinespace
 \textbf{Microaneurysms} & Tiny ($15\text{--}50\,\mu\text{m}$), discrete, round red punctate lesions with sharp margins. & Focal saccular outpocketings of capillary walls resulting from pericyte loss and endothelial basement membrane thinning in diabetes. \\
 \addlinespace
-\textbf{Neovascularization} & Fragile, disorganized, irregular vascular fronds/meshworks (NVD at disc, NVE elsewhere). & Proliferation of abnormal, leaky endothelial capillaries lacking mature pericytes, driven by ischemic upregulation of retinal VEGF. \\
+\textbf{Neovascularization} & Abnormal new vessels at or away from the disc (NVD or NVE). & Indicates proliferative disease in the appropriate setting; assess with examination and imaging and arrange ophthalmic management. \\
 \addlinespace
 \textbf{Preretinal Hemorrhage} & Large, demarcated, boat-shaped or D-shaped hemorrhage with flat horizontal fluid level. & Bleeding into the subhyaloid space between the posterior vitreous cortex and the internal limiting membrane (ILM); settles via gravity. \\
 \bottomrule
@@ -801,7 +793,7 @@ Systematic fundus evaluation requires an understanding of physiological structur
 
 \subsection{Diabetic Retinopathy (DR) Staging and Screening}
 
-Diabetic Retinopathy is the leading cause of preventable blindness in working-age populations worldwide. Fundus photography is the gold standard for global tele-ophthalmology screening, guided by the International Clinical Diabetic Retinopathy Disease Severity Scale.
+Diabetic retinopathy screening methods vary by program and population. Fundus photography is widely used in screening and tele-ophthalmology, but grading requires validated image quality and referral pathways; it does not replace a comprehensive eye examination in every patient.
 
 \begin{figure}[htbp]
 \centering
@@ -810,15 +802,15 @@ Diabetic Retinopathy is the leading cause of preventable blindness in working-ag
 \toprule
 \textbf{Disease Stage} & \textbf{Defining Funduscopic Criteria} & \textbf{Clinical Management \& Follow-up} \\
 \midrule
-\textbf{Mild Non-Proliferative (NPDR)} & Microaneurysms only; absence of other lesions. & Repeat fundus examination in 12 months. \\
+\textbf{Mild Non-Proliferative (NPDR)} & Microaneurysms only; absence of other lesions. & Follow-up interval depends on the clinical assessment and applicable screening or ophthalmology guidance. \\
 \addlinespace
-\textbf{Moderate NPDR} & More than microaneurysms, but less than severe NPDR (scattered hemorrhages, hard exudates, cotton-wool spots). & Follow-up every $6\text{--}12$ months; optimize glycemic and blood pressure control. \\
+\textbf{Moderate NPDR} & More than microaneurysms, but less than severe NPDR (scattered hemorrhages, hard exudates, cotton-wool spots). & Arrange follow-up based on severity, symptoms, systemic context, and current guidance; support glycemic and blood pressure management. \\
 \addlinespace
-\textbf{No Apparent DR} & Zero detectable microaneurysms or hemorrhages. & Annual routine screening fundus photography. \\
+\textbf{No Apparent DR} & No diabetic retinopathy lesions detected on an adequate examination. & Continue screening at the interval recommended by the applicable program and clinical guidance. \\
 \addlinespace
-\textbf{Proliferative DR (PDR)} & One or more: Neovascularization of the disc (NVD), neovascularization elsewhere (NVE), preretinal/vitreous hemorrhage. & Immediate intervention: Panretinal photocoagulation (PRP) and/or intravitreal anti-VEGF injections. \\
+\textbf{Proliferative DR (PDR)} & Retinal or optic-disc neovascularization, with or without preretinal or vitreous hemorrhage. & Prompt ophthalmology assessment; treatment may include panretinal photocoagulation and/or intravitreal anti-VEGF, according to clinical findings. \\
 \addlinespace
-\textbf{Severe NPDR (4-2-1 Rule)} & Any \textbf{one} of the following: \newline $\bullet$ Severe hemorrhages in all 4 quadrants \newline $\bullet$ Venous beading in $\ge 2$ quadrants \newline $\bullet$ Prominent IRMA in $\ge 1$ quadrant & High risk ($50\%$ in 1 year) of progression to proliferative DR; prompt ophthalmology evaluation every $2\text{--}4$ months. \\
+\textbf{Severe NPDR (4-2-1 rule)} & Any one of the following: severe intraretinal hemorrhages or microaneurysms in all four quadrants; venous beading in at least two quadrants; or prominent IRMA in at least one quadrant. & High risk of progression; follow-up urgency and interval depend on the examination, systemic context, and current ophthalmology guidance. \\
 \bottomrule
 \end{tabular}
 \caption{International Clinical Diabetic Retinopathy Disease Severity Classification.}
@@ -831,13 +823,13 @@ Glaucoma is characterized by progressive optic neuropathy involving selective lo
 
 \subsubsection{Quantitative Parameters on Optic Disc Photography}
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Cup-to-Disc (C/D) Ratio:} Ratio of the vertical diameter of the central physiological cup to the vertical diameter of the total optic disc margin. A normal C/D ratio is typically $0.2\text{--}0.4$. Ratios exceeding $0.6$, or an asymmetric difference $> 0.2$ between fellow eyes, strongly suggest glaucomatous cupping.
-    \item \textbf{The ISNT Rule:} In normal, healthy optic discs, the thickness of the neuroretinal rim adheres to a consistent anatomical hierarchy:
+    \item \textbf{Cup-to-disc ratio:} Interpret the vertical cup and disc dimensions with disc size, asymmetry, neuroretinal rim, retinal nerve fiber layer, intraocular pressure, and visual fields. A large cup or inter-eye difference alone does not diagnose glaucoma.
+    \item \textbf{The ISNT Rule:} A commonly taught pattern in healthy optic discs is a thicker inferior and superior rim than nasal and temporal rim:
     \begin{equation}
         \text{Inferior (I)} \ge \text{Superior (S)} \ge \text{Nasal (N)} \ge \text{Temporal (T)}
     \end{equation}
-    Glaucoma preferentially damages the \textbf{inferior and superior poles} of the optic disc, leading to early focal thinning or notching of the neuroretinal rim and violation of the ISNT rule.
-    \item \textbf{Drance Hemorrhages (Disc Margin Splinters):} Small, flame-shaped splinter hemorrhages crossing the optic disc boundary. Drance hemorrhages are a sensitive prognostic indicator of active, progressive glaucomatous damage, often preceding visual field loss.
+    This pattern is not universal, and its violation alone is not diagnostic. Glaucoma can cause focal rim thinning or notching, often at the superior or inferior poles.
+    \item \textbf{Drance hemorrhages (disc-margin splinter hemorrhages):} Small splinter-shaped hemorrhages at the disc margin can be associated with glaucoma and progression, but are not specific and require clinical correlation.
     \item \textbf{Secondary Signs:} Baring of circumlinear vessels, bayoneting of vessels (sharp double-bending as vessels dip over an excavated, undermined cup margin), and regional RNFL wedge defects.
 \end{enumerate}
 
@@ -950,9 +942,9 @@ Although fundus photography is noninvasive, delivering concentrated optical radi
 \subsection{Photobiological Hazard Mechanisms}
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Retinal Thermal Hazard:} Absorption of visible and near-infrared photons ($380\text{--}1400\,\text{nm}$) by melanin granules in the RPE and choroid. The absorbed energy converts into localized heat. If the focal temperature rises by $> 10\text{--}20^\circ\text{C}$, photocoagulative denaturation of cellular enzymes and structural proteins occurs within microseconds.
-    \item \textbf{Photochemical Blue-Light Hazard:} Absorption of high-energy, short-wavelength blue photons ($400\text{--}500\,\text{nm}$) by cellular chromophores, rhodopsin, and A2E lipofuscin. This triggers the generation of reactive oxygen species (ROS), lipid peroxidation of photoreceptor outer segment membranes, and apoptotic cell death without thermal elevation (the Noell / Ham effect).
-    \item \textbf{Aphakic and Pseudophakic Considerations:} The crystalline lens of the adult eye naturally filters out ultraviolet (UV-A) radiation ($315\text{--}400\,\text{nm}$). In aphakic patients (or those with non-UV-blocking intraocular lenses), the retina is exposed to ultraviolet radiation, markedly lowering the threshold for photochemical retinal damage.
+    \item \textbf{Retinal thermal hazard:} Absorption of optical radiation can heat ocular tissue. Risk depends on wavelength, retinal irradiance, exposure duration and repetition, beam geometry, and ocular media; no single temperature rise or exposure duration applies to every instrument.
+    \item \textbf{Photochemical hazard:} Some wavelengths and exposure patterns can cause photochemical injury. Hazard assessment uses wavelength-weighted exposure limits and device-specific testing; a general mechanism description does not establish risk from a particular clinical examination.
+    \item \textbf{Lens status and ocular media:} Aphakia, intraocular lenses, and other ocular-media changes can alter retinal light transmission. Their significance depends on the instrument spectrum and exposure, so follow device-specific safety instructions rather than assuming a universal risk increase.
 \end{enumerate}
 
 \begin{notebox}[International Optical Safety Standards (ISO 15004-2)]

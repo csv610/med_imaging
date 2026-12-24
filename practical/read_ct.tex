@@ -2,7 +2,7 @@
 
 \label{ch:read_ct}
 
-Computed Tomography (CT) provides detailed cross-sectional imaging in multiple planes (axial, sagittal, coronal). While interpreting a CT scan can be daunting due to the volume of slices, applying a systematic approach and understanding the physical principles of tissue attenuation allows clinicians to identify major pathologies quickly and accurately.
+Computed tomography (CT) provides cross-sectional images that can be reconstructed in multiple planes. Interpretation requires the correct clinical question, protocol, windowing, and review of the complete study; a checklist supports but does not replace expertise or clinical context.
 
 
 \section*{1. CT Principles: Attenuation and Hounsfield Units (HU)}
@@ -13,25 +13,25 @@ CT images are constructed based on how much X-ray beam is absorbed (attenuated) 
 \toprule
 \textbf{Tissue/Substance} & \textbf{HU Range} & \textbf{Appearance on Standard Window} \\
 \midrule
-Acute Blood & $+55$ to $+80$ & Bright white (hyperdense) \\
+Acute Blood & Variable; often hyperattenuating & Often bright on noncontrast CT \\
 Air & $-1000$ & Black (lowest density) \\
-Bone / Calcification & $+700$ to $+3000$ & Bright white (highest density) \\
-Cerebrospinal Fluid (CSF) & $0$ to $+15$ & Grey \\
-Contrast Agent & $+100$ to $+300$ & Bright white \\
-Fat & $-120$ to $-90$ & Dark grey \\
-Soft Tissue / Muscle & $+30$ to $+60$ & Grey \\
+Bone / Calcification & Broadly variable, often strongly positive & Bright on soft-tissue windows \\
+Cerebrospinal Fluid (CSF) & Near water attenuation & Low attenuation \\
+Iodinated contrast & Variable with concentration, timing, and protocol & May be hyperattenuating \\
+Fat & Commonly around $-100$ & Dark \\
+Soft Tissue / Muscle & Variable, often modestly positive & Grey \\
 Water & $0$ & Grey \\
 \bottomrule
 \end{longtable}
 \end{center}
 
 \subsection*{The Importance of Windowing}
-The human eye can only distinguish about 30 shades of grey, whereas a CT scan captures thousands of HU. To optimize contrast, the computer groups HU ranges into "windows" defined by a \textbf{Window Width (WW)} (the range of HU shown) and a \textbf{Window Level (WL)} (the center of the HU range):
+Window width (WW) determines the displayed attenuation range and window level (WL) its center. Settings vary by workstation, protocol, and question; the values below are examples, not requirements:
 \begin{itemize}
-    \item \textbf{Brain Window} (WW 80, WL 40): Narrow range to maximize contrast between grey and white matter and highlight acute hemorrhage.
-    \item \textbf{Bone Window} (WW 2500, WL 600): Wide range to visualize cortical bone detail and fractures.
-    \item \textbf{Lung Window} (WW 1500, WL -600): Extremely wide range to view air-filled lung parenchyma and bronchi.
-    \item \textbf{Mediastinal / Soft Tissue Window} (WW 350, WL 40): Optimizes soft tissue visualization in the chest and abdomen.
+    \item \textbf{Brain window}: Often narrow to assess parenchyma and acute hemorrhage.
+    \item \textbf{Bone window}: Wide to assess cortical and trabecular detail.
+    \item \textbf{Lung window}: Wide and centered at low attenuation to assess lung parenchyma.
+    \item \textbf{Soft-tissue window}: Used for mediastinum and abdominal organs; adjust as needed.
 \end{itemize}
 
 
@@ -39,11 +39,11 @@ The human eye can only distinguish about 30 shades of grey, whereas a CT scan ca
 When interpreting a non-contrast head CT (NCCT), use this systematic mnemonic:
 
 \subsection*{B --- Blood}
-Look for acute hemorrhage, which appears bright white (hyperdense, +50 to +80 HU). Determine its location:
+Look for blood, which is often hyperattenuating on noncontrast CT but can be subtle with anemia, small volume, timing, or artifact. Determine its compartment and extent:
 \begin{itemize}
     \item \textbf{Epidural Hemorrhage (EDH)}: Lenticular (biconvex/lemon-shaped) shape. Does not cross cranial sutures. Typically caused by middle meningeal artery rupture.
     \item \textbf{Subdural Hemorrhage (SDH)}: Crescent (banana-shaped) shape. Can cross sutures but does not cross dural attachments. Often caused by bridging vein rupture.
-    \item \textbf{Subarachnoid Hemorrhage (SAH)}: Blood in the cisterns, sulci, and fissures. Often referred to as a "white star" in the suprasellar cistern. Usually caused by ruptured aneurysm.
+    \item \textbf{Subarachnoid Hemorrhage (SAH)}: Blood in cisterns, sulci, or fissures; spontaneous and traumatic causes differ, and vascular imaging may be required.
     \item \textbf{Intraparenchymal Hemorrhage (IPH)}: Blood within the brain tissue itself (e.g., basal ganglia hemorrhage due to chronic hypertension).
 \end{itemize}
 
@@ -54,7 +54,7 @@ Inspect the fluid-filled subarachnoid spaces (cisterns) around the brainstem (su
 Compare the hemispheres side-to-side:
 \begin{itemize}
     \item \textbf{Grey-White Differentiation}: Acute ischemic stroke causes cytotoxic edema, leading to loss of grey-white differentiation (e.g., "loss of the insular ribbon sign" or obscuration of the lentiform nucleus).
-    \item \textbf{Midline Shift}: Draw a line from the anterior crista galli to the posterior internal occipital protuberance. Measure any lateral displacement of midline structures (like the septum pellucidum). Shift > 5 mm is a critical threshold.
+    \item \textbf{Midline Shift}: Describe displacement at a stated landmark, commonly the septum pellucidum. There is no single threshold that defines criticality or determines intervention; interpret with cisterns, ventricles, cause, and clinical status.
     \item \textbf{Sulci}: Effacement (flattening) of sulci indicates diffuse cerebral edema or localized mass effect.
 \end{itemize}
 
@@ -73,7 +73,7 @@ Switch to a bone window. Check for skull fractures (linear, depressed, or basila
 Examine the chest CT systematically in three planes using the soft tissue and lung windows:
 
 \begin{itemize}
-    \item \textbf{Mediastinum and Heart}: Evaluate the heart size, pericardium (for fluid), and mediastinal lymph nodes (abnormal if short-axis diameter > 10 mm). Trace the aorta (normal thoracic aorta < 4 cm; check for dissection flaps).
+    \item \textbf{Mediastinum and Heart}: Assess cardiac/pericardial structures and nodes by station, size, morphology, and context. A 10-mm short-axis threshold is a common reference for some mediastinal nodes, not a universal definition of abnormality. Measure aortic segments perpendicular to their centerline and use segment-, age-, and body-size appropriate criteria; no single diameter defines all thoracic aortas as normal.
     \item \textbf{Pulmonary Vasculature}: On a contrast-enhanced CT Pulmonary Angiogram (CTPA), trace the main, lobar, and segmental pulmonary arteries. A dark filling defect surrounded by bright contrast indicates a \textbf{pulmonary embolism (PE)}.
     \item \textbf{Lung Parenchyma (Lung Window)}: Look for consolidation, ground-glass opacities (partial alveolar filling), nodules, cavities, or emphysematous destruction.
     \item \textbf{Pleural Space}: Look for pneumothorax (anteriorly in supine patients) and pleural effusions (posteriorly).
@@ -86,15 +86,15 @@ Use a systematic trace through the abdomen:
 \begin{itemize}
     \item \textbf{Solid Organs}:
     \begin{itemize}
-        \item \textbf{Liver}: Check for homogeneous attenuation (fatty liver shows decreased attenuation, < 40 HU or less than spleen). Look for focal lesions (cysts, hemangiomas, metastases).
-        \item \textbf{Gallbladder}: Look for wall thickening (> 3 mm), gallstones (calcified), or pericholecystic fluid.
+        \item \textbf{Liver}: Assess morphology, enhancement, and focal lesions in the context of phase. Low attenuation relative to spleen on unenhanced CT can support steatosis; fixed HU cutoffs are unreliable on contrast-enhanced images.
+        \item \textbf{Gallbladder}: Assess distension, wall, stones (many are not calcified and are occult on CT), surrounding inflammation, and bile ducts. Wall thickness depends on distension and clinical context.
         \item \textbf{Pancreas}: Check for swelling or fat stranding (acute pancreatitis) or mass lesions.
-        \item \textbf{Spleen}: Normal size is < 12 cm. Look for lacerations or subcapsular hematomas in trauma.
+        \item \textbf{Spleen}: Assess size in context of body habitus and plane; no single length cutoff defines splenomegaly for every patient. In trauma, describe injury pattern and associated bleeding.
         \item \textbf{Kidneys \& Adrenals}: Check for hydronephrosis, renal calculi (highly hyperdense on NCCT), or renal masses.
     \end{itemize}
     \item \textbf{Gastrointestinal Tract}: Trace from stomach to rectum. Look for bowel obstruction (dilated loops with air-fluid levels), bowel wall thickening, fat stranding (e.g., right lower quadrant stranding indicating appendicitis, or left lower quadrant stranding indicating diverticulitis).
     \item \textbf{Peritoneum and Space}: Search for free fluid (ascites or hemoperitoneum) in the hepato-renal recess (Morison's pouch) or pelvis. Search for free air (pneumoperitoneum) which pools anteriorly under the abdominal wall.
-    \item \textbf{Aorta and Retroperitoneum}: Verify abdominal aortic diameter (< 3 cm is normal; > 3 cm represents an aneurysm).
+    \item \textbf{Aorta and Retroperitoneum}: Measure abdominal aortic diameter using the stated convention; an abdominal aortic aneurysm is generally defined at 3.0 cm or greater, with method and context documented.
 \end{itemize}
 
 
@@ -112,12 +112,12 @@ Use a systematic trace through the abdomen:
 \end{testbox}
 \begin{refbox}[Findings:]
 \textbf{Solid Organs}: The liver, spleen, pancreas, gallbladder, and adrenal glands are normal in size and attenuation. No gallstones or biliary ductal dilatation. The kidneys enhance symmetrically; no hydronephrosis or perinephric fluid.\\
-\textbf{Gastrointestinal Tract}: The stomach, duodenum, and small bowel loop sizes are within normal limits. In the right lower quadrant, the appendix is dilated, measuring 9 mm in outer diameter. There is circumferential thickening and enhancement of the appendiceal wall (target sign), accompanied by moderate surrounding fat stranding and a small fluid collection. A calcified appendicolith is noted at the base of the appendix. The colon is otherwise normal in appearance.\\
+\textbf{Gastrointestinal Tract}: The appendix is enlarged to 9 mm outer diameter with wall thickening/enhancement and surrounding fat stranding. A small adjacent fluid focus and appendicolith are present. The colon is otherwise unremarkable.\\
 \textbf{Vessels and Peritoneum}: The abdominal aorta is normal. There is a small amount of free fluid localized in the right paracolic gutter and pelvis. No free air detected.\\
 \textbf{Bones \& Pelvis}: No acute skeletal abnormalities.
 \end{refbox}
 \begin{pearlbox}[Impression:]
-CT findings are indicative of acute appendicitis with an appendicolith and localized peritonitis. No findings of abscess perforation.
+Acute appendicitis with appendicolith and adjacent fluid. No organized periappendiceal abscess or extraluminal gas identified. Correlate urgently with the clinical team; absence of these findings does not exclude perforation.
 \end{pearlbox}
 
 \clearpage

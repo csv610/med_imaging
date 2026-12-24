@@ -2,24 +2,24 @@
 
 \label{ch:computer_aided_detection}
 
-Computer-Aided Detection (CAD) systems utilize artificial intelligence and computer vision algorithms to assist radiologists in identifying abnormalities on medical images. By acting as a "second set of eyes," CAD systems aim to reduce diagnostic errors, improve consistency, and streamline clinical workflows.
+Computer-aided detection and diagnosis systems analyze medical images to support defined tasks. Their effects on accuracy, workload, and outcomes depend on the product, population, reader, and workflow; they do not automatically reduce diagnostic errors.
 
 
 \section*{1. CADe vs. CADx: Key Definitions}
-Clinical AI systems are classified into two primary categories based on their diagnostic objective:
+Computer-aided systems are often described by whether they detect/localize findings (CADe) or help characterize them (CADx). Modern products may combine these functions.
 
 \subsection*{CADe (Computer-Aided Detection)}
 \begin{itemize}
     \item \textbf{Objective}: To locate and flag suspicious lesions or abnormalities on an image.
-    \item \textbf{Metric Focus}: High sensitivity. The goal is to minimize false negatives (missed lesions).
+    \item \textbf{Evaluation}: Sensitivity, false-positive burden, localization performance, and downstream effects should be assessed for the intended task; sensitivity is not the only relevant measure.
     \item \textbf{Visualization}: Typically displays bounding boxes, circles, or heatmaps over the suspicious regions (e.g. circling a potential lung nodule on a chest radiograph).
 \end{itemize}
 
 \subsection*{CADx (Computer-Aided Diagnosis)}
 \begin{itemize}
     \item \textbf{Objective}: To characterize and estimate the likelihood of disease in a marked lesion.
-    \item \textbf{Metric Focus}: High specificity and risk stratification.
-    \item \textbf{Visualization}: Typically outputs a risk score, probability percentage, or structured classification category (e.g., classifying a mammographic mass as "BI-RADS 4" or estimating a 78\% probability of malignancy).
+    \item \textbf{Evaluation}: Discrimination, calibration, and clinical utility are relevant. A model score is not necessarily a calibrated probability and should not independently assign a management category.
+    \item \textbf{Visualization}: May output a score or classification. BI-RADS assessment is a radiologist's integrated assessment and should not be equated with an unvalidated model score.
 \end{itemize}
 
 
@@ -29,36 +29,36 @@ Clinical AI systems are classified into two primary categories based on their di
 Mammography was the first modality to widely adopt CAD:
 \begin{itemize}
     \item \textbf{Target}: Detects clustered microcalcifications and soft tissue masses.
-    \item \textbf{Clinical Impact}: First-generation CAD struggled with high false-positive rates, but modern deep-learning-based CAD significantly improves detection rates for early-stage breast cancers while reducing unnecessary callbacks.
+    \item \textbf{Clinical Impact}: AI-assisted mammography has shown potential to support detection and workload in some study settings. Effects on cancer detection, recalls, interval cancers, and workload vary; local implementation and prospective outcome evidence matter.
 \end{itemize}
 
 \subsection*{Pulmonary Nodule Detection (Chest CT)}
 \begin{itemize}
     \item \textbf{Target}: Locating small, solid and sub-solid pulmonary nodules ($3$--$30$ mm) that can be easily missed on scroll-heavy CT scans.
-    \item \textbf{Volumetric tracking}: Modern CAD tracks the volume and calculates the \textbf{volume doubling time (VDT)} of nodules across sequential scans, providing objective data on growth rates.
+    \item \textbf{Volumetric tracking}: Some software supports segmentation and volume comparison. Reliable VDT requires comparable scans and technically adequate segmentation; measurement variability, especially for subsolid or irregular nodules, must be considered alongside guideline criteria.
 \end{itemize}
 
 \subsection*{Acute Case Triage (PACS Integration)}
 Rather than acting as a diagnostic reader for the radiologist, triage CAD runs in the background of the Picture Archiving and Communication System (PACS) immediately following image acquisition:
 \begin{itemize}
-    \item \textbf{Function}: Scans all incoming CTs/X-rays for life-threatening findings (e.g., intracranial hemorrhage, pulmonary embolism, tension pneumothorax).
-    \item \textbf{Worklist Prioritization}: If a positive case is detected, the system immediately bumps the scan to the top of the radiologist's reading worklist, reducing the time-to-diagnosis for critical patients from hours to minutes.
+    \item \textbf{Function}: A product may screen specified modalities and findings, such as intracranial hemorrhage on head CT. It detects only its validated intended targets; it should not be assumed to identify every emergency or tension physiology.
+    \item \textbf{Worklist Prioritization}: Some systems reprioritize a worklist or send an alert. They can support communication but do not replace review, result acknowledgment, or escalation protocols, and do not guarantee a particular time-to-diagnosis.
 \end{itemize}
 
 
 \section*{3. Workflow Integration Strategies}
 How a CAD system is integrated into the clinical workflow determines its efficacy:
 \begin{itemize}
-    \item \textbf{Second Reader (Classical Workflow)}: The radiologist reads the scan first, formulates an opinion, and then activates the CAD system. The radiologist reviews the CAD flags and modifies the report if a missed lesion is confirmed. This prevents the radiologist from being biased by CAD flags during the initial read.
+    \item \textbf{Second Reader}: CAD is reviewed after an initial interpretation in some workflows. This may reduce some forms of anchoring but does not eliminate bias or missed findings.
     \item \textbf{Concurrent Reader}: CAD flags are active from the beginning of the read. While faster, this increases the risk of \textbf{automation bias}.
-    \item \textbf{Autonomous Reader (Emerging)}: AI signs off on entirely normal screening studies independently (e.g. filtering out completely normal chest X-rays), allowing radiologists to focus exclusively on abnormal cases.
+    \item \textbf{Autonomous or triage use}: Some systems are evaluated for limited autonomous tasks or worklist filtering. Use requires appropriate regulatory authorization, evidence for the specific population and workflow, defined oversight, and monitoring; a normal output does not exclude disease outside the intended scope.
 \end{itemize}
 
 
 \section*{4. Limitations and Clinical Safety Concerns}
 \begin{itemize}
-    \item \textbf{Alert Fatigue}: High false-positive rates in early CAD systems led radiologists to ignore alerts, rendering the technology ineffective. Modern AI must maintain high sensitivity while keeping false positives below clinical tolerance levels (typically $< 0.1$ false alarms per image).
-    \item \textbf{Automation Bias}: The clinical tendency to over-trust or blindly accept the output of an automated system. Radiologists may dismiss a true lesion because the CAD system failed to flag it, or perform unnecessary biopsies on false-positive CAD markers.
+    \item \textbf{Alert burden}: False-positive alerts and poor prioritization can create workload and desensitization. There is no universal acceptable false-alarm threshold; assess performance per study, target, reader, and workflow.
+    \item \textbf{Automation bias}: Readers may over-rely on a positive output or falsely reassure themselves when an algorithm is negative. Maintain independent review and verify findings against the images and clinical context.
     \item \textbf{Socio-Technical Barriers}: Interoperability challenges between different PACS vendors, scanner software configurations, and hospital IT networks.
 \end{itemize}
 

@@ -2,30 +2,30 @@
 
 \label{ch:machine_learning}
 
-Machine Learning (ML) is a subset of Artificial Intelligence (AI) that enables computer systems to learn patterns from data and make predictions without being explicitly programmed. In medical imaging, machine learning algorithms are utilized for computer-aided detection (CADe), disease classification, segmentation, and quantitative radiomic analysis.
+Machine learning (ML) is a set of methods that fit patterns or decision rules from data. In medical imaging, applications include computer-aided detection, classification, segmentation, and radiomics. A model's output is a statistical estimate and needs validation for its intended population, workflow, and clinical use.
 
 
 \section*{1. Machine Learning Paradigms in Radiology}
 Machine learning workflows in medical imaging are categorized into three main paradigms:
 
 \subsection*{Supervised Learning}
-The algorithm is trained on a labeled dataset where each image has a known ground truth (e.g., a dataset of mammograms labeled as "benign" or "malignant"). The model learns mapping functions between the input images and target labels.
+The algorithm is trained on examples paired with labels or target values. Labels may be noisy, incomplete, or based on a reference standard that differs from the clinical question; they should not automatically be treated as biological ground truth.
 \begin{itemize}
     \item \textbf{Classification}: Categorizing an image (e.g., normal chest X-ray vs. pneumonia).
     \item \textbf{Regression}: Predicting a continuous numerical value (e.g., predicting skeletal bone age on a pediatric hand radiograph).
 \end{itemize}
 
 \subsection*{Unsupervised Learning}
-The algorithm analyzes unlabeled data to discover hidden structures or clusters without human intervention.
+The algorithm analyzes data without prespecified target labels to learn representations, clusters, or other structure. The resulting groups do not necessarily correspond to clinically meaningful categories.
 \begin{itemize}
-    \item \textbf{Clustering}: Grouping similar pixel intensities to automatically segment brain tissues (CSF, grey matter, white matter) on MRI.
+    \item \textbf{Clustering}: Grouping observations by similarity; intensity-based MRI tissue clustering can support segmentation but may need spatial modeling, preprocessing, and expert review.
     \item \textbf{Anomaly Detection}: Identifying outliers that deviate significantly from a database of normal imaging templates.
 \end{itemize}
 
 \subsection*{Reinforcement Learning}
-An agent learns to make decisions by performing actions in an environment to maximize a cumulative reward.
+An agent learns a policy by interacting with an environment or simulated feedback to optimize a defined reward. Reward design and safety constraints are central, and a reward does not necessarily represent clinical benefit.
 \begin{itemize}
-    \item \textbf{Clinical Application}: Automated scan plane prescription during acquisition (e.g., the MRI scanner automatically adjusting itself to align with the anatomical axes of the patient's heart).
+    \item \textbf{Potential application}: Adaptive acquisition or scan-plane selection has been explored, but automated MRI prescription may use supervised learning, optimization, or other methods; it should not be assumed to be reinforcement learning.
 \end{itemize}
 
 
@@ -33,7 +33,7 @@ An agent learns to make decisions by performing actions in an environment to max
 Traditional machine learning relies on \textbf{Feature Engineering}—converting raw pixel data into quantitative features that represent shape, intensity, and texture. This process is known as \textbf{Radiomics}:
 
 \begin{enumerate}
-    \item \textbf{Image Acquisition and Preprocessing}: Standardizing resolution, intensity normalization, and noise reduction.
+    \item \textbf{Image Acquisition and Preprocessing}: Document acquisition and reconstruction settings and apply justified resampling, intensity handling, and filtering. Preprocessing choices can change measured features.
     \item \textbf{Segmentation}: Defining the Region of Interest (ROI) (e.g., outlining the boundaries of a lung nodule on CT), either manually by a radiologist or semi-automatically.
     \item \textbf{Feature Extraction}: Calculating quantitative values from the ROI:
     \begin{itemize}
@@ -41,8 +41,8 @@ Traditional machine learning relies on \textbf{Feature Engineering}—converting
         \item \textbf{Shape features}: Sphericity, surface-to-volume ratio, and maximum diameter.
         \item \textbf{Texture features (Matrix-based)}: Gray Level Co-occurrence Matrix (GLCM) features, describing how pixel intensities change spatially (heterogeneity vs. homogeneity).
     \end{itemize}
-    \item \textbf{Feature Selection}: Removing redundant or non-reproducible features to prevent overfitting.
-    \item \textbf{Model Training and Classification}: Feeding the selected features into an ML classifier to predict clinical endpoints (e.g., benign vs. malignant, or response to chemotherapy).
+    \item \textbf{Feature Selection}: Assess redundancy and reproducibility and select features within the training process to avoid information leakage.
+    \item \textbf{Model Training and Evaluation}: Fit the model using training data, tune it without using the final test set, and evaluate discrimination, calibration, and clinical utility on appropriately independent data.
 \end{enumerate}
 
 
@@ -50,17 +50,18 @@ Traditional machine learning relies on \textbf{Feature Engineering}—converting
 Several traditional ML classifiers are used in radiomic pipelines:
 
 \begin{itemize}
-    \item \textbf{Support Vector Machines (SVM)}: Finds an optimal hyperplane in a high-dimensional space that separates different classes with the maximum margin. Highly effective for high-dimensional radiomic datasets.
-    \item \textbf{Random Forests}: An ensemble learning method that constructs a multitude of decision trees during training and outputs the class that is the mode or average of individual trees. Resistant to overfitting and handles non-linear relationships well.
+    \item \textbf{Support Vector Machines (SVM)}: Learns a separating boundary with a margin; kernels can represent nonlinear boundaries. Performance depends on scaling, tuning, sample size, and validation.
+    \item \textbf{Random Forests}: An ensemble of decision trees that can model nonlinear relationships. It can still overfit or be poorly calibrated and is not inherently robust to dataset shift.
     \item \textbf{Logistic Regression}: Establishes a probabilistic relationship between independent features and a binary outcome, widely used in clinical scoring models.
 \end{itemize}
 
 
 \section*{4. Critical Challenges in Clinical Deployment}
 \begin{itemize}
-    \item \textbf{Overfitting}: The model memorizes training data noise instead of learning generalizable patterns, resulting in excellent training performance but poor performance on new clinical datasets. Prevented via cross-validation, regularization, and feature reduction.
-    \item \textbf{Generalizability \& Domain Shift}: A model trained on scans from a single hospital often fails when deployed at another hospital due to differences in scanner manufacturers (e.g., GE vs. Siemens), imaging protocols, slice thicknesses, and patient demographics.
-    \item \textbf{Interpretability (The "Black Box" Problem)}: Understanding \textit{why} a classifier predicted a specific lesion is malignant is vital for clinician trust. Radiomic features (like GLCM entropy) are more interpretable than deep learning nodes, but still require clinical validation.
+    \item \textbf{Overfitting}: A model captures training-specific patterns and performs worse on new data. Regularization, suitable resampling, and careful feature selection can reduce risk but do not guarantee generalization; keep all data-dependent processing inside training folds.
+    \item \textbf{Generalizability \& Domain Shift}: Performance can change across hospitals because scanners, protocols, prevalence, referral patterns, and patient populations differ. A model trained at one site may or may not transfer; test it in the intended setting.
+    \item \textbf{Interpretation}: A radiomic feature such as GLCM entropy has a mathematical definition but is not automatically clinically interpretable or causal. Explanations and feature importance can be unstable and require independent validation.
+    \item \textbf{Clinical utility}: Assess calibration, subgroup performance, workflow effects, and consequences of false-positive and false-negative results, not accuracy alone. External validation does not replace monitoring after deployment.
 \end{itemize}
 
 \clearpage

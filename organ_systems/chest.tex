@@ -24,7 +24,7 @@ CT chest (IV contrast) & Mediastinum, vessels, lymph nodes & Staging, PE (CTPA),
 CT chest (non-contrast) & Lung parenchyma, nodules, interstitial disease & Lung nodule follow-up, haemoptysis, interstitial lung disease \\
 CT pulmonary angiography (CTPA) & Pulmonary arterial tree & Suspected pulmonary embolism \\
 MRI chest & Soft tissue contrast, no radiation & Mediastinal masses, chest wall invasion, cardiac masses \\
-PET-CT & Metabolic activity & Cancer staging, infection surveillance, solitary pulmonary nodule \\
+PET-CT & Metabolic and anatomic assessment & Selected cancer staging, response assessment, and evaluation of some indeterminate nodules \\
 Ultrasound & Bedside, no radiation & Pleural effusion (diagnosis and drainage guidance), chest wall masses \\
 \hline
 \end{tabular}
@@ -34,12 +34,12 @@ Ultrasound & Bedside, no radiation & Pleural effusion (diagnosis and drainage gu
 \section{Lung Parenchyma}
 
 \subsection{Lung Nodules}
-A pulmonary nodule is a rounded or irregular opacity $\leq 3$ cm in diameter, completely surrounded by lung parenchyma. Incidental lung nodules are extremely common (found in 25--50\% of CT scans).
+A pulmonary nodule is a rounded or irregular opacity $\leq3$~cm, usually surrounded by lung parenchyma. Incidental nodules are common, but prevalence varies with patient age, risk factors, and CT indication.
 
 \textbf{Key descriptors}:
 \begin{itemize}
-  \item \textbf{Size}: Largest diameter in mm (nodule $< 6$ mm is usually benign)
-  \item \textbf{Morphology}: Solid, part-solid (subsolid), or ground-glass
+  \item \textbf{Size}: Record dimensions using the applicable guideline; smaller nodules generally have lower malignancy risk but size alone does not establish benignity
+  \item \textbf{Morphology}: Solid or subsolid (pure ground-glass or part-solid)
   \item \textbf{Shape}: Smooth, lobulated, or spiculated (spiculated = higher malignancy risk)
   \item \textbf{Calcification}: Benign patterns: central, laminated, popcorn, or diffuse. Eccentric calcification does not exclude malignancy.
   \item \textbf{Location}: Upper lobe nodules carry higher malignancy risk
@@ -47,28 +47,31 @@ A pulmonary nodule is a rounded or irregular opacity $\leq 3$ cm in diameter, co
 \end{itemize}
 
 \begin{pearlbox}[Fleischner Society guidelines]
-For solid nodules $\geq 6$ mm in low-risk patients: 6--8 mm nodule requires CT at 6--12 months, then at 18--24 months if stable. Nodules $> 8$ mm require CT at 6--12 months, then at 18--24 months, or consider PET-CT / biopsy. Subsidiary nodules (part-solid or ground-glass) require longer follow-up (up to 5 years for ground-glass nodules).
+For eligible incidental nodules in adults, a single solid nodule 6--8~mm is generally followed by CT at 6--12 months, with additional follow-up at 18--24 months based on risk. For a solid nodule $>8$~mm, consider CT at about 3 months, PET-CT, or tissue sampling according to malignancy probability and clinical context. Subsolid nodules use different pathways: pure ground-glass nodules $\geq6$~mm are followed at 6--12 months, then every 2 years to 5 years; persistent part-solid nodules $\geq6$~mm are reassessed at 3--6 months, with subsequent management guided by the solid component. Apply the full 2017 Fleischner table only to eligible incidental nodules; do not use it for screening, known cancer, or immunocompromise.
 \end{pearlbox}
 
 \subsection{Lung-RADS}
-Lung-RADS (Lung CT Screening Reporting and Data System) is used for lung cancer screening CTs. It categorises findings into:
+Lung-RADS (Lung CT Screening Reporting and Data System) is used for lung cancer screening CTs. The current ACR release is v2026; apply its complete criteria and management guidance rather than older category risk percentages:
 
 \begin{table}[h]
 \centering
 \caption{Lung-RADS categories}
 \begin{tabular}{p{2cm} p{4cm} p{3.5cm} p{3cm}}
 \hline
-\textbf{Category} & \textbf{Description} & \textbf{Action} & \textbf{Malignancy risk} \\
+\textbf{Category} & \textbf{Description} & \textbf{Typical management} & \textbf{Note} \\
 \hline
-1 & Negative & Annual screening & $< 1\%$ \\
-2 & Benign appearance & Annual screening & $< 1\%$ \\
-3 & Probably benign & Short-interval CT (6 months) & $1$--$2\%$ \\
-4A & Suspicious & CT in 3 months & $5$--$15\%$ \\
-4B & Highly suspicious & Tissue sampling or PET-CT & $> 15\%$ \\
-4X & Category 3 or 4 with additional suspicious features & Tissue sampling & High \\
+0 & Inconclusive & Prior comparison or additional screening imaging as indicated & Temporary category in some scenarios \\
+1 & Negative & 12-month screening CT & No lung nodule meeting a higher category \\
+2 & Likely benign or indolent behavior & 12-month screening CT & Includes specified benign features and slow-growing patterns \\
+3 & Low suspicion & 6-month low-dose CT & Criteria depend on nodule type and growth \\
+4A & Moderate suspicion & 3-month low-dose CT and/or further clinical evaluation & PET-CT is not the routine 4A recommendation in v2026 \\
+4B & High suspicion & Diagnostic evaluation selected for the patient and finding & May include PET-CT, tissue sampling, or specialist referral \\
+4X & Very high suspicion & Follow 4B management recommendations & Additional features raise suspicion \\
+S modifier & Significant non-lung-cancer finding & Management appropriate to that finding & May be added to categories 0--4 \\
 \hline
 \end{tabular}
 \end{table}
+See the current \url{https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/Lung-RADS} ACR Lung-RADS table for exact thresholds and recommendations.
 
 \subsection{Consolidation and Ground-Glass Opacity}
 \begin{itemize}
@@ -80,15 +83,15 @@ Lung-RADS (Lung CT Screening Reporting and Data System) is used for lung cancer 
 
 \section{Pleural Disease}
 \begin{itemize}
-  \item \textbf{Pleural effusion}: Blunting of the costophrenic angle on CXR; CT shows dependent fluid. Exudates ($> 30$ HU on CT) suggest malignancy, infection, or embolism; transudates ($< 15$ HU) suggest heart failure.
+  \item \textbf{Pleural effusion}: Blunting of the costophrenic angle on CXR; CT shows dependent fluid. CT attenuation cannot reliably classify an effusion as an exudate or transudate because the measured values overlap; use clinical assessment and pleural-fluid analysis when indicated.
   \item \textbf{Pneumothorax}: Air in the pleural space; visible as a visceral pleural line on CT. Tension pneumothorax is a clinical diagnosis with mediastinal shift---do not wait for imaging.
-  \item \textbf{Pleural thickening}: Diffuse or focal. Diffuse thickening with calcification is associated with asbestos exposure. Focal thickening requires exclusion of mesothelioma.
+  \item \textbf{Pleural thickening}: Diffuse or focal. Calcified pleural plaques can reflect prior asbestos exposure. Nodular, circumferential, or mediastinal pleural involvement raises concern for malignancy, but isolated focal thickening is not diagnostic of mesothelioma.
   \item \textbf{Empyema}: Loculated pleural fluid with enhancing pleura (split pleura sign) on CT. May require drainage.
 \end{itemize}
 
 
 \section{Mediastinal Masses}
-The mediastinum is divided into compartments, and the location narrows the differential:
+Mediastinal compartment schemes vary. In the traditional anterior/middle/posterior scheme below, location helps narrow the differential; newer reporting may use prevascular, visceral, and paravertebral compartments.
 
 \begin{table}[h]
 \centering
@@ -123,9 +126,8 @@ Assess the ribs, sternum, thoracic vertebrae, muscles, and subcutaneous tissues.
 \textbf{Mediastinal windows}: No mediastinal or hilar lymphadenopathy. No pleural effusion. No chest wall abnormality.
 \end{refbox}
 \begin{pearlbox}[Impression:]
-1. 12 mm spiculated solid nodule, right upper lobe---suspicious for primary lung malignancy given spiculated morphology and smoking history.
-2. Recommend PET-CT for further characterisation. If PET-CT is inconclusive or highly suspicious, recommend CT-guided biopsy or surgical resection.
-3. Ensure prior chest imaging is obtained for comparison if available.
+1. Spiculated 12 mm solid right upper lobe nodule, suspicious for malignancy. In a patient with known colorectal cancer, differential includes pulmonary metastasis and a second primary lung cancer.
+2. Compare with prior imaging and review in the context of the colorectal cancer stage and treatment plan. Further evaluation (which may include PET-CT, short-interval CT, or tissue sampling) should be selected by the multidisciplinary team based on malignancy probability and whether the result will change management.
 \end{pearlbox}
 
 

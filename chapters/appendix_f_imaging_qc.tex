@@ -1,29 +1,31 @@
 \chapter{Medical Imaging Quality Assurance and Quality Control}
 \label{app:imaging_qc}
 
-Reliable diagnostic imaging depends on continuous quality assurance (QA) and quality control (QC) across acquisition hardware, display workstations, radiation dosimetry, and PACS/DICOM workflows.
+Reliable diagnostic imaging depends on quality assurance (QA) and quality control (QC) across acquisition hardware, display workstations, radiation dosimetry and PACS/DICOM workflows. Required checks and their frequency depend on the modality, equipment, manufacturer instructions, clinical use, accreditation and local regulations; the examples below are not a universal schedule.
 
 \section{Modality-Specific Quality Control}
 
 \begin{longtable}{@{}p{0.20\textwidth}p{0.34\textwidth}p{0.38\textwidth}@{}}
-\caption{Core quality control checks across major imaging modalities.}
+\caption{Examples of quality control activities across major imaging modalities.}
 \label{tab:app_imaging_qc} \\
 \toprule
-\textbf{Domain} & \textbf{Routine QC Checks} & \textbf{Purpose} \\
+\textbf{Domain} & \textbf{Example QC Checks} & \textbf{Purpose} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Domain} & \textbf{Routine QC Checks} & \textbf{Purpose} \\
+\textbf{Domain} & \textbf{Example QC Checks} & \textbf{Purpose} \\
 \midrule
 \endhead
-Radiography / Fluoroscopy & Tube kVp accuracy, half-value layer, AEC reproducibility, exposure index tracking, fluoroscopy dose-rate limits & Maintain image contrast while preventing excessive patient or staff dose \\
-Computed Tomography & Daily water phantom CT number (0 HU) and noise check; periodic $\text{CTDI}_{\text{vol}}$ and spatial-resolution verification & Ensure accurate Hounsfield units and consistent low-contrast detectability \\
-MRI & Daily SNR, center frequency, geometric linearity, and coil checks; Zone III/IV safety and quench-vent inspection & Prevent image distortion, signal dropout, and ferromagnetic/thermal incidents \\
-Ultrasound & Transducer element dropout, dead-zone, axial/lateral resolution, and depth-calibration phantom checks & Detect probe damage and preserve Doppler/grayscale accuracy \\
-Nuclear Medicine / PET & Daily gamma-camera uniformity, energy peaking, dose-calibrator constancy, and PET SUV cross-calibration & Ensure accurate quantitative uptake (SUV) and artifact-free scintigraphy \\
-Diagnostic Displays & Luminance calibration to DICOM Grayscale Standard Display Function (GSDF) and ambient-light control & Preserve subtle contrast differences across reading workstations \\
+Radiography / Fluoroscopy & Periodic generator, beam-quality, AEC, detector and image-quality tests; review exposure indicators and fluoroscopy dose reports & Maintain image quality and identify equipment or protocol changes that affect dose \\
+Mammography & Equipment-specific phantom image-quality and dose checks; compression, detector and display evaluation & Maintain image quality and dose performance for the intended screening or diagnostic task \\
+Computed Tomography & Water-phantom CT number and noise checks; periodic dose-output, spatial-resolution and low-contrast evaluation & Monitor HU accuracy and image performance under defined test conditions \\
+MRI & Sequence- and coil-specific image-quality checks, including SNR, geometric accuracy and uniformity where required; separate MR safety inspections & Detect changes in image performance and maintain MR safety procedures \\
+Ultrasound & Probe inspection and element checks; phantom tests for dead zone, resolution and distance accuracy where required & Identify probe damage and monitor image performance \\
+Nuclear Medicine / PET & Gamma-camera uniformity and energy checks; dose-calibrator testing; PET scanner and dose-calibrator cross-calibration where required & Monitor detector performance and quantitative accuracy for the clinical task \\
+Diagnostic Displays & Check luminance response to the DICOM Grayscale Standard Display Function (GSDF), calibration status and ambient lighting as required & Preserve visibility of subtle contrast differences on diagnostic displays \\
+PACS / DICOM & Verify image transfer, identifiers, reconciliation, report linkage, audit and recovery workflows & Reduce missing, misrouted or mismatched studies and support continuity during downtime \\
 \bottomrule
 \end{longtable}
 
 \section{Accreditation and Dose Registries}
-Programs such as ACR accreditation, IAEA radiation-protection audits, and institutional dose-tracking registries benchmark facility protocols against diagnostic reference levels (DRLs) and ensure ongoing medical-physics oversight.
+Accreditation programmes and regulatory inspections assess defined technical and quality requirements. Dose registries and audits can help compare facility protocols with diagnostic reference levels (DRLs) and identify optimization opportunities. Their scope and medical-physics requirements depend on jurisdiction and programme; none guarantees that every examination is diagnostic.

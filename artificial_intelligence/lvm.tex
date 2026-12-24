@@ -1,14 +1,14 @@
 \chapter{Large Vision Models}
 
 \section*{Patient focus}
-When a radiologist looks at a scan, they use years of training to recognize patterns---the shape of a tumor, the texture of inflamed tissue, the darkness of air where it should not be. Large vision models are AI systems that learn to ``see'' in a similar way. They are trained on millions of images, learning to extract features and compare them. Some can also understand written text alongside images, linking what they see with what doctors write in reports. These models may help your radiologist work faster and catch things that might otherwise be missed, but they are still tools---not decision-makers.
+Large vision models analyze images using patterns learned from training data; they do not perceive or understand scans like a radiologist. Some models also process text, but fluent outputs can be wrong. Any clinical role depends on evidence and authorization for the particular task.
 
 \section*{Imaging focus}
-Large vision models (LVMs) encompass vision transformers, multimodal vision--language models, and CLIP-based architectures. Unlike traditional CNNs, transformers process images as sequences of patches and use self-attention to capture global relationships. Understanding the architecture, attention mechanisms, and failure modes of LVMs is essential for evaluating their role in diagnostic imaging.
+Large vision models is a broad term covering models such as vision transformers and multimodal vision--language systems. Some represent images as patches and use self-attention; CNNs and hybrid architectures remain in use. Architecture alone does not establish diagnostic capability.
 \label{ch:ch88_lvm}
 
 \section{From CNNs to Vision Transformers}
-Convolutional neural networks (CNNs) have dominated medical image analysis for over a decade. They excel at detecting local patterns---edges, textures, and small structures---through sliding convolution filters. However, CNNs have a limited receptive field: each layer only ``sees'' a small region, and capturing long-range dependencies requires stacking many layers.
+CNNs use local convolutional filters and can build broader contextual representations through depth, pooling, dilation, or other design choices. Their receptive fields are not limited to one small region in every architecture.
 
 \textbf{Vision transformers (ViT)} take a different approach. They divide an image into a grid of fixed-size patches (e.g., $16\times16$ pixels), flatten each patch into a vector, and process the entire sequence simultaneously using self-attention. This allows the model to relate distant regions of an image from the very first layer.
 
@@ -19,13 +19,13 @@ Convolutional neural networks (CNNs) have dominated medical image analysis for o
 \hline
 \textbf{Property} & \textbf{CNN} & \textbf{Vision Transformer} \\
 \hline
-Data requirement & Moderate & Large \\
+Data requirement & Depends on architecture and pretraining & Depends on architecture and pretraining \\
 \hline
 Inductive bias & Local convolution & Minimal (learns from data) \\
 \hline
-Interpretability & Filter visualisation & Attention maps \\
+Interpretability & Neither architecture is inherently interpretable & Attention maps are not explanations \\
 \hline
-Receptive field & Grows with depth & Global from layer 1 \\
+Receptive field & Depends on architecture & May relate distant tokens early \\
 \hline
 Small dataset performance & Strong & Weaker without pre-training \\
 \hline
@@ -46,21 +46,21 @@ The attention score between patch $i$ and patch $j$ is:
 \]
 where $d_k$ is the key dimension. Softmax normalisation produces a weighted sum of all values, giving each patch a representation informed by the entire image.
 
-This mechanism allows the model to, for example, relate a pulmonary nodule to the surrounding lung parenchyma and the contralateral hilum simultaneously---something a shallow CNN cannot do without many layers.
+Self-attention can relate distant patch tokens, but this does not ensure clinically appropriate reasoning or correct use of anatomy.
 
 \section{CLIP for Medical Imaging}
-CLIP (Contrastive Language--Image Pre-training) is a multimodal model that learns to align images and text in a shared embedding space. During pre-training, CLIP is shown pairs of images and their corresponding text descriptions. It learns to maximise similarity for matched pairs and minimize it for unmatched pairs.
+CLIP-style models learn a shared representation for paired images and text, typically contrasting matched examples with other examples. In medical data, reports can omit findings or contain uncertainty, and pairing does not provide a definitive image-level label.
 
 In medical imaging, CLIP-based models can:
 \begin{itemize}
     \item Retrieve similar cases from large archives based on image appearance
     \item Classify images using text prompts (e.g., ``chest X-ray with pneumonia'' vs ``normal chest X-ray'')
-    \item Enable zero-shot classification---label images without any task-specific training
+    \item Support zero-shot scoring against text prompts; this is not equivalent to validated classification without task-specific training
     \item Bridge modalities by linking imaging features to report text
 \end{itemize}
 
 \begin{pearlbox}[Zero-shot classification]
-A CLIP model can distinguish normal from abnormal chest X-rays by comparing image embeddings to text embeddings of ``normal chest X-ray'' and ``chest X-ray showing pneumonia''---without ever being explicitly trained on labeled X-rays. This is powerful for rapid prototyping but requires careful validation.
+Prompt-based image scoring can be explored without task-specific labeled training, but outputs are sensitive to prompts and data distribution. They should not be used as a clinical classifier without appropriate validation.
 \end{pearlbox}
 
 \section{Multimodal Models: Text + Image}
@@ -68,10 +68,10 @@ Multimodal large vision models combine visual encoders with language models. The
 \begin{enumerate}
     \item Accept an image and a question (e.g., ``Is there a pleural effusion?'')
     \item Process both through their respective encoders
-    \item Generate a structured answer grounded in the image
+    \item Generate a text answer that may or may not be correctly grounded in the image
 \end{enumerate}
 
-These models hold promise for interactive radiology assistants that can answer clinician queries, generate structured reports, or triage studies by urgency. However, they are prone to hallucination---generating confident but incorrect findings---which is particularly dangerous in medicine.
+These models are being studied for interactive assistants, report drafting, and triage. They can omit or invent findings and should not independently determine diagnosis or urgency without validated safeguards for the specific use.
 
 \section{Processing Medical Images}
 LVMs process medical images through several stages:
@@ -106,7 +106,7 @@ Transformer layers & Self-attention and feed-forward networks \\
 
 \section{Limitations and Failure Modes}
 \begin{enumerate}
-    \item \textbf{Data hunger}---transformers require large training datasets; small institutional datasets may be insufficient
+    \item \textbf{Data dependence}---performance depends on pretraining, adaptation data, task, and evaluation; architecture alone does not imply a fixed data requirement
     \item \textbf{Computational cost}---self-attention scales quadratically with sequence length
     \item \textbf{Hallucination}---multimodal models may describe findings not present in the image
     \item \textbf{Automation bias}---clinicians may over-rely on confident-sounding AI outputs
@@ -118,6 +118,6 @@ Visualising attention weights can show where a model ``looks,'' but attention do
 \end{pearlbox}
 
 \section{Summary}
-Large vision models represent the next evolution beyond CNNs in medical image analysis. Their ability to capture global context, process multimodal data, and perform few-shot learning makes them promising tools. However, they demand large datasets, significant compute, rigorous validation, and---above all---clinical oversight. The radiologist interprets; the model assists.
+Large vision and vision--language models offer different ways to represent images and text. Their capabilities and limitations depend on training and task. Evaluate each intended clinical use, monitor failures, and ensure appropriate human or system oversight.
 
 \clearpage

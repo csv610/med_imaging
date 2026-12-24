@@ -76,7 +76,7 @@ Equation (8) demonstrates the non-negotiable physical tradeoff among three funda
         FR = \frac{1540}{2 \times 0.18 \times 120} \approx 35.6\,\text{frames/s}
     \end{equation}
     \item \textbf{Lateral Line Density / Spatial Resolution ($N_{\text{lines}}$):} Increasing scan lines sharpens lateral detail but proportionally degrades temporal resolution.
-    \item \textbf{Sector Width / Temporal Frame Rate ($FR$):} To double the frame rate (e.g., to $70\,\text{frames/s}$ for pediatric imaging or speckle tracking), the sonographer must either narrow the sector sector angle (reducing $N_{\text{lines}}$) or decrease depth ($d$).
+    \item \textbf{Sector width / temporal frame rate ($FR$):} Narrowing the sector or reducing depth can increase frame rate, with trade-offs in field of view and image detail. The achievable rate depends on system and imaging mode.
 \end{enumerate}
 Modern systems employ \textbf{multi-line acquisition (parallel receive beamforming)}, where one wide transmit pulse simultaneously generates 2 to 4 parallel receive scan lines, multiplying frame rate by a factor of 2 to 4 without sacrificing line density.
 \end{notebox}
@@ -103,7 +103,7 @@ A systematic transthoracic echocardiogram (TTE) interrogates the heart through f
 \endfoot
 \bottomrule
 \endlastfoot
-\textbf{Apical 2-Chamber (A2C)} & Cardiac apex ($60^\circ$ counterclockwise from A4C) & Pointing toward patient's left shoulder ($1\text{ o'clock}$) & LV inferior wall, LV anterior wall, mitral valve, left atrium, left atrial appendage (LAA). Second plane for Simpson's biplane volumetry. \\
+\textbf{Apical 2-Chamber (A2C)} & Cardiac apex (rotate from A4C to show two LV walls) & Marker orientation varies by convention & LV anterior and inferior walls, mitral valve, and left atrium. Second apical plane for Simpson biplane volumetry. \\
 \addlinespace
 \textbf{Apical 3-Chamber (A3C / Apical Long)} & Cardiac apex ($60^\circ$ counterclockwise from A2C) & Pointing toward patient's right shoulder ($11\text{ o'clock}$) & LV anteroseptal and inferolateral walls, LVOT, aortic valve, mitral valve, LA. Identical anatomical slice to PLAX but interrogated from the apex. \\
 \addlinespace
@@ -135,9 +135,9 @@ Motion-Mode (M-mode) echocardiography displays acoustic depth along a single ult
 
 M-mode measurements of the left ventricle are obtained in the PLAX or PSAX papillary muscle view, positioning the M-mode cursor precisely perpendicular to the LV long axis at the tips of the mitral leaflets:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{LVIDd (LV Internal Diameter at End-Diastole):} Measured at the onset of the electrocardiographic QRS complex (normal adult male: $42\text{--}58\,\text{mm}$; female: $38\text{--}52\,\text{mm}$).
-    \item \textbf{LVIDs (LV Internal Diameter at End-Systole):} Measured at the nadir of posterior wall anterior displacement (normal adult male: $25\text{--}40\,\text{mm}$; female: $22\text{--}35\,\text{mm}$).
-    \item \textbf{IVSd and LVPWd:} Interventricular septal thickness and LV posterior wall thickness at end-diastole (normal: $6\text{--}10\,\text{mm}$; hypertrophy: $> 11\,\text{mm}$).
+    \item \textbf{LVIDd (LV internal diameter at end-diastole):} Measured at end-diastole using the laboratory's acquisition convention. Reference ranges vary with sex, body size, and method; indexed values may be useful.
+    \item \textbf{LVIDs (LV internal diameter at end-systole):} Measured at the smallest LV cavity dimension during systole. Interpret against appropriate reference ranges and alongside other measures of LV size and function.
+    \item \textbf{IVSd and LVPWd:} Interventricular septal and LV posterior wall thickness are measured at end-diastole and interpreted with body size, geometry, and the clinical context.
 \end{itemize}
 
 \subsubsection{Fractional Shortening (FS)}
@@ -145,7 +145,7 @@ Fractional shortening reflects the percentage change in LV internal diameter acr
 \begin{equation}
     FS = \frac{\text{LVIDd} - \text{LVIDs}}{\text{LVIDd}} \times 100\%
 \end{equation}
-Normal values range between $25\%$ and $45\%$. While rapid, $FS$ assumes uniform radial contraction and misrepresents global function in the presence of regional wall motion abnormalities or bundle branch blocks.
+Fractional shortening reference ranges depend on method and population. It is a one-dimensional measure and may misrepresent global function with regional wall-motion abnormalities or abnormal geometry.
 
 \subsubsection{Teichholz Volumetric Formulation and its Limitations}
 Historically, end-diastolic volume ($EDV$) and end-systolic volume ($ESV$) were estimated from 1D M-mode dimensions using the empirical Teichholz equation:
@@ -164,14 +164,14 @@ The Teichholz formula estimates volume from a single linear dimension and assume
 \subsection{Specialized M-Mode Diagnostic Metrics}
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{E-Point Septal Separation (EPSS):} The minimal distance between the maximal early diastolic opening excursion (E-point) of the anterior mitral leaflet and the interventricular septum on M-mode. In normal ventricles, EPSS is $\le 6\,\text{mm}$. When LV dilation and systolic depression occur, the mitral valve opens poorly and the chamber enlarges, causing $\text{EPSS} > 10\text{--}12\,\text{mm}$, which strongly correlates with an $EF < 35\%$.
+    \item \textbf{E-point septal separation (EPSS):} The distance between the anterior mitral leaflet E-point and the septum on M-mode can support assessment of LV function. It is affected by loading conditions, mitral valve disease, and image alignment; it cannot replace volumetric EF measurement.
     \item \textbf{Systolic Anterior Motion (SAM):} In hypertrophic obstructive cardiomyopathy (HOCM), M-mode demonstrates abnormal mid-systolic forward displacement of the anterior mitral valve leaflet toward the hypertrophied septum, producing dynamic LVOT obstruction and a characteristically late-peaking dagger-shaped Doppler jet.
     \item \textbf{TAPSE (Tricuspid Annular Excursion):} M-mode cursor aligned through the lateral tricuspid annulus in the Apical 4-Chamber view. Measures the total longitudinal displacement of the RV base toward the apex during systole:
     \begin{equation}
         \text{TAPSE} < 17\,\text{mm}
     \end{equation}
-    is a robust, highly validated marker of right ventricular systolic dysfunction.
-    \item \textbf{Mitral Annular Plane Systolic Excursion (MAPSE):} Longitudinal displacement of the lateral or septal mitral annulus (normal $> 10\text{--}12\,\text{mm}$), reflecting LV longitudinal subendocardial fiber shortening.
+    is commonly used as an abnormal threshold, but TAPSE is load- and angle-dependent and should be interpreted with other measures of right ventricular function.
+    \item \textbf{Mitral annular plane systolic excursion (MAPSE):} Longitudinal displacement of the mitral annulus can support assessment of LV systolic function. Interpret using method-specific reference values and with other measures.
 \end{enumerate}
 
 \newpage
@@ -179,7 +179,7 @@ The Teichholz formula estimates volume from a single linear dimension and assume
 
 \subsection{Simpson's Biplane Method of Discs}
 
-The international gold standard for 2D echocardiographic quantification of left ventricular volumes and ejection fraction is the \textbf{Simpson's Biplane Method of Discs} (ASE/EACVI recommended).
+The biplane method of discs (modified Simpson method) is a recommended 2D echocardiographic method for left ventricular volumes and ejection fraction when endocardial borders are adequately visualized. Three-dimensional echocardiography or cardiac MRI may be preferred in selected cases.
 
 \subsubsection{Mathematical Derivation of the Method of Discs}
 The LV cavity is manually or semi-automatically traced at end-diastole (maximal volume, QRS onset or mitral closure) and end-systole (minimal volume, preceding aortic valve closure) in both the \textbf{Apical 4-Chamber (A4C)} and \textbf{Apical 2-Chamber (A2C)} views.
@@ -210,11 +210,8 @@ From biplane end-diastolic volume ($EDV$) and end-systolic volume ($ESV$):
 \begin{notebox}[ASE/EACVI Reference Ranges for LV Ejection Fraction]
 According to updated international chamber quantification guidelines:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Normal LV Systolic Function:} $\text{LVEF} \ge 52\%$ (males) and $\ge 54\%$ (females).
-    \item \textbf{Mildly Abnormal:} $\text{LVEF } 41\text{--}51\%$ (males) / $41\text{--}53\%$ (females).
-    \item \textbf{Moderately Abnormal:} $\text{LVEF } 30\text{--}40\%$.
-    \item \textbf{Severely Abnormal:} $\text{LVEF } < 30\%$.
-    \item \textbf{Indexed Chamber Sizes:} Volumes must always be normalized to Body Surface Area (BSA): normal indexed $EDV \le 74\,\text{mL/m}^2$ (males) and $\le 61\,\text{mL/m}^2$ (females).
+    \item Reference limits depend on sex, method, and population. Interpret the reported value with image quality, prior studies, and clinical context.
+    \item \textbf{Indexed chamber sizes:} Indexing volumes to body surface area is useful in many adults, but interpretation should account for body size, population, and clinical context.
 \end{itemize}
 \end{notebox}
 
@@ -243,7 +240,7 @@ Each segment is semi-quantitatively assigned a functional score:
 \begin{equation}
     \text{WMSI} = \frac{\sum \text{Segmental Scores}}{\text{Number of Visualized Segments}}
 \end{equation}
-A normal ventricle has a $\text{WMSI} = 1.0$. A score $> 1.7$ indicates extensive myocardial infarction and predicts adverse post-infarct cardiac remodeling.
+A normal ventricle has a WMSI near $1.0$. Higher scores reflect more extensive regional wall-motion abnormality, but do not independently establish infarct extent or predict an individual's remodeling.
 
 \newpage
 \section{Doppler Hemodynamics and Quantitative Physics}
@@ -265,11 +262,11 @@ Rearranging for target velocity $v$:
 The Doppler equation requires knowledge of $\cos\theta$:
 \begin{itemize}[leftmargin=*]
     \item When the ultrasound beam is \textbf{strictly parallel to blood flow} ($\theta = 0^\circ$ or $180^\circ$), $\cos\theta = 1.0$, and the calculated velocity is $100\%$ accurate.
-    \item If $\theta = 20^\circ$, $\cos(20^\circ) = 0.94$, introducing an acceptable $6\%$ underestimation.
-    \item If $\theta = 60^\circ$, $\cos(60^\circ) = 0.50$, causing a catastrophic \textbf{$50\%$ underestimation} of true velocity.
+    \item If angle correction is omitted at $20^\circ$, the measured shift is about $6\%$ lower than the aligned shift.
+    \item At $60^\circ$, the measured shift is half the shift that would occur with parallel alignment; accurate velocity estimation depends on correcting for angle.
     \item If the beam is perpendicular ($\theta = 90^\circ$), $\cos(90^\circ) = 0$, detecting zero Doppler shift.
 \end{itemize}
-In cardiac echocardiography (unlike vascular carotid ultrasound), \textbf{angle correction tools are forbidden} because flow is 3D and complex; the sonographer must manipulate the probe to align the acoustic beam directly parallel to the flow vector ($\theta \le 15\text{--}20^\circ$).
+In cardiac echocardiography, Doppler alignment is optimized by probe position and acoustic window. Angle correction is generally not applied to valvular jet velocities; poor alignment can underestimate velocity, so acquire from multiple windows when needed.
 \end{notebox}
 
 \subsection{Spectral Doppler Modalities: CW versus PW Doppler}
@@ -285,9 +282,9 @@ In cardiac echocardiography (unlike vascular carotid ultrasound), \textbf{angle 
 \addlinespace
 \textbf{Transducer Architecture} & Single crystal array alternating between transmit and receive. & Two dedicated piezoelectric crystals: one continuously transmits, one continuously receives. \\
 \addlinespace
-\textbf{Velocity Limitation} & \textbf{Subject to Aliasing:} Maximum velocity limited by Nyquist limit: $v_{\text{max}} = \frac{c \cdot PRF}{4 f_0}$. Max velocity typically $1.5\text{--}2.0\,\text{m/s}$. & \textbf{No Nyquist Limit:} Measures ultra-high velocities without aliasing (up to $8\text{--}10\,\text{m/s}$). \\
+\textbf{Velocity limitation} & Subject to aliasing; maximum measurable velocity depends on depth, PRF, frequency, and angle. & No pulsed-wave Nyquist limit; range ambiguity remains. \\
 \addlinespace
-\textbf{Primary Clinical Use} & Low-velocity laminar flow at specific sites: LVOT VTI, mitral inflow ($E, A$), pulmonary veins, Tissue Doppler. & High-velocity stenotic or regurgitant jets: aortic stenosis ($> 4\,\text{m/s}$), mitral regurgitation ($5\text{--}6\,\text{m/s}$), tricuspid regurgitation. \\
+\textbf{Primary clinical use} & Localized lower-velocity flow, such as LVOT VTI and mitral inflow. & High-velocity stenotic and regurgitant jets; interpretation integrates multiple measures and clinical context. \\
 \bottomrule
 \end{tabular}
 \caption{Physical comparison between Pulsed-Wave (PW) and Continuous-Wave (CW) Doppler.}
@@ -473,30 +470,22 @@ Diastole encompasses the period during which the left ventricle relaxes, fills w
 \subsubsection{Mitral Inflow Spectral Doppler}
 From the A4C view, a $1\text{--}3\,\text{mm}$ PW sample volume is positioned between the tips of the mitral leaflets:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{$E$ Wave:} Peak velocity of early diastolic filling ($60\text{--}100\,\text{cm/s}$).
-    \item \textbf{$A$ Wave:} Peak velocity of late atrial contraction ($40\text{--}80\,\text{cm/s}$).
-    \item \textbf{$E/A$ Ratio:} Normal range $0.8\text{ to }2.0$.
-    \item \textbf{Deceleration Time ($DT$):} Time required for early $E$ wave velocity to extrapolate to baseline zero (normal $160\text{--}220\,\text{ms}$).
+    \item \textbf{$E$ wave:} Peak velocity of early diastolic filling; values vary with age, heart rate, loading, and rhythm.
+    \item \textbf{$A$ wave:} Peak velocity during atrial contraction; it is absent in atrial fibrillation and changes with age and loading.
+    \item \textbf{$E/A$ ratio:} Interpret with age, rhythm, and other measures; the ratio alone does not grade diastolic function or filling pressure.
+    \item \textbf{Deceleration time ($DT$):} Time for the early filling wave to return toward baseline; interpret with the full diastolic assessment.
 \end{itemize}
 
 \subsubsection{Tissue Doppler Imaging (TDI) of the Mitral Annulus}
 While conventional spectral Doppler tracks high-velocity, low-amplitude blood flow, TDI filters out erythrocyte signals to capture \textbf{low-velocity, high-amplitude myocardial motion}:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{$e'$ (Early Diastolic Annular Velocity):} Reflects active myocardial relaxation rate. Normal septal $e' \ge 7\,\text{cm/s}$; lateral $e' \ge 10\,\text{cm/s}$.
+    \item \textbf{$e'$ (early diastolic annular velocity):} Reflects longitudinal annular motion and myocardial relaxation; reference values vary with age and measurement site.
     \item \textbf{$a'$ (Late Diastolic Velocity):} Reflects atrial contraction myocardial excursion.
-    \item \textbf{$s'$ (Systolic Annular Velocity):} Quantifies longitudinal LV systolic function (normal $> 8\text{--}9\,\text{cm/s}$).
+    \item \textbf{$s'$ (systolic annular velocity):} Provides a measure of longitudinal systolic motion; interpret with other measures of LV function.
 \end{itemize}
 
-\subsubsection{The \texorpdfstring{$E/e'$}{E/e'} Ratio as a Surrogate of Left Atrial Pressure}
-Transmitral $E$ velocity and annular $e'$ reflect interacting effects of loading conditions and myocardial relaxation. The $E/e'$ ratio can contribute to estimation of left-sided filling pressure, but it does not directly measure pressure and should be interpreted with other echocardiographic findings and clinical context. A commonly cited population-level relation is:
-\begin{equation}
-    \text{Mean PCWP} \approx 1.24 \cdot \left( \frac{E}{e'} \right) + 1.9
-\end{equation}
-\begin{itemize}[leftmargin=*]
-    \item Average $E/e' < 8$ generally supports normal filling pressure in appropriate settings.
-    \item Average $E/e' = 8\text{ to }14$ is indeterminate and calls for additional parameters.
-    \item Average $E/e' > 14$ supports elevated filling pressure when applicable; it is not diagnostic by itself.
-\end{itemize}
+\subsubsection{The \texorpdfstring{$E/e'$}{E/e'} Ratio in Filling-Pressure Assessment}
+Transmitral $E$ velocity and annular $e'$ reflect interacting effects of loading conditions and myocardial relaxation. The $E/e'$ ratio contributes to estimation of left-sided filling pressure but does not directly measure pressure. Apply current ASE recommendations and interpret it with rhythm, valve disease, other echocardiographic variables, and clinical context; a simple regression equation or isolated cutoff is not a universal pressure estimate.
 
 \subsubsection{Tricuspid Regurgitation Peak Velocity (\texorpdfstring{$TR\,V_{\text{max}}$}{TR Vmax}) and SPAP}
 Elevated LA pressure causes retrograde passive congestion through the pulmonary capillary bed, producing pulmonary hypertension. The peak velocity of the tricuspid regurgitant jet reflects Systolic Pulmonary Artery Pressure ($sPAP$):
@@ -509,7 +498,7 @@ where Right Atrial Pressure ($RAP$) is estimated from IVC diameter and respirato
     \item $\text{IVC} > 2.1\,\text{cm}$ and collapses $< 50\%$ with sniff $\implies RAP = 15\,\text{mmHg}$ ($10\text{--}20\,\text{mmHg}$).
     \item Intermediate combinations $\implies RAP = 8\,\text{mmHg}$.
 \end{itemize}
-A $TR\,V_{\text{max}} > 2.8\,\text{m/s}$ indicates elevated pulmonary pressures ($sPAP > 35\,\text{mmHg}$).
+A raised $TR\,V_{\text{max}}$ can support suspicion of pulmonary hypertension but does not establish it alone. A weak or absent tricuspid regurgitation signal does not exclude pulmonary hypertension.
 
 \subsubsection{Left Atrial Volume Index (\texorpdfstring{$LAVI$}{LAVI})}
 Biplane disk summation measurement of maximum LA volume at end-systole (prior to mitral opening), indexed to BSA:
@@ -543,11 +532,11 @@ Modern TEE probes utilize a \textbf{multiplane phased-array transducer} mounted 
 \toprule
 \textbf{Clinical Domain} & \textbf{Key Diagnostic Indications} & \textbf{Technical Hallmark on TEE} \\
 \midrule
-\textbf{Cardioembolic Source} & Evaluation for thrombus prior to electrical cardioversion or catheter ablation of atrial fibrillation. & Unobstructed visualization of the \textbf{Left Atrial Appendage (LAA)} at $45^\circ\text{ to }90^\circ$; PW Doppler LAA emptying velocity $< 20\,\text{cm/s}$ identifies high thrombus risk. \\
+\textbf{Cardioembolic source} & Assessment for left atrial appendage thrombus before selected procedures or when clinically indicated. & TEE can assess the appendage from multiple planes. Low appendage emptying velocity is associated with stasis but does not diagnose thrombus by itself. \\
 \addlinespace
-\textbf{Aortic Pathology} & Acute aortic syndromes: Type A and Type B aortic dissection, intramural hematoma, penetrating ulcer. & Resolves true vs. false lumen, intimal flap motion, and involvement of coronary ostia without transport to CT. \\
+\textbf{Aortic pathology} & Assessment of selected acute aortic syndromes when TEE is appropriate. & TEE can assess the thoracic aorta and dissection features, but does not visualize every aortic segment; CT or MRI may be needed. \\
 \addlinespace
-\textbf{Infective Endocarditis} & Detection of valvular vegetations, perivalvular abscess, fistula, and leaflet perforation. & Detects small vegetations ($< 2\text{--}3\,\text{mm}$) missed by TTE; evaluates prosthetic valve ring dehiscence. \\
+\textbf{Infective endocarditis} & Assessment for vegetations and perivalvular complications when indicated. & TEE may detect findings not seen on TTE, but neither a negative TEE nor a small measured vegetation excludes infection in every case. \\
 \addlinespace
 \textbf{Intraoperative / Interventional Guidance} & Continuous monitoring during cardiopulmonary bypass surgery, TAVR, MitraClip (TEER), Watchman LAA closure. & Real-time guidance of transseptal puncture through fossa ovalis; precise millimeter positioning of clip devices. \\
 \bottomrule
@@ -556,15 +545,14 @@ Modern TEE probes utilize a \textbf{multiplane phased-array transducer} mounted 
 \label{tab:echo_tee_indications}
 \end{figure}
 
-\begin{notebox}[Absolute Contraindications to TEE]
-Because TEE requires esophageal intubation, absolute contraindications include:
+\begin{notebox}[Contraindications and precautions for TEE]
+Esophageal pathology can increase risk from probe insertion. Important contraindications and precautions include:
 \begin{itemize}[leftmargin=*]
-    \item Known esophageal stricture, stenosis, diverticulum (Zenker's), or tumor.
-    \item Recent esophageal perforation, laceration, or acute upper gastrointestinal hemorrhage.
-    \item Esophageal varices with active bleeding or unstable vascular anatomy.
-    \item Severe cervical spine instability preventing safe neck flexion.
+    \item Esophageal stricture, diverticulum, tumor, prior surgery, or other structural abnormality requires assessment before probe insertion.
+    \item Recent perforation, active upper gastrointestinal bleeding, or cervical spine injury may make TEE unsafe.
+    \item Esophageal varices and cervical spine disease require individualized risk assessment; they are not automatically absolute contraindications in every case.
 \end{itemize}
-Continuous bite-block placement, topical pharyngeal anesthesia (lidocaine), and conscious sedation with pulse oximetry monitoring are mandatory.
+Use an appropriate bite block and follow the facility's sedation, airway, monitoring, and topical anesthesia protocol. Sedation plans depend on the patient and procedure.
 \end{notebox}
 
 \subsection{Standard Multiplane TEE Imaging Planes}
@@ -582,7 +570,7 @@ A comprehensive TEE examination records 28 standardized multiplane views categor
     \end{itemize}
     \item \textbf{Transgastric Views ($35\text{--}45\,\text{cm}$):} Probe advanced into the gastric fundus and anteflexed.
     \begin{itemize}
-        \item \textbf{TG Mid-Papillary Short Axis ($0^\circ$):} Cross-section of all 6 mid-LV segments; gold standard for continuous intraoperative ischemia monitoring.
+        \item \textbf{TG mid-papillary short axis ($0^\circ$):} Cross-section of the mid-LV that can support assessment of regional wall motion during surgery when image quality permits.
         \item \textbf{TG Two-Chamber ($90^\circ$):} Inferior and anterior LV walls, mitral subvalvular apparatus.
     \end{itemize}
     \item \textbf{Deep Transgastric Views ($45\text{--}50\,\text{cm}$):} Advanced deep into stomach and strongly anteflexed; aligns Doppler beam directly parallel to the LVOT and aortic valve for accurate transaortic gradient measurement.
@@ -640,13 +628,13 @@ Global Longitudinal Strain (GLS) is computed by averaging the peak systolic stra
 \toprule
 \textbf{Clinical Application} & \textbf{Diagnostic Strain Hallmark} & \textbf{Pathophysiological Significance} \\
 \midrule
-\textbf{Aortic Stenosis Decision-Making} & Depressed $\text{GLS} > -15\%$ in asymptomatic severe AS with normal LVEF. & Reflects subendocardial fibrosis due to chronic pressure overload; identifies patients who benefit from early surgical or transcatheter valve replacement. \\
+\textbf{Aortic stenosis} & Reduced GLS may be associated with myocardial dysfunction in a patient with severe AS. & GLS may contribute to risk assessment; it is not by itself an indication for valve intervention. \\
 \addlinespace
 \textbf{Cardiac Amyloidosis} & \textbf{``Apical Sparing'' Pattern:} Severe reduction of basal and mid-ventricular strain with preserved, normal strain at the apex. & A supportive but non-specific pattern that can raise suspicion for cardiac amyloidosis; it also occurs in other conditions and requires correlation with clinical, laboratory, and other imaging findings. $\text{Ratio} = \frac{\text{Average Apical Strain}}{\text{Basal} + \text{Mid Strain}} > 1.0$. \\
 \addlinespace
-\textbf{Cardio-Oncology (Cardiotoxicity Monitoring)} & \textbf{Relative drop in $\text{GLS} > 15\%$} from pre-chemotherapy baseline, even when LVEF remains completely normal. & Detects subclinical subendocardial myocyte necrosis caused by anthracyclines (doxorubicin) or trastuzumab (Herceptin) months before irreversible drop in $EF$ occurs. \\
+\textbf{Cardio-oncology} & A relative GLS decline greater than $15\%$ from baseline can support detection of subclinical cancer therapy-related cardiac dysfunction, even when LVEF is preserved. & Interpret with LVEF, image quality, treatment, and clinical context; GLS does not directly measure myocyte necrosis. \\
 \addlinespace
-\textbf{Hypertrophic Cardiomyopathy (HCM)} & Marked regional strain reduction ($> -10\%$) localized specifically to the hypertrophied septum. & Differentiates pathological HCM from physiological athletic concentric remodeling (which exhibits uniform normal GLS). \\
+\textbf{Hypertrophic cardiomyopathy} & Regional strain abnormalities may occur in hypertrophied segments. & Strain can support characterization but cannot alone distinguish HCM from athletic remodeling or establish diagnosis. \\
 \bottomrule
 \end{tabular}
 \caption{Major clinical diagnostic applications of speckle-tracking strain imaging.}

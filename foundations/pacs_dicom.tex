@@ -2,7 +2,7 @@
 
 \label{ch:ch09_pacs_dicom}
 
-Every medical image you view is stored, transmitted, and displayed using a sophisticated digital infrastructure. PACS (Picture Archiving and Communication System) and DICOM (Digital Imaging and Communications in Medicine) are the backbone of modern radiology. Understanding these systems is essential for any clinician who works with images.
+Most contemporary medical imaging is stored, transmitted and displayed using digital infrastructure. PACS (Picture Archiving and Communication System) and DICOM (Digital Imaging and Communications in Medicine) are central to modern radiology. Understanding these systems is useful for clinicians who work with images.
 
 
 \section*{1. Why Are Images Digital? --- A Patient's Perspective}
@@ -16,7 +16,7 @@ In the past, X-ray images were printed on large sheets of film that had to be st
 
 Today, most medical images are acquired digitally or digitized. They are stored electronically on secure servers, can be viewed simultaneously by multiple doctors at different locations, and can be compared instantly with previous studies. This means:
 \begin{itemize}
-    \item Your images are available within minutes of the scan being completed.
+    \item Images may become available soon after acquisition, depending on transfer, processing and facility workflow.
     \item If you change hospitals, your images can be transferred electronically.
     \item Your doctor can review your images on a screen in the clinic, in the operating theatre, or on a secure tablet.
     \item Backups reduce the risk of loss, but failures, cyberattacks and incorrect indexing can still make images unavailable.
@@ -58,7 +58,7 @@ DICOM organises data in a hierarchy:
 \hline
 1 & Patient & The individual being imaged (one patient can have many studies). \\
 \hline
-2 & Study & A single examination (e.g., ``CT chest with contrast on 15 March 2026''). One study can contain many series. \\
+2 & Study & Usually an imaging encounter (e.g., ``CT chest with contrast on 15 March 2026''). One study can contain many series. \\
 \hline
 3 & Series & A group of images acquired with the same technique (e.g., ``axial 3mm chest CT'' is one series; ``coronal reformats'' is another). \\
 \hline
@@ -68,7 +68,7 @@ DICOM organises data in a hierarchy:
 \end{table}
 
 \begin{pearlbox}[Always check the patient and study identifiers]
-Before interpreting any image, verify the patient name, date of birth, and study date on the DICOM header. Mislabelled or mismatched studies are a leading cause of misdiagnosis. When in doubt, go back to the source.
+Before interpreting an image, reconcile the displayed patient and study identifiers with the order and available source records. A mismatch can lead to serious patient-safety errors; resolve discrepancies before relying on the study.
 \end{pearlbox}
 
 \subsection*{Key DICOM Tags for Clinical Practice}
@@ -216,7 +216,7 @@ One of the most powerful features of PACS is the ability to instantly retrieve a
 \end{itemize}
 
 \begin{warnbox}[Always compare with priors]
-A small lung nodule on today's CT may have been present on an earlier CT; a normal chest radiograph cannot reliably exclude such a small nodule. Without comparison, you may subject a patient to unnecessary invasive investigation. Always check for prior imaging before reporting a finding as new.
+A small lung nodule on today's CT may have been present on an earlier CT; a normal chest radiograph cannot reliably exclude such a small nodule. Relevant prior imaging can clarify whether a finding is new or stable. Review available priors when relevant, while ensuring urgent interpretation is not delayed.
 \end{warnbox}
 
 

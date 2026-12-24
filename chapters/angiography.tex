@@ -16,7 +16,7 @@ The catalogue includes diseases, characteristic imaging findings, and associated
 
 \section{Introduction and Historical Evolution of Vascular Imaging}
 
-Angiography is the radiographic visualization of internal blood vessels following the administration of a radiopaque contrast agent. Unlike non-invasive vascular modalities that provide static anatomical cross-sections, catheter angiography delivers real-time, dynamic, high-magnification luminal maps with millisecond temporal resolution and sub-millimeter spatial fidelity, enabling immediate therapeutic intervention within the same procedural session.
+Angiography visualizes blood vessels using contrast and imaging. Catheter angiography provides dynamic projections with spatial and temporal resolution determined by the equipment, acquisition settings, and procedure. Because vascular access is already established, selected diagnostic procedures can proceed to endovascular treatment during the same session.
 
 \subsection{Historical Milestones in Catheter Angiography}
 
@@ -24,7 +24,7 @@ Angiography is the radiographic visualization of internal blood vessels followin
     \item \textbf{1927 (Egas Moniz and Cerebral Angiography):} Portuguese neurologist António Egas Moniz pioneered direct percutaneous carotid artery puncture and injected sodium iodide to visualize the cerebral circulation on static radiographic glass plates, earning the 1949 Nobel Prize in Physiology or Medicine.
     \item \textbf{1953 (Sven-Ivar Seldinger and Percutaneous Access):} Swedish radiologist Sven-Ivar Seldinger revolutionized interventional medicine by introducing the guidewire-exchange technique. By replacing large-bore trocars with a three-step method (needle puncture, guidewire advancement, catheter introduction), the Seldinger technique transformed vascular catheterization from a traumatic open surgical exposure into a safe, percutaneous outpatient procedure.
     \item \textbf{1964 (Charles Dotter and Transluminal Angioplasty):} Charles Dotter dilating a stenotic superficial femoral artery using coaxial teflon catheters marked the birth of modern Interventional Radiology, establishing the paradigm that image-guided catheterization could cure vascular pathology without open surgery.
-    \item \textbf{Late 1970s (Mistretta and Digital Subtraction Angiography):} Charles Mistretta and colleagues at the University of Wisconsin developed real-time Digital Subtraction Angiography (DSA). By digitizing video signals from X-ray image intensifiers and performing real-time digital matrix subtraction, DSA eliminated overlying osseous and soft-tissue background structures, amplifying iodine contrast resolution by an order of magnitude.
+    \item \textbf{Late 1970s (Mistretta and Digital Subtraction Angiography):} Charles Mistretta and colleagues at the University of Wisconsin developed real-time Digital Subtraction Angiography (DSA). By digitizing X-ray images and subtracting a pre-contrast mask from contrast-enhanced images, DSA suppresses much of the overlying bone and soft-tissue background, improving visualization of contrast-filled vessels. Motion and other acquisition differences can leave subtraction artifacts.
     \item \textbf{2000s--Present (Flat-Panel Detectors, Cone-Beam CT, and Robotics):} The introduction of large-area amorphous silicon dynamic flat-panel detectors (FPD), motorized C-arm rotational cone-beam CT (CBCT), and robotic catheter navigators has expanded interventional suites into comprehensive endovascular operating theaters.
 \end{itemize}
 
@@ -70,7 +70,7 @@ If a simple linear subtraction were performed:
 The subtraction signal $S_{\text{linear}}$ remains strongly modulated by the background term $e^{-\mu_b x_b}$. Consequently, an identical vessel containing the same concentration of iodine would appear bright when projected over radiolucent lung tissue (small $\mu_b x_b$), but completely invisible when projected behind a dense lumbar vertebra or pelvic bone (large $\mu_b x_b$).
 
 \subsubsection{Derivation of the Logarithmic Subtraction Algorithm}
-To completely eliminate background tissue dependence, modern DSA processors route the digitized detector output through a high-speed real-time \textbf{logarithmic lookup table (LUT)} prior to subtraction:
+In an idealized model, logarithmic transformation before subtraction cancels shared background attenuation. Real DSA systems and patient images are affected by motion, scatter, beam hardening, detector response, and other processing effects:
 \begin{equation}
     J_{\text{mask}}(x,y) = \ln\left[ I_{\text{mask}}(x,y) \right] = \ln(I_0) - \mu_b x_b - \mu_{\text{blood}} t_v
 \end{equation}
@@ -85,7 +85,7 @@ Substituting Equations (5) and (6):
 \begin{equation}
     S_{\text{DSA}}(x,y) = \left[ \ln(I_0) - \mu_b x_b - \mu_{\text{blood}} t_v \right] - \left[ \ln(I_0) - \mu_b x_b - \mu_{\text{iodine}} t_v \right]
 \end{equation}
-Notice that the incident beam intensity $\ln(I_0)$ and the background anatomical term $\mu_b x_b$ cancel identically:
+In this simplified model, the incident beam intensity $\ln(I_0)$ and the shared background term $\mu_b x_b$ cancel:
 \begin{equation}
     S_{\text{DSA}}(x,y) = \left( \mu_{\text{iodine}} - \mu_{\text{blood}} \right) \cdot t_v
 \end{equation}
@@ -93,12 +93,12 @@ Notice that the incident beam intensity $\ln(I_0)$ and the background anatomical
 \begin{notebox}[Properties of the Logarithmic Subtraction Signal]
 Equation (9) establishes the fundamental operating principles of DSA:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Complete Background Invariance:} The displayed signal intensity is strictly independent of patient thickness, overlying bone density, or soft-tissue variation.
-    \item \textbf{Direct Proportionality to Vessel Caliber and Iodine Concentration:} Because $\mu_{\text{iodine}} = (\mu/\rho)_{\text{iodine}} \cdot C_{\text{iodine}}$, the subtraction signal is directly proportional to the projected thickness of the vessel lumen ($t_v$) and the local iodine mass concentration ($C_{\text{iodine}}$):
+    \item \textbf{Background Suppression:} Subtraction suppresses anatomy that is unchanged between mask and contrast frames. Residual background and motion artifacts can remain.
+    \item \textbf{Dependence on Iodine Signal:} In the simplified model, signal increases with iodine concentration and projected vessel thickness. In practice, measured signal also depends on acquisition and processing factors:
     \begin{equation}
         S_{\text{DSA}} \propto C_{\text{iodine}} \cdot t_v
     \end{equation}
-    \item \textbf{Contrast Dynamic Range Enhancement:} Because all high-amplitude background structural noise is removed, the remaining vascular signal can be electronically amplified by a factor of 8 to 32 using display window and level controls without saturating the display monitor.
+    \item \textbf{Display Contrast:} Window and level adjustments can make residual vascular signal easier to inspect, but do not remove quantum noise or guarantee visibility in all projections.
 \end{enumerate}
 \end{notebox}
 
@@ -122,7 +122,7 @@ Modern angiography suites utilize solid-state \textbf{indirect flat-panel detect
 \begin{itemize}[leftmargin=*]
     \item \textbf{Scintillator Layer:} Columnar thallium-doped cesium iodide crystals ($\text{CsI:Tl}$, $500\text{--}600\,\mu\text{m}$ thick) channel light directly forward onto an amorphous silicon ($\text{a-Si}$) photodiode array, maximizing light collection while suppressing lateral scatter.
     \item \textbf{Pixel Pitch and Dynamic Range:} Pixel sizes range from $150\,\mu\text{m}$ to $200\,\mu\text{m}$ over an active detector area of $30 \times 40\,\text{cm}$ or $40 \times 40\,\text{cm}$. The analog-to-digital converter (ADC) digitizes image data with \textbf{16-bit depth} ($65{,}536$ discrete grayscale levels), delivering the extreme dynamic range necessary to resolve faint iodine opacification immediately adjacent to dense bone.
-    \item \textbf{Zero Geometric Distortion:} Unlike legacy vacuum image intensifiers that suffered from S-distortion, pincushion distortion, and vignetting, solid-state FPDs are mathematically flat, providing uniform spatial resolution across the entire field of view and allowing quantitative endovascular calibration.
+    \item \textbf{Geometric Performance:} Flat-panel detectors avoid several image-intensifier distortion modes. Spatial resolution and geometric accuracy still vary across the field of view and require calibration for quantitative measurements.
 \end{itemize}
 
 \subsection{Biplane Angiography Systems}
@@ -131,7 +131,7 @@ In neurointervention and pediatric cardiology, \textbf{biplane angiography} util
 \begin{equation}
     \text{Frontal Plane (AP / Oblique)} \quad \perp \quad \text{Lateral Plane}
 \end{equation}
-A single bolus injection of contrast opacifies the cerebral or coronary vasculature in two orthogonal planes simultaneously, reducing total procedure time, halving patient contrast volume, and enabling spatial navigation during aneurysm coiling, arteriovenous malformation (AVM) embolization, and acute stroke thrombectomy.
+A single bolus can be imaged in two orthogonal planes, which may reduce repeat injections and support navigation during selected neurovascular or pediatric cardiac procedures. Contrast use and procedure time depend on the case and acquisition protocol.
 
 \newpage
 \section{The Seldinger Technique, Vascular Access, and Catheter Mechanics}
@@ -161,7 +161,7 @@ The cornerstone of modern endovascular intervention is safe, percutaneous access
 \addlinespace
 \textbf{Common Femoral Artery (CFA)} & Puncture over the medial third of the femoral head, below the inguinal ligament and above the CFA bifurcation into SFA and profunda femoris. & Accommodates large-bore sheaths ($6\text{--}24\,\text{Fr}$) for EVAR, TAVR, and complex visceral interventions.\newline \textit{Pitfalls:} High puncture ($>$ inguinal ligament) risks fatal retroperitoneal hematoma; low puncture ($<$ bifurcation) risks pseudoaneurysm and AV fistula. \\
 \addlinespace
-\textbf{Transradial Artery Access (TRA)} & Puncture of the radial artery $1\text{--}2\,\text{cm}$ proximal to the radial styloid process. Prior assessment via Barbeau or Allen test to confirm palmar arch collateral patency. & Gold standard for coronary and neuro-endovascular interventions. Eliminates retroperitoneal bleeding; allows immediate patient ambulation.\newline \textit{Pitfalls:} Spasm (mitigated with intra-arterial verapamil/nitroglycerin), radial artery occlusion, limited to $\le 6\text{--}7\,\text{Fr}$ devices. \\
+\textbf{Transradial Artery Access (TRA)} & Puncture of the radial artery $1\text{--}2\,\text{cm}$ proximal to the radial styloid process. Collateral hand circulation is assessed according to local practice and patient factors. & Widely used for coronary procedures and used in selected other interventions. Avoids femoral-access retroperitoneal bleeding and often allows earlier ambulation, but has access-specific risks and limitations.\newline \textit{Pitfalls:} Spasm (mitigated with intra-arterial verapamil/nitroglycerin), radial artery occlusion, limited to $\le 6\text{--}7\,\text{Fr}$ devices. \\
 \bottomrule
 \end{tabular}
 \caption{Comparison of primary percutaneous vascular access routes in interventional radiology.}
@@ -199,6 +199,7 @@ Equation (13) demonstrates that volumetric flow rate is proportional to the \tex
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.8cm}p{5.5cm}p{5.5cm}}
 \toprule
 \textbf{Catheter Name} & \textbf{Distal Tip Geometry} & \textbf{Primary Clinical Vascular Indications} \\
 \midrule
@@ -237,9 +238,9 @@ Iodine ($Z = 53$) provides high photoelectric absorption of diagnostic X-rays du
 \midrule
 \textbf{High-Osmolar (HOCM)} & Ionic monomer ($3:2$ ratio) & $1500\text{--}2000$ & Diatrizoate (Renografin). High incidence of vasodilation, intense burning sensation, and nephrotoxicity. Largely obsolete in modern vascular practice. \\
 \addlinespace
-\textbf{Iso-Osmolar (IOCM)} & Non-ionic dimer ($6:1$ ratio) & $\approx 290$ & Iodixanol (Visipaque). Perfectly isotonic to human blood plasma. Lowest incidence of contrast-induced acute kidney injury in high-risk patients. \\
+\textbf{Iso-Osmolar (IOCM)} & Non-ionic dimer ($6:1$ ratio) & $\approx 290$ & Iodixanol (Visipaque). Near-isosmolar to plasma. Clinical comparisons have not established a universal renal safety advantage over low-osmolar agents. \\
 \addlinespace
-\textbf{Low-Osmolar (LOCM)} & Non-ionic monomer ($3:1$ ratio) & $600\text{--}800$ & Iohexol (Omnipaque), Iopamidol (Isovue). Two to three times plasma osmolality ($290\,\text{mOsm/kg}$). Standard workhorse agent; excellent safety profile. \\
+\textbf{Low-Osmolar (LOCM)} & Non-ionic monomer ($3:1$ ratio) & $600\text{--}800$ & Iohexol (Omnipaque), Iopamidol (Isovue). Higher osmolality than plasma ($\approx 290\,\text{mOsm/kg}$). Commonly used; adverse effects and kidney risk depend on patient and clinical context. \\
 \bottomrule
 \end{tabular}
 \caption{Classification and physicochemical properties of iodinated contrast media.}
@@ -258,8 +259,8 @@ In patients with severe chronic renal failure (eGFR $< 30\,\text{mL/min/1.73m}^2
     \item \textbf{Rapid Dissolution:} $\text{CO}_2$ is $20$ times more soluble in blood than oxygen, dissolving rapidly into plasma bicarbonate and exhaled via the pulmonary circulation.
 \end{itemize}
 
-\begin{notebox}[Absolute Contraindication to \texorpdfstring{$\text{CO}_2$}{CO2} Angiography]
-Because gas bubbles can become trapped in the cerebral microcirculation causing vapor lock and ischemic cerebral infarction, \textbf{$\text{CO}_2$ angiography is absolutely contraindicated in the thoracic aorta, coronary arteries, and cerebral circulation above the diaphragm}. Furthermore, nitrous oxide ($\text{N}_2\text{O}$) general anesthesia must be discontinued during $\text{CO}_2$ injections because $\text{N}_2\text{O}$ diffuses rapidly into $\text{CO}_2$ bubbles, causing massive bubble expansion and fatal vascular air lock.
+\begin{notebox}[Safety Considerations for \texorpdfstring{$\text{CO}_2$}{CO2} Angiography]
+Because gas bubbles can become trapped in the cerebral microcirculation causing vapor lock and ischemic cerebral infarction, \textbf{Arterial $\text{CO}_2$ angiography is generally avoided above the diaphragm} because reflux or passage through a right-to-left shunt could cause cerebral gas embolism. Nitrous oxide can reduce $\text{CO}_2$ solubility and should not be combined with $\text{CO}_2$ angiography; follow device instructions and specialist protocols.
 \end{notebox}
 
 \subsection{Automatic Power Injector Mechanics}
@@ -302,8 +303,8 @@ where $P_d$ is the mean distal coronary pressure measured by a $0.014''$ optical
 \end{equation}
 \begin{itemize}[leftmargin=*]
     \item Normal coronary vessel: $FFR = 1.00$.
-    \item \textbf{Ischemic Threshold:} An $\mathbf{FFR \le 0.80}$ signifies hemodynamically significant, ischemia-inducing stenosis mandating revascularization (percutaneous coronary intervention, PCI).
-    \item Lesions with $FFR > 0.80$ can be safely deferred without adverse cardiac events.
+    \item \textbf{Ischemic Threshold:} An $\mathbf{FFR \le 0.80}$ is commonly considered physiologically significant and can support a revascularization decision in the appropriate clinical context.
+    \item Deferral of lesions with $FFR > 0.80$ is often appropriate, but management should account for symptoms, anatomy, and the overall clinical picture.
 \end{itemize}
 
 \subsubsection{Instantaneous Wave-Free Ratio (iFR)}
@@ -319,7 +320,7 @@ In peripheral arterial disease (aortoiliac, renal, and superficial femoral arter
 \begin{equation}
     \Delta P_{\text{systolic}} = P_{\text{proximal, peak}} - P_{\text{distal, peak}}
 \end{equation}
-A resting peak systolic gradient $\ge 10\text{--}15\,\text{mmHg}$, or a gradient $\ge 20\,\text{mmHg}$ following pharmacological vasodilatation (intra-arterial tolazoline, nitroglycerin, or papaverine), confirms hemodynamic significance and justifies endovascular stenting.
+Pressure gradients can help assess selected peripheral lesions, but interpretation depends on vascular bed, measurement technique, symptoms, and flow conditions. No single gradient threshold by itself establishes an indication for stenting.
 
 \newpage
 \section{Interventional Oncology and Embolotherapy}
@@ -332,6 +333,7 @@ Transcatheter embolotherapy is the intentional endovascular occlusion of a blood
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.8cm}p{5.5cm}p{5.5cm}}
 \toprule
 \textbf{Embolic Agent} & \textbf{Physical Mechanism} & \textbf{Primary Clinical Indications} \\
 \midrule
@@ -354,13 +356,13 @@ Transcatheter embolotherapy is the intentional endovascular occlusion of a blood
 
 \subsection{Transarterial Chemoembolization (TACE) for Hepatocellular Carcinoma}
 
-Transarterial Chemoembolization is the standard-of-care palliative treatment for intermediate-stage (BCLC Stage B) unresectable Hepatocellular Carcinoma (HCC).
+TACE is a recommended locoregional treatment for many patients with intermediate-stage (BCLC Stage B) unresectable hepatocellular carcinoma (HCC). Suitability depends on tumor burden, liver function, portal flow, performance status, and multidisciplinary assessment; other locoregional or systemic options may be appropriate.
 
 \subsubsection{The Dual Hepatic Perfusion Rationale}
 The liver possesses a unique dual blood supply:
 \begin{itemize}[leftmargin=*]
     \item Normal hepatic parenchyma receives $\approx 75\%$ of its blood flow from the \textbf{portal vein} and only $\approx 25\%$ from the \textbf{hepatic artery}.
-    \item Primary liver tumors (HCC) and hypervascular metastases derive \textbf{$95\text{--}100\%$ of their perfusion from the hepatic artery} via tumor neo-angiogenesis.
+    \item HCC is commonly predominantly supplied by the hepatic artery, although the degree of arterialization varies by lesion and patient.
 \end{itemize}
 Selectively delivering cytotoxic chemotherapy and embolic occlusion into the hepatic arterial branches feeding the tumor induces profound tumor ischemia and high local drug concentrations while sparing the portal vein-perfused non-tumorous liver.
 
@@ -380,7 +382,7 @@ SIRT delivers localized high-dose brachytherapy to unresectable liver tumors usi
     \begin{equation}
         \text{LSF} = \frac{\text{Total Counts in Lungs}}{\text{Total Counts in Lungs} + \text{Total Counts in Liver}} \times 100\%
     \end{equation}
-    An $\text{LSF} > 20\%$ risks fatal radiation pneumonitis, necessitating dose reduction or absolute cancellation of therapy.
+    Lung shunting is used with other dosimetric and clinical information to estimate lung dose and plan treatment. A fixed LSF threshold does not by itself determine treatment cancellation; product-specific limits and patient-specific dosimetry apply.
 \end{itemize}
 
 \newpage
@@ -406,7 +408,7 @@ Stents provide internal scaffolding to prevent acute elastic recoil and seal flo
 \subsubsection{Balloon-Expandable versus Self-Expanding Stents}
 \begin{itemize}[leftmargin=*]
     \item \textbf{Balloon-Expandable Stents (Cobalt-Chromium / Platinum-Chromium):} Mounted on a deflated balloon and expanded plastically. Offer high radial resistive strength and sub-millimeter landing precision; ideal for ostial lesions (renal, iliac, coronary). However, they permanently deform if crushed by external compression.
-    \item \textbf{Self-Expanding Stents (Nitinol -- Nickel Titanium Shape Memory Alloy):} Constrained inside a delivery sheath. Upon retraction of the sheath at human body temperature ($37^\circ\text{C}$), the thermal shape memory effect causes the stent to expand elastically to its pre-formed diameter. Capable of withstanding external crush and deformation, making nitinol stents mandatory in the superficial femoral artery (SFA) across the knee joint and in the carotid artery.
+    \item \textbf{Self-Expanding Stents (Nitinol -- Nickel Titanium Shape Memory Alloy):} Constrained inside a delivery sheath. Upon retraction of the sheath at human body temperature ($37^\circ\text{C}$), the thermal shape memory effect causes the stent to expand elastically to its pre-formed diameter. Capable of withstanding external crush and deformation, so stent choice depends on the vessel, lesion, device instructions, and clinical context; no single material is mandatory for all such lesions.
 \end{itemize}
 
 \subsection{Mechanical and Aspiration Thrombectomy}
@@ -420,11 +422,11 @@ In acute vascular occlusions (acute ischemic stroke, massive pulmonary embolism,
 \toprule
 \textbf{Clinical Indication} & \textbf{Device Technology \& Mechanism} & \textbf{Reperfusion Score / Therapeutic Target} \\
 \midrule
-\textbf{Acute Deep Vein Thrombosis (DVT)} & \textbf{Catheter-Directed Thrombolysis (CDT) and Mechanical Thrombectomy (ClotTriever):} Infusion of rt-PA ($0.5\text{--}1.0\,\text{mg/hr}$) via multi-sidehole catheter combined with mechanical coring. & Prevents post-thrombotic syndrome (PTS), preserves venous valve architecture, and restores iliofemoral venous patency. \\
+\textbf{Selected Iliofemoral DVT} & Catheter-directed thrombolysis or mechanical thrombectomy may be considered for selected patients, such as those with severe symptoms or limb threat and acceptable bleeding risk. & These procedures can improve early symptoms and venous patency in selected cases; they are not routine for all DVT and do not reliably prevent post-thrombotic syndrome. \\
 \addlinespace
-\textbf{Acute Ischemic Stroke (EVT)} & \textbf{Stent-Retrievers (Solitaire, Trevo) and Direct Aspiration (Penumbra):} Deployed across cerebral large vessel occlusion (M1 MCA, ICA terminus). Clot embeds into nitinol struts; stent and aspiration catheter withdrawn under continuous negative pressure. & \textbf{TICI Score (Thrombolysis in Cerebral Infarction):} Target $\text{mTICI} \ge 2\text{b/3}$ (complete microvascular reperfusion) within the $0\text{--}24\,\text{hour}$ therapeutic window. \\
+\textbf{Acute Ischemic Stroke (EVT)} & \textbf{Stent-Retrievers (Solitaire, Trevo) and Direct Aspiration (Penumbra):} Deployed across cerebral large vessel occlusion (M1 MCA, ICA terminus). Clot embeds into nitinol struts; stent and aspiration catheter withdrawn under continuous negative pressure. & \textbf{TICI Score (Thrombolysis in Cerebral Infarction):} Angiographic reperfusion of mTICI 2b or better is a common procedural goal. Endovascular thrombectomy within 6--24 hours is considered for selected patients meeting clinical and imaging criteria; mTICI 2b indicates substantial, not complete, reperfusion. \\
 \addlinespace
-\textbf{Massive Pulmonary Embolism (PE)} & \textbf{Large-Bore Aspiration (Inari FlowTriever, Penumbra Lightning):} $20\text{--}24\,\text{Fr}$ catheters introduced via common femoral vein into main pulmonary artery. High-volume vacuum suction extracts massive central emboli without systemic tPA. & Immediate reduction of Right Ventricle-to-Left Ventricle (RV/LV) diameter ratio ($< 0.9$) and normalization of pulmonary arterial pressure. \\
+\textbf{Selected Higher-Risk Pulmonary Embolism} & Catheter-based aspiration or thrombectomy may be considered in selected patients based on hemodynamic status, bleeding risk, anatomy, and local expertise. & Published studies often report changes in surrogate measures such as RV/LV ratio; clinical outcome benefits and indications vary, and systemic thrombolysis is not automatically avoided. \\
 \bottomrule
 \end{tabular}
 \caption{Endovascular mechanical and aspiration thrombectomy platforms across vascular domains.}
@@ -436,7 +438,7 @@ In acute vascular occlusions (acute ischemic stroke, massive pulmonary embolism,
 
 \subsection{Endovascular Aneurysm Repair (EVAR and TEVAR)}
 
-Endovascular repair has superseded open surgical bypass for abdominal aortic aneurysms (AAA) and thoracic aortic aneurysms/dissections (TEVAR).
+Endovascular repair is an important option for abdominal and thoracic aortic disease. Open repair remains appropriate for some patients; the choice depends on anatomy, clinical fitness, life expectancy, device suitability, and patient preference.
 
 \subsubsection{Anatomical Suitability Criteria for Infrarenal EVAR}
 Successful EVAR requires strict anatomical anchoring zones:
@@ -485,9 +487,9 @@ TIPS creates an artificial low-resistance conduit through the liver parenchyma c
     \end{enumerate}
     \item \textbf{Hemodynamic Endpoint:} Reduction of Portosystemic Pressure Gradient (PSG):
     \begin{equation}
-        PSG = \text{Portal Vein Pressure} - \text{Right Atrial Pressure}
+        PSG = \text{Portal Vein Pressure} - \text{Systemic Venous Pressure}
     \end{equation}
-    Target $PSG < 12\,\text{mmHg}$ (or a $\ge 50\%$ reduction from baseline) permanently eliminates variceal rebleeding risk while minimizing the development of hepatic encephalopathy.
+    For TIPS placed for variceal bleeding, a post-procedure portal pressure gradient (typically measured from the portal vein to the IVC at the shunt outflow) below $12\,\text{mmHg}$ or a substantial reduction from baseline is associated with lower rebleeding risk, but does not eliminate it. Pressure targets and encephalopathy risk require individualized assessment.
 \end{itemize}
 
 \newpage
@@ -543,15 +545,15 @@ Due to prolonged fluoroscopic times, magnification, and repetitive acquisition r
 
 \subsection{Dosimetric Parameters}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Cumulative Air Kerma (CAK):} Total energy deposited in air at the Interventional Reference Point ($15\,\text{cm}$ from isocenter toward tube). CAK $> 5.0\,\text{Gy}$ triggers mandatory clinical skin monitoring; CAK $> 10.0\,\text{Gy}$ is a Joint Commission Sentinel Event.
+    \item \textbf{Cumulative Air Kerma (CAK):} Total energy deposited in air at the Interventional Reference Point ($15\,\text{cm}$ from isocenter toward tube). A cumulative air kerma at the reference point around $5\,\text{Gy}$ is a commonly used substantial radiation dose level that prompts post-procedure follow-up under local policy. This is an action threshold, not a guarantee of injury. The Joint Commission sentinel-event criterion has referred to cumulative peak skin dose above $15\,\text{Gy}$ to a single field over the specified monitoring period.
     \item \textbf{Kerma-Area Product (KAP):} Total radiation energy imparted to the patient ($\text{Gy}\cdot\text{cm}^2$), reflecting stochastic cancer induction risk.
 \end{itemize}
 
 \subsection{Staff Radiation Protection Protocols}
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{C-Arm Orientation:} The X-ray tube must always be \textbf{under the table}, directing backscatter downward toward operator lead aprons rather than upward into eyes and thyroid.
-    \item \textbf{Structural Shielding:} Ceiling-suspended lead-acrylic screens ($0.5\,\text{mm Pb}$) and table-side lead drapes ($0.5\,\text{mm Pb}$) must be positioned continuously between patient entry portal and operator.
-    \item \textbf{Pulse Rate Optimization:} Throttling acquisition runs from $30\,\text{fps}$ down to \textbf{$7.5\,\text{fps}$ or $4\,\text{fps}$ reduces patient and operator dose by $75\%$}.
+    \item \textbf{C-Arm Orientation:} When feasible, keeping the X-ray tube below the table can reduce staff scatter exposure; optimal C-arm orientation depends on the projection and procedure.
+    \item \textbf{Structural Shielding:} Use ceiling-suspended shields and table-side drapes when feasible, positioning them to intercept scatter while maintaining procedural access.
+    \item \textbf{Pulse Rate Optimization:} Reducing pulse or acquisition frame rate can lower radiation output when image quality remains adequate; the dose reduction depends on the system and protocol.
 \end{enumerate}
 
 \newpage

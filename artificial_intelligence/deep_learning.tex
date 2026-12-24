@@ -1,13 +1,13 @@
 \chapter{Deep Learning}
 \label{ch:deep_learning}
 
-Deep learning (DL), a subfield of machine learning, uses multi-layered artificial neural networks to learn hierarchical representations directly from raw data. Whereas classical machine learning in radiology relies on handcrafted features (such as texture or shape metrics in radiomics), deep learning performs end-to-end \textbf{representation learning} directly from pixels or voxels.
+Deep learning (DL), a subfield of machine learning, uses multilayer neural networks to learn representations from data. Many medical imaging systems take pixels or voxels as input, but may also use handcrafted features, metadata, or multiple modalities; performance depends on training data, labels, and evaluation design.
 
 \section{Convolutional Neural Networks (CNNs)}
-Convolutional neural networks (CNNs) remain foundational in medical computer vision because they exploit local spatial structure and translation equivariance. A standard CNN combines three core building blocks:
+Convolutional neural networks (CNNs) exploit local spatial structure and, through shared filters, are approximately translation equivariant. Architectures vary and need not contain all of these components:
 \begin{itemize}
     \item \textbf{Convolutional Layers:} Slide learnable filters (kernels) across an image or volume to compute \textbf{feature maps}. \textit{Early layers} respond to low-level primitives (edges, gradients, corners), whereas \textit{deeper layers} combine them into semantic patterns (e.g., pulmonary nodule margins, cortical sulci, or trabecular disruption).
-    \item \textbf{Pooling and Normalization Layers:} Downsample spatial dimensions (e.g., max pooling or strided convolutions) and stabilize activations, expanding the receptive field while reducing parameter count.
+    \item \textbf{Pooling, Striding, and Normalization:} Some networks downsample spatial dimensions or normalize activations. These choices affect receptive field, spatial detail, optimization, and computation; they do not invariably reduce parameter count.
     \item \textbf{Classification / Prediction Heads:} Aggregate high-level feature maps (often via global average pooling and fully connected layers) to output class probabilities, bounding boxes, or voxel-wise masks.
 \end{itemize}
 
@@ -15,9 +15,9 @@ Convolutional neural networks (CNNs) remain foundational in medical computer vis
 Modern imaging pipelines rely on several specialized architectures tailored to classification, segmentation, and global context modeling (Table~\ref{tab:dl_architectures}).
 
 \begin{itemize}
-    \item \textbf{ResNet (Residual Networks):} Introduce identity \textbf{skip connections} that bypass one or more layers, allowing gradients to flow smoothly during backpropagation and enabling very deep networks without degradation.
+    \item \textbf{ResNet (Residual Networks):} Use residual skip connections that help optimization and gradient flow in deeper networks; they do not guarantee that depth will improve performance or prevent degradation in every setting.
     \item \textbf{U-Net (Encoder--Decoder):} The workhorse architecture for medical image segmentation (e.g., brain tumors, cardiac chambers, or organs at risk in radiotherapy). A contracting encoder extracts multi-scale context, an expanding decoder restores full spatial resolution, and encoder--decoder skip connections preserve fine boundary localization.
-    \item \textbf{Vision Transformers (ViTs) and Hybrids:} Divide images into patches and apply \textbf{self-attention} to model long-range spatial relationships across the entire slice or 3D volume, increasingly combined with convolutional stems in radiology foundation models.
+    \item \textbf{Vision Transformers (ViTs) and Hybrids:} Often represent images as patches and use self-attention to model relationships. Context range, computational cost, and suitability for 3D data depend on architecture and implementation; convolutional hybrids are one design option.
 \end{itemize}
 
 \begin{table}[ht]
@@ -41,11 +41,11 @@ Deep learning models optimize network weights $\theta$ by minimizing a task-spec
 \begin{itemize}
     \item \textbf{Cross-Entropy Loss:} Standard objective for classification, penalizing confident misclassifications.
     \item \textbf{Dice Loss:} Directly optimizes spatial overlap ($2|P \cap G| / (|P| + |G|)$) between predicted mask $P$ and ground-truth mask $G$, making it well suited to imbalanced segmentation targets.
-    \item \textbf{Data Splitting and Leakage Prevention:} Datasets must be split at the \emph{patient level} (not slice level) into training, validation, and held-out external test sets to prevent optimistic bias.
-    \item \textbf{Data Augmentation and Transfer Learning:} Geometric and intensity augmentations (rotations, flips, contrast jitter) and pre-training on large-scale datasets improve generalization when labeled medical data are limited.
+    \item \textbf{Data Splitting and Leakage Prevention:} Keep images from the same patient and related examinations in one split, and separate all preprocessing/model selection from the final evaluation. Use external or temporal testing when feasible; these designs reduce leakage and optimism but do not eliminate bias.
+    \item \textbf{Data Augmentation and Transfer Learning:} Use augmentations only when they preserve clinically relevant anatomy and labels. Pretraining can help in some settings but does not guarantee better generalization and may transfer unwanted biases.
 \end{itemize}
 
 \section{Explainability and Clinical Limitations}
-A central barrier to clinical trust is the ``black box'' nature of deep networks. Post-hoc saliency methods such as \textbf{Grad-CAM} (Gradient-weighted Class Activation Mapping) visualize image regions that most influenced a classification. However, saliency maps show \emph{where} a model attended rather than \emph{why} it decided, and can highlight spurious shortcuts (e.g., portable-scanner markers or chest tubes) rather than true pathology. Rigorous external validation and human-in-the-loop oversight remain essential.
+A limitation is that complex model behavior may be difficult to inspect. Post-hoc saliency methods such as \textbf{Grad-CAM} visualize coarse regions associated with a prediction; they do not reliably reveal causal reasoning or prove that a model used valid pathology. Models can exploit shortcuts such as portable-scanner markers or chest tubes. Evaluate performance and failure modes on independent data, relevant subgroups, and intended workflows; human review does not compensate for an unsafe or poorly validated system.
 
 \clearpage

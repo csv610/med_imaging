@@ -6,18 +6,18 @@ Artificial intelligence (AI) is rapidly entering clinical radiology. It is not a
 
 
 \section*{1. Will AI Replace My Radiologist?}
-If you are a patient, the answer depends on the authorized intended use. AI in radiology is designed to assist radiologists, not replace them. Here is what AI can do:
+If you are a patient, the answer depends on the tool's authorized intended use. Many radiology AI tools assist clinicians; some narrowly defined systems have more autonomous uses. Examples of tasks include:
 \begin{itemize}
     \item \textbf{Triage}: Flag potentially critical findings (e.g., pneumothorax, intracranial hemorrhage) so that a radiologist sees them first.
     \item \textbf{Detection}: Highlight areas of concern that a radiologist should examine more closely.
-    \item \textbf{Measurement}: Automatically measure structures (tumor size, heart volume, bone density) faster and more reproducibly than manual measurement.
+    \item \textbf{Measurement}: Measure structures such as lesions, cardiac chambers or bone density; speed and reproducibility depend on the tool and task.
     \item \textbf{Quality assurance}: Identify when an image is suboptimal and needs to be repeated.
 \end{itemize}
 
-Some AI systems incorporate clinical history, but their reliable use of context remains limited. It cannot take responsibility for a diagnosis. Oversight depends on intended use and applicable clinical governance; some narrowly defined autonomous systems exist.
+Some AI systems incorporate clinical history, but their ability to use context reliably varies. Clinical responsibility and oversight depend on the tool's intended use, authorization and local governance.
 
 \begin{pearlbox}[AI is a tool, not a colleague]
-Think of AI as a very fast, very thorough assistant that highlights things you should look at. It does not make decisions; it helps you make better, faster decisions. The radiologist remains the clinician of record.
+An AI output is a prediction, measurement or recommendation, and may be wrong. Whether it supports a clinician or performs a more autonomous task depends on its authorized intended use and the clinical workflow. Check who reviews the result and who is responsible for follow-up.
 \end{pearlbox}
 
 
@@ -30,7 +30,7 @@ AI is the broadest term: any system that performs tasks that normally require hu
 ML is a subset of AI in which a system learns patterns from data rather than being explicitly programmed with rules. In radiology, ML algorithms learn to associate image features with clinical outcomes by training on large datasets of labeled images.
 
 \subsection*{Deep Learning (DL)}
-DL is a subset of ML that uses artificial neural networks with many layers (hence ``deep''). Convolutional neural networks (CNNs) are the dominant architecture for image analysis. DL can learn features directly from raw pixel data, eliminating the need for manual feature engineering.
+DL is a subset of ML that uses artificial neural networks with many layers (hence ``deep''). Convolutional neural networks and vision transformers are both used for image analysis, often in hybrid systems. DL can learn features from image data, although performance depends on training data, model design and task.
 
 \begin{table}[h]
 \centering
@@ -39,15 +39,15 @@ DL is a subset of ML that uses artificial neural networks with many layers (henc
 \hline
 \textbf{Term} & \textbf{Description} \\
 \hline
-Artificial Intelligence (AI) & Any system performing intelligent tasks (broadest term). \\
+Artificial Intelligence (AI) & Broad field of systems performing tasks associated with human intelligence. \\
 \hline
-Computer Vision & AI that interprets visual information (used in image analysis). \\
+Machine Learning (ML) & AI methods that learn patterns from data. \\
 \hline
-Deep Learning (DL) & ML using multi-layer neural networks (e.g., CNNs for images, transformers for text). \\
+Deep Learning (DL) & ML using multi-layer neural networks. \\
 \hline
-Machine Learning (ML) & AI systems that learn from data. \\
+Computer Vision & Methods for analyzing visual information, including medical images. \\
 \hline
-Natural Language Processing (NLP) & AI that understands and generates human language (used in report analysis). \\
+Natural Language Processing (NLP) & Methods for analyzing or generating human language, including reports. \\
 \hline
 \end{tabular}
 \end{table}
@@ -59,16 +59,16 @@ Natural Language Processing (NLP) & AI that understands and generates human lang
 The most common approach in medical imaging. The algorithm is trained on a large dataset of images that have been labeled by experts (e.g., ``pneumothorax present'' / ``no pneumothorax''). The model learns to predict the label from the image. After training, it is tested on a separate dataset it has never seen before to evaluate performance.
 
 \subsection*{Unsupervised Learning}
-The algorithm finds patterns in unlabelled data. For example, clustering algorithms might group CT images into subtypes of lung disease without being told what the diseases are. Useful for discovering new imaging biomarkers.
+The algorithm finds patterns in unlabelled data. For example, clustering may group CT images by image features without predefined disease labels. Such patterns may generate research hypotheses, but do not establish disease subtypes or validated biomarkers on their own.
 
 \subsection*{Semi-Supervised and Self-Supervised Learning}
 Semi-supervised learning combines labeled and unlabeled data. Self-supervised learning derives training targets from the data itself, for example by predicting masked image regions.
 
 \subsection*{Training, Validation, and Test Sets}
 \begin{itemize}
-    \item \textbf{Training set}: The data the model learns from (typically 70--80\% of available data).
+    \item \textbf{Training set}: The data used to fit model parameters.
     \item \textbf{Validation set}: Used during training to tune hyperparameters and prevent overfitting.
-    \item \textbf{Test set}: Held out entirely until final evaluation. Performance on the test set is the most honest estimate of real-world performance.
+    \item \textbf{Test set}: Held out from model fitting and tuning for final evaluation. It estimates performance on that dataset; external and prospective evaluation may be needed to assess performance in practice.
 \end{itemize}
 
 \begin{warnbox}[Data leakage]
@@ -107,14 +107,14 @@ In medical imaging, the prevalence of disease matters. A model that says ``no di
 \section*{4. FDA Clearance and Regulatory Pathways}
 
 \subsection*{How AI Tools Get Approved}
-In the United States, most AI radiology tools are regulated by the FDA as Software as a Medical Device (SaMD). The pathway depends on the risk level:
+In the United States, many standalone AI tools intended for medical use are regulated as Software as a Medical Device; embedded software may be regulated as part of a device. The FDA pathway depends on intended use and risk:
 \begin{itemize}
-    \item \textbf{510(k)}: Substantial equivalence to a predicate device. Most AI triage and detection tools use this pathway.
+    \item \textbf{510(k)}: Demonstrates substantial equivalence to a legally marketed predicate for the intended use; this is a common pathway for imaging software.
     \item \textbf{De Novo}: For novel devices with no clear predicate.
     \item \textbf{Premarket Approval (PMA)}: For the highest-risk devices (rarely used for AI software).
 \end{itemize}
 
-In the EU, AI tools are regulated under the Medical Device Regulation (MDR) 2017/745. In the UK, the MHRA oversees AI regulation. Each jurisdiction has its own requirements for clinical evidence, post-market surveillance, and quality management.
+In the EU, medical AI devices are subject to the Medical Device Regulation (MDR) 2017/745 where applicable and may also fall under the AI Act; classification and implementation timelines depend on the device and current law. In the UK, the MHRA regulates medical devices, while its software and AI framework is evolving. Each jurisdiction has requirements for evidence, post-market monitoring and quality management.
 
 \begin{warnbox}[FDA clearance does not mean ``proven'']
 FDA 510(k) clearance establishes substantial equivalence to a legally marketed predicate for the intended use; De Novo authorization and PMA approval are distinct pathways. It does not guarantee performance in your specific clinical setting, patient population, or scanner type. Always evaluate external validation data and local performance.
@@ -138,7 +138,7 @@ Chest X-ray triage & Detects pneumothorax, tube misplacement, large pleural effu
 \hline
 Lung nodule detection (CT) & Detects and measures pulmonary nodules; assists with Fleischner follow-up. & False positives on vessels and scars; measurement variability between platforms. \\
 \hline
-Mammography CAD & Highlights areas of microcalcification and architectural distortion. & High false-positive rate; now used as a concurrent reader rather than standalone. \\
+Mammography CAD & Highlights areas of microcalcification, masses or architectural distortion, depending on the system. & Role varies by product and screening programme; false positives and missed findings occur. \\
 \hline
 Stroke CT triage & Detects intracranial hemorrhage, large vessel occlusion, and CT perfusion mismatch. & Performance varies with infarct age and stroke mimics. \\
 \hline
@@ -146,10 +146,10 @@ Stroke CT triage & Detects intracranial hemorrhage, large vessel occlusion, and 
 \end{table}
 
 \subsection*{Triage and Prioritisation}
-AI tools can automatically review incoming studies and flag those with potentially critical findings, placing them at the top of the radiologist's worklist. This is particularly valuable in emergency settings where turnaround time is critical.
+Some AI tools can review selected incoming studies and flag potentially critical findings for prioritisation. Their availability, intended use and effect on turnaround time vary by setting.
 
 \subsection*{Automated Segmentation and Measurement}
-AI can outline organs, tumors, and structures on CT and MRI in seconds---tasks that would take a radiologist minutes of manual tracing. Applications include:
+AI can assist with outlining organs, tumors and structures on CT and MRI. Speed and accuracy vary by task and case; outputs may require review or correction. Applications include:
 \begin{itemize}
     \item Liver volumetry for surgical planning.
     \item Cardiac function analysis (ejection fraction, myocardial mass).
@@ -158,7 +158,7 @@ AI can outline organs, tumors, and structures on CT and MRI in seconds---tasks t
 \end{itemize}
 
 \subsection*{Structured Reporting AI}
-AI tools can automatically generate structured report templates by extracting key findings from the images, reducing reporting time and ensuring consistency. These tools suggest findings; the radiologist edits and signs off.
+Some AI tools can draft or populate structured report fields using images, text or both. They may reduce selected workflow steps, but can omit or invent findings; review and responsibility follow the tool's intended use and local workflow.
 
 \subsection*{Natural Language Processing (NLP) for Reports}
 NLP algorithms can parse completed radiology reports to:
@@ -174,7 +174,7 @@ NLP algorithms can parse completed radiology reports to:
 AI can automate routine tasks such as:
 \begin{itemize}
     \item Protocol selection based on clinical indication.
-    \item Image quality assessment and repeat recommendation.
+    \item Image quality assessment and possible reacquisition alerts.
     \item Dose monitoring and alerting.
     \item Prior comparison matching.
 \end{itemize}
@@ -199,7 +199,7 @@ Interpretability & Deep learning models are often ``black boxes''---it is diffic
 \hline
 Overfitting & A model that has memorised the training data rather than learning generalisable patterns will fail on new data. \\
 \hline
-Scanner variability & A model trained on Siemens CT data may perform differently on GE or Canon scanners due to differences in image acquisition. \\
+Scanner and protocol variability & A model may perform differently across vendors, acquisition protocols, reconstruction settings or sites. \\
 \hline
 Training data bias & If the training set underrepresents certain demographics (age, sex, ethnicity, disease prevalence), the model may perform poorly on those groups. \\
 \hline
@@ -228,7 +228,7 @@ A deep learning model may produce an output, even for an image that is nothing l
 \end{testbox}
 
 \begin{pearlbox}[The future is augmented intelligence]
-The most effective use of AI in radiology is not replacement but augmentation: combining the speed and consistency of algorithms with the judgment, context, and adaptability of human clinicians. The goal is to make the radiologist better, faster, and more accurate---not redundant.
+Many current radiology AI tools are designed to support defined tasks within a clinical workflow. Whether a tool improves speed, consistency or patient outcomes must be evaluated for its intended use; roles and oversight may differ across systems and jurisdictions.
 \end{pearlbox}
 
 \section*{8. Foundation models and multimodal AI}
@@ -291,9 +291,11 @@ Authorization applies to a defined device and intended use, not every applicatio
 
 \begin{itemize}
 
-\item FDA. Artificial Intelligence-Enabled Medical Devices. \url{https://www.fda.gov}
+\item FDA. Artificial Intelligence-Enabled Medical Devices. \url{https://www.fda.gov/medical-devices/digital-health-center-excellence/super-intelligence-enabled-medical-devices}
 
-\item CDSCO. Medical device regulatory information. \url{https://cdsco.gov.in}
+\item CDSCO. Guidance document on Medical Device Software under the Medical Devices Rules, 2017 (2026). \url{https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf}
+
+\item European Commission. Regulatory framework for artificial intelligence. \url{https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai}
 
 \item Mongan J, Moy L, Kahn CE Jr. CLAIM. Radiology: Artificial Intelligence, 2020;2:e200029.
 

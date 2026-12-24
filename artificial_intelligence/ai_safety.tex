@@ -2,13 +2,13 @@
 \label{ch:ch89_ai_safety}
 
 \section*{Patient focus}
-If an AI tool helps your doctor interpret a scan, you might wonder: Is it safe? Has it been tested? Who is responsible if it makes a mistake? These are important questions. AI tools used in medicine go through rigorous testing and regulatory review before they reach your hospital. ``FDA cleared'' means the U.S. Food and Drug Administration (FDA) has evaluated the tool for safety and effectiveness for a specific purpose. However, AI is not perfect---it can sometimes make errors, just like any tool. That is why your doctor always reviews the final result. AI is there to assist, not to replace, your doctor's judgment.
+If an AI tool is used with your scan, its evidence and regulatory status depend on the exact product, intended use, and country. Authorization does not mean it works equally well for every patient or task. Ask your care team how the result is used and who reviews it.
 
 \section*{Imaging focus}
 AI safety in imaging encompasses regulatory pathways (510(k), De Novo, Premarket Approval [PMA]), bias and fairness, transparency, liability, human oversight, and post-market surveillance. Understanding how AI tools are regulated and where they can fail is essential for responsible clinical deployment.
 
 \section{The Regulatory Landscape}
-In the United States, the FDA regulates artificial intelligence and machine learning (AI/ML)-based software as a medical device (SaMD). Three primary pathways exist:
+In the United States, software that meets the medical-device definition may be regulated by the FDA. Depending on device classification and circumstances, premarket routes include 510(k), De Novo, and Premarket Approval (PMA). Not every software tool or AI feature is regulated as a medical device.
 
 \begin{table}[ht]
 \centering
@@ -18,24 +18,24 @@ In the United States, the FDA regulates artificial intelligence and machine lear
 \toprule
 \textbf{Pathway} & \textbf{Requirements} & \textbf{Example} \\
 \midrule
-510(k) & Substantial equivalence to a predicate device & AI triage for head CT \\
-De Novo & Novel device with low-to-moderate risk, no predicate & Autonomous diabetic retinopathy screening \\
-PMA & High-risk device requiring clinical trial evidence & AI-guided cardiac imaging \\
+510(k) & Demonstrate substantial equivalence to a legally marketed predicate & Route depends on device and intended use \\
+De Novo & Classification pathway for certain novel low-to-moderate risk devices without a suitable predicate & Eligibility and evidence are case-specific \\
+PMA & Premarket approval pathway generally for Class III devices & Evidence and review are device-specific \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A 510(k) clearance means the manufacturer demonstrated that their AI tool performs at least as well as an already-cleared device for the same intended use. It does not mean the tool is ``best in class'' or universally applicable.
+A 510(k) clearance means FDA determined the device substantially equivalent to a legally marketed predicate for the cleared intended use. It does not mean it is best in class, universally applicable, or clinically equivalent to a human specialist in every setting.
 
 \section{What ``FDA Cleared'' Does and Does Not Mean}
 \begin{itemize}
-    \item \textbf{Does mean}---the device was tested for a specific intended use, on representative data, with defined performance benchmarks
+    \item \textbf{Does mean}---FDA authorized or cleared the device through a particular pathway for a defined intended use, subject to its labeling and conditions
     \item \textbf{Does not mean}---the device works equally well on all patient populations, all scanner types, or all clinical settings
-    \item \textbf{Does not mean}---the device is approved for uses beyond its labeled indications
+    \item \textbf{Does not mean}---the device is authorized for uses beyond its labeling or that all populations and workflows have been tested
 \end{itemize}
 
 \begin{pearlbox}[Intended use matters]
-An AI tool cleared for detecting intracranial hemorrhage on head CT is not automatically cleared for detecting stroke, tumor, or fracture---even if the same images are used. Off-label use of AI tools is a regulatory and patient safety concern.
+An AI tool cleared for one finding on head CT is not automatically authorized for another finding on the same images. Check the exact intended use and local policy; clinical use outside labeling may raise evidence, governance, and safety questions, with legal treatment varying by jurisdiction.
 \end{pearlbox}
 
 \section{Bias and Fairness}
@@ -48,7 +48,7 @@ AI models learn patterns from training data. If that data is not representative,
     \item \textbf{Measurement bias}---differences in protocol, scanner, or acquisition across sites
 \end{itemize}
 
-Fairness auditing requires evaluating model performance across sex, age, ethnicity, body habitus, and disease severity subgroups before deployment.
+Subgroup evaluation should be planned around the intended population, clinical task, available data, and plausible sources of inequity. Record uncertainty where subgroup sample sizes are limited; no fixed checklist alone establishes fairness.
 
 \section{Transparency and Explainability}
 Clinicians and patients need to understand how an AI tool reaches its conclusions:
@@ -72,17 +72,17 @@ Reasoning trace & Step-by-step logic connecting input to output \\
 Most current medical AI provides output explanation (e.g., heatmaps showing regions of interest) rather than full interpretability. Clinicians should interpret these with caution---attention maps show where the model looked, not why it concluded what it did.
 
 \section{Liability and Accountability}
-When an AI tool contributes to a clinical decision, liability questions arise:
+Accountability and legal responsibility depend on jurisdiction, professional role, product, and circumstances. Safe governance should define responsibilities across the manufacturer, institution, and clinical team:
 \begin{enumerate}
     \item \textbf{Manufacturer}---responsible for device safety and performance within labeled indications
     \item \textbf{Institution}---responsible for appropriate deployment, validation, and monitoring
-    \item \textbf{Clinician}---responsible for the final clinical decision, regardless of AI output
+    \item \textbf{Clinical team}---uses and verifies outputs within the authorized workflow and applicable professional duties
 \end{enumerate}
 
-The reporting clinician always bears ultimate responsibility. ``The AI missed it'' is not a defence if the clinician failed to exercise independent judgment.
+Do not assume that one participant always bears all responsibility; investigate failures across design, procurement, deployment, training, workflow, and clinical use.
 
 \begin{pearlbox}[The human-in-the-loop principle]
-No AI tool should make autonomous clinical decisions in imaging. Every AI output must be reviewed by a qualified clinician who retains responsibility for the final interpretation and patient management.
+The required oversight depends on intended use, risk, evidence, and applicable authorization. If a system is authorized for an autonomous or triage function, follow its conditions and escalation process; other tools may require direct clinician verification before action.
 \end{pearlbox}
 
 \section{Human Oversight Requirements}
@@ -100,8 +100,8 @@ Regulatory clearance is not the end of evaluation. Post-market activities includ
 \begin{itemize}
     \item \textbf{Performance monitoring}---tracking sensitivity, specificity, and error rates over time
     \item \textbf{Drift detection}---identifying when model performance degrades due to changing patient populations or scanner upgrades
-    \item \textbf{Adverse event reporting}---mandatory reporting of device-related patient harm
-    \item \textbf{Algorithm updates}---FDA requires submission for changes that alter intended use or performance, unless pre-authorized under a Predetermined Change Control Plan (PCCP)
+    \item \textbf{Adverse event reporting}---follow the reporting duties that apply to the manufacturer, facility, and jurisdiction
+    \item \textbf{Algorithm updates}---regulatory review of modifications depends on their nature and applicable pathway. An FDA-authorized Predetermined Change Control Plan can cover specified modifications under its approved methods and boundaries; it is not a blanket exemption for all updates.
 \end{itemize}
 
 \section{When AI Can Harm}
@@ -123,16 +123,22 @@ AI can cause patient harm through:
 \toprule
 \textbf{Region} & \textbf{Regulatory body / framework} \\
 \midrule
-China & National Medical Products Administration (NMPA) registration \\
-European Union & CE marking under Medical Device Regulation (MDR 2017/745) and the EU AI Act \\
-India & Central Drugs Standard Control Organisation (CDSCO) approval \\
-United Kingdom & UK Conformity Assessed (UKCA) marking via the Medicines and Healthcare products Regulatory Agency (MHRA) \\
-United States & FDA (510(k), De Novo, PMA, and PCCP) \\
+China & Consult current NMPA requirements for the product and intended use \\
+European Union & Medical Device Regulation and applicable AI Act obligations; classification and timelines are product-specific \\
+India & Consult current CDSCO requirements for the product and intended use \\
+United Kingdom & Consult current MHRA requirements and accepted conformity routes for the relevant market \\
+United States & FDA pathway depends on device classification and intended use \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Summary}
-AI safety is a lifecycle property---it begins with data governance, continues through validation and deployment, and requires ongoing surveillance. Regulatory clearance provides a baseline assurance but does not guarantee universal performance. Clinicians must understand intended use, recognize bias, maintain independent judgment, and report failures. Patient safety depends on the combination of well-regulated AI tools and well-trained, vigilant clinicians.
+AI safety requires lifecycle risk management, appropriate validation, controlled deployment, monitoring, and response to failures. Regulatory authorization is specific to intended use and does not guarantee universal performance. Organizations should define oversight and accountability and follow current jurisdiction-specific requirements.
+
+\section*{Selected Guidance}
+\begin{itemize}
+    \item \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence} --- FDA guidance on predetermined change control plans for AI-enabled device software functions (2025).
+    \item \url{https://www.who.int/publications/i/item/9789240084759} --- WHO guidance on ethics and governance of large multimodal models in health.
+\end{itemize}
 
 \clearpage

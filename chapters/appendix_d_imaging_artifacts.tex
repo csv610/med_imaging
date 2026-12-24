@@ -1,7 +1,7 @@
 \chapter{Common Imaging Artifacts Across Modalities}
 \label{app:imaging_artifacts}
 
-Imaging artifacts are features appearing in an image that do not correspond to true anatomy or pathology. Recognizing artifacts prevents misdiagnosis and guides corrective acquisition steps.
+Imaging artifacts are features that distort, obscure or mimic anatomy or physiology because of acquisition, reconstruction or display. Recognizing them can prevent misdiagnosis and guide appropriate corrective steps; some artifacts cannot be removed without trade-offs.
 
 \begin{longtable}{@{}p{0.16\textwidth}p{0.22\textwidth}p{0.28\textwidth}p{0.26\textwidth}@{}}
 \caption{Selected artifacts by modality, physical cause, and mitigation.}
@@ -14,15 +14,18 @@ Imaging artifacts are features appearing in an image that do not correspond to t
 \textbf{Modality} & \textbf{Artifact} & \textbf{Cause / Appearance} & \textbf{Recognition / Mitigation} \\
 \midrule
 \endhead
-CT & Beam hardening & Preferential low-energy photon absorption through dense bone/metal causing dark bands or streaks & Inspect soft-tissue/bone windows; use iterative metal artifact reduction (MAR) \\
-CT & Partial volume averaging & Voxel averages high- and low-attenuation structures, blurring small lesions & Reconstruct thinner slices \\
-CT & Motion / stair-step & Patient breathing or cardiac motion during acquisition & Breath-hold coaching, faster pitch, ECG gating \\
-MRI & Susceptibility & Local $B_0$ distortion near air, blood products, or metal causing signal void and geometric warping & Use spin-echo rather than gradient-echo; increase receiver bandwidth \\
+Radiography & Quantum noise / underexposure & Insufficient detected photons produce a mottled appearance & Check exposure indicators and positioning; repeat only if diagnostic information is inadequate \\
+Radiography & Grid cutoff & Misalignment or incorrect source-grid geometry reduces detector exposure, often unevenly & Check centering, focal distance and grid orientation; follow equipment guidance \\
+CT & Beam hardening & Preferential low-energy photon absorption through dense bone or metal can cause dark bands or streaks & Review suitable reconstructions and windows; use MAR cautiously because it can alter appearance \\
+CT & Partial-volume averaging & A voxel contains structures with different attenuation, obscuring small findings & Consider thinner reconstructions when available, balancing noise and data limits \\
+CT & Motion & Breathing, cardiac motion or patient movement blurs or duplicates structures & Coach breath-hold or use suitable faster acquisition, gating or motion correction when indicated \\
+CT & Stair-step artifact & Coarse or inconsistent sampling along the z-axis produces a stepped appearance on multiplanar or 3D views & Review source images; use suitable thinner or overlapping reconstruction when supported \\
+MRI & Susceptibility & Local $B_0$ distortion near air, blood products or metal can cause signal loss and geometric warping & Consider spin-echo techniques, shorter TE or higher receiver bandwidth; each has trade-offs \\
 MRI & Chemical shift & Fat--water frequency difference causing dark/bright rim along frequency-encoding axis & Increase bandwidth or use fat suppression \\
 MRI & Aliasing (wrap-around) & Anatomy outside field of view folds into opposite side of image & Oversample phase encoding or enlarge FOV \\
-Ultrasound & Posterior acoustic shadowing & High attenuation (stone, bone, gas) blocks distal sound, leaving anechoic shadow & Helps confirm calculi; change probe angle to bypass gas/ribs \\
-Ultrasound & Posterior acoustic enhancement & Low attenuation through fluid (cyst, bladder) increases brightness distally & Confirms simple fluid-filled structures \\
-Ultrasound & Reverberation / comet-tail & Repeated reflection between strong parallel interfaces (pleura, metallic clips) & Adjust angle; recognize A-lines/B-lines in lung US \\
+Ultrasound & Posterior acoustic shadowing & Strong attenuation or reflection behind a structure creates reduced echoes distally & Supports some calcified or highly attenuating findings; assess in context and change angle if needed \\
+Ultrasound & Posterior acoustic enhancement & Lower attenuation through fluid increases echoes deep to it & Supports fluid content but does not alone establish a simple cyst \\
+Ultrasound & Reverberation / ring-down & Repeated echoes between strong reflectors produce parallel lines or a trailing artifact & Change angle or position; A-lines are reverberation artifacts, while B-lines are vertical artifacts with separate diagnostic criteria \\
 PET / CT & Attenuation / respiratory misregistration & Mismatch between CT attenuation map and PET emission data near diaphragm & Inspect non-attenuation-corrected (NAC) PET images \\
 \bottomrule
 \end{longtable}

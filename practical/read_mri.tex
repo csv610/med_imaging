@@ -2,7 +2,7 @@
 
 \label{ch:read_mri}
 
-Magnetic Resonance Imaging (MRI) offers unparalleled soft tissue contrast. Unlike CT, which relies on a single tissue property (X-ray attenuation), MRI utilizes magnetic fields and radiofrequency pulses to probe hydrogen proton environments. Interpreting an MRI requires a firm grasp of the different imaging sequences and a systematic reading framework.
+Magnetic resonance imaging (MRI) provides tissue contrast using magnetic fields, radiofrequency pulses, and sequence-specific signal properties. Interpretation depends on the protocol and clinical question; no single sequence or signal pattern is diagnostic in isolation.
 
 
 \section*{1. MRI Sequences: Deciphering the Contrast}
@@ -13,12 +13,12 @@ A clinical MRI scan consists of multiple "sequences," each sensitive to differen
 \toprule
 \textbf{Sequence} & \textbf{Water / CSF} & \textbf{Fat} & \textbf{Clinical Utility} \\
 \midrule
-\textbf{ADC Map} & Dark (black) & Intermediate & Confirms restricted diffusion (matches bright DWI). \\
-\textbf{DWI} & Bright (white) & Intermediate & Shows restricted water movement. Highlights hyperacute stroke. \\
-\textbf{FLAIR} & Dark (black) & Intermediate-Grey & T2-weighted with free water suppressed. Highlights brain lesions. \\
-\textbf{GRE / SWI} & Dark (black) & Intermediate & Susceptibility weighted. Highlights blood products (black). \\
+\textbf{ADC Map} & Variable & Variable & Low ADC supports restricted diffusion when DWI is bright; interpretation is tissue- and sequence-dependent. \\
+\textbf{DWI} & Often bright & Variable & Sensitive to diffusion and T2 effects; bright signal alone is not proof of restriction. \\
+\textbf{FLAIR} & CSF usually suppressed & Variable & T2-weighted contrast with CSF suppression; useful for many brain lesions. \\
+\textbf{GRE / SWI} & Variable; susceptibility may be dark & Variable & Sensitive to susceptibility sources including blood products, veins, and some mineralization. \\
 \textbf{T1-Weighted (T1W)} & Dark (black) & Bright (white) & Excellent for anatomical detail. \\
-\textbf{T1 + Contrast (Gd)} & Dark (black) & Bright (white) & Highlights blood-brain barrier breakdown (tumors, abscesses). \\
+\textbf{T1 + Contrast (Gd)} & Variable & Variable & New enhancement may reflect vascularized tissue or barrier disruption; compare with precontrast images. \\
 \textbf{T2-Weighted (T2W)} & Bright (white) & Intermediate-Grey & Sensitive to pathology (fluid, edema, inflammation). \\
 \bottomrule
 \end{longtable}
@@ -27,8 +27,8 @@ A clinical MRI scan consists of multiple "sequences," each sensitive to differen
 \subsection*{Key Diagnostic Sequences Explained}
 \begin{itemize}
     \item \textbf{FLAIR (Fluid Attenuation Inversion Recovery)}: By suppressing much of the free-CSF signal, FLAIR can make parenchymal lesions more conspicuous. It is useful for assessing demyelinating disease and gliosis; it can also show subarachnoid blood in selected settings, but is not the standalone reference test for acute subarachnoid hemorrhage.
-    \item \textbf{DWI (Diffusion-Weighted Imaging) \& ADC (Apparent Diffusion Coefficient)}: In acute ischemia, the failure of sodium-potassium pumps causes cell swelling (cytotoxic edema), trapping water molecules inside cells. This restricted diffusion appears \textbf{bright on DWI} and \textbf{dark on the ADC map}. This combination is highly sensitive for \textbf{ischemic stroke} within minutes of onset.
-    \item \textbf{SWI (Susceptibility-Weighted Imaging)}: SWI is sensitive to local magnetic field distortions caused by blood breakdown products (hemosiderin, deoxyhemoglobin) and calcium. These appear black (known as "blooming"). It is essential for detecting microbleeds (amyloid angiopathy), cavernous malformations, and hemorrhagic conversion of ischemic strokes.
+    \item \textbf{DWI \& ADC}: Acute infarction often appears bright on DWI with corresponding low ADC. DWI can be bright from T2 shine-through, so assess ADC and other sequences. Small or very early infarcts, particularly in the posterior circulation, may be DWI-negative; MRI does not exclude stroke in every case.
+    \item \textbf{SWI}: Sensitive to susceptibility effects from blood products, veins, air, and mineralization. Signal and phase behavior depend on acquisition and processing; calcification and blood may need CT or additional MRI sequences to distinguish.
 \end{itemize}
 
 
@@ -38,11 +38,11 @@ When reading a brain MRI, review the sequences systematically from anatomy to mi
 \begin{itemize}
     \item \textbf{Alignment and Anatomy (T1W)}: Check sagittal views for cerebellar tonsil position (looking for Chiari malformations) and midline structure alignment. Check axial views for gyral anatomy and midline shift.
     \item \textbf{Brain Parenchyma (T2W \& FLAIR)}: Inspect white matter for hyperintensities (bright white spots). Look for periventricular plaques oriented perpendicular to the lateral ventricles (\textbf{Dawson's fingers} in multiple sclerosis), diffuse microvascular ischemic disease, or focal tumors.
-    \item \textbf{Ischemia Survey (DWI/ADC)}: Always scan the DWI and ADC maps together. A matched bright-DWI and dark-ADC lesion represents acute cytotoxic edema (infarction).
+    \item \textbf{Ischemia Survey (DWI/ADC)}: Review DWI with ADC and other sequences. Matched high DWI and low ADC supports restricted diffusion, which has causes beyond acute infarction.
     \item \textbf{Contrast Enhancement (T1 + Gadolinium)}: Look for abnormal contrast enhancement:
     \begin{itemize}
         \item \textit{Ring-enhancing lesions}: Differential includes GBM (glioblastoma), metastases, abscesses, or demyelinating lesions.
-        \item \textit{Leptomeningeal enhancement}: Suggests meningitis or carcinomatosis.
+        \item \textit{Leptomeningeal enhancement}: Has infectious, inflammatory, neoplastic, vascular, and procedural causes; interpret with clinical context.
     \end{itemize}
     \item \textbf{CSF Spaces}: Check lateral, third, and fourth ventricles for enlargement or effacement. Inspect the basal cisterns and sulci.
 \end{itemize}
@@ -52,8 +52,8 @@ When reading a brain MRI, review the sequences systematically from anatomy to mi
 MSK MRI requires a systematic evaluation of bone marrow, cartilage, ligaments, and tendons:
 
 \begin{itemize}
-    \item \textbf{Bone Marrow (T1W \& STIR/T2-Fat Suppressed)}: Normal marrow has high fat content (bright on T1). Pathological states (fractures, bone bruises, infections) replace fat with fluid, appearing \textbf{dark on T1} and \textbf{bright on STIR/T2-FS} (bone marrow edema).
-    \item \textbf{Tendons \& Ligaments}: Healthy tendons and ligaments are composed of dense collagen and contain few protons, appearing as solid \textbf{black bands} on all sequences. A tear presents as a disruption of this black band, filled with bright T2 fluid/edema.
+    \item \textbf{Bone Marrow (T1W \& STIR/T2-Fat Suppressed)}: Many normal adult marrow sites are T1 bright from fat. Edema or marrow replacement can lower T1 signal and increase fluid-sensitive signal, but age, marrow reconversion, treatment, and lesion type affect appearance.
+    \item \textbf{Tendons \& Ligaments}: Normal structures are usually low signal on routine sequences, but magic-angle and other artifacts can increase signal. Tears are assessed by fiber continuity, fluid-signal defects, retraction, and secondary signs across planes.
     \item \textbf{Cartilage \& Menisci}: Examine articular cartilage for thinning or focal defects. On knee MRI, inspect the fibrocartilaginous menisci (which appear as black triangles). A tear is represented by a linear high T2 signal that extends to the articular surface of the meniscus.
 \end{itemize}
 
@@ -62,7 +62,7 @@ MSK MRI requires a systematic evaluation of bone marrow, cartilage, ligaments, a
 Due to the powerful magnetic field (typically 1.5T or 3.0T), safety screening is paramount. 
 
 \begin{itemize}
-    \item \textbf{Absolute Contraindications}: MRI safety depends on the exact device, implant, field strength, and conditions of use; complete current MR screening and final-check procedures.
+    \item \textbf{MRI safety}: Do not use a blanket list of absolute contraindications. Screen patients, implants, and devices using exact manufacturer MR conditions and institutional safety procedures; some devices are MR Conditional only under specified conditions.
     \item \textbf{Contrast Precautions}: Gadolinium agent choice depends on the indication and current agent-specific guidance. Group II agents have a very low risk of nephrogenic systemic fibrosis (NSF) and should not automatically be withheld solely because eGFR is below 30 mL/min/1.73 m$^2$; assess acute kidney injury and follow local policy.
 \end{itemize}
 
@@ -70,7 +70,7 @@ Due to the powerful magnetic field (typically 1.5T or 3.0T), safety screening is
 \section*{5. Structured Reporting Example: Multiple Sclerosis}
 
 \begin{testbox}[Indications:]
-32-year-old female presenting with optic neuritis and lower extremity paresthesias. Rule out Multiple Sclerosis.
+32-year-old female with optic neuritis and lower-extremity paresthesias. Assess for demyelinating disease and alternative diagnoses.
 \end{testbox}
 \begin{refbox}[Findings:]
 \textbf{Brain Parenchyma}: Multiple oval-shaped, T2 and FLAIR hyperintense lesions are noted within the periventricular, juxtacortical, and infratentorial white matter. Several periventricular lesions are oriented perpendicular to the margins of the lateral ventricles, consistent with Dawson's fingers. There is a prominent lesion in the corpus callosum. No significant mass effect or midline shift.\\
@@ -80,7 +80,13 @@ Due to the powerful magnetic field (typically 1.5T or 3.0T), safety screening is
 \textbf{Bones \& Orbits}: The orbits are normal; no focal abnormalities in the optic nerves. Cranial vault is intact.
 \end{refbox}
 \begin{pearlbox}[Impression:]
-Multiple T2/FLAIR hyperintense white matter lesions satisfying the McDonald criteria for dissemination in space. Active contrast-enhancing lesions confirm dissemination in time. Findings are highly characteristic of active Multiple Sclerosis.
+Multifocal periventricular, juxtacortical, and infratentorial lesions with active enhancement, a pattern that can be seen in inflammatory demyelination. MRI findings alone do not establish MS; correlate with the clinical syndrome, spinal/optic nerve assessment as indicated, exclusion of mimics, and current diagnostic criteria.
 \end{pearlbox}
+
+\section*{Selected Guidance}
+\begin{itemize}
+    \item \url{https://pubmed.ncbi.nlm.nih.gov/40975101/} --- 2024 revisions of the McDonald criteria for multiple sclerosis (published 2025).
+    \item \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7873723/} --- ACR-NKF consensus on gadolinium-based contrast in patients with kidney disease.
+\end{itemize}
 
 \clearpage

@@ -1,10 +1,10 @@
 \chapter{Automated Segmentation}
 
 \section*{Patient focus}
-Imagine you have a CT scan of your abdomen. A radiologist can look at it and estimate how large your liver is, or whether a tumor has grown since the last scan. But what if a computer could draw a precise outline around every organ and lesion, measuring volumes down to the millilitre? That is what automated segmentation does. It helps your doctor get faster, more consistent measurements, which can be especially important when planning surgery or monitoring treatment response. Segmentation is not a diagnosis---it is a measurement tool that supports your doctor's clinical decisions.
+Automated segmentation can propose outlines of organs or lesions on an image and calculate measurements such as volume. It can save time in some workflows, but boundaries and measurements can be wrong. A clinician must assess whether the output is suitable for the intended decision.
 
 \section*{Imaging focus}
-Segmentation is the voxel-wise classification of an image into anatomical or pathological regions of interest. It underpins volumetry, radiotherapy planning, radiomics, image registration, and surgical navigation. Understanding the principles, performance metrics, and failure modes of segmentation algorithms is essential for safe clinical adoption.
+Segmentation assigns pixels or voxels to anatomical or pathological regions, or estimates a boundary or probability map. It can support volumetry, radiotherapy planning, radiomics, image registration, and surgical planning; the acceptable error depends on the task.
 \label{ch:ch86_segmentation}
 
 \section{What Is Segmentation?}
@@ -31,10 +31,10 @@ Semi-automatic & Seed points + algorithm & Clinical workstations \\
 \end{tabular}
 \end{table}
 
-Manual segmentation is time-consuming (often hours per study) and subject to inter-observer variability. Automated methods aim to replicate expert-level accuracy in seconds.
+Manual segmentation can be time-consuming and readers may disagree, especially where boundaries are ambiguous. Automated speed and accuracy vary by target and dataset; automation does not guarantee expert-level performance.
 
 \section{Deep Learning for Segmentation}
-The dominant architecture for medical image segmentation is the \textbf{U-Net}, introduced in 2015. U-Net has an encoder path that captures context and a decoder path that recovers spatial detail. Skip connections between the two paths allow the network to preserve fine boundaries.
+U-Net and its variants are widely used for medical image segmentation. A typical U-Net has an encoder that captures context and a decoder that restores spatial detail, with skip connections linking the paths.
 
 Variants include:
 \begin{itemize}
@@ -44,14 +44,14 @@ Variants include:
     \item \textbf{Segment Anything Model (SAM)}---foundation model for promptable segmentation
 \end{itemize}
 
-These models learn from thousands of examples where an expert has already provided the ``correct'' outline. At inference, they predict a segmentation mask for a new image in seconds.
+Training data may range from small expert-labeled sets to large or weakly labeled collections; annotations are reference labels, not necessarily a unique ``correct'' boundary. Inference time and quality depend on model, hardware, image, and workflow.
 
 \section{Clinical Applications}
 \begin{itemize}
-    \item \textbf{Liver volumetry}---pre-operative volume estimation before hepatectomy; remnant liver volume $<25\%$ predicts post-hepatic failure
+    \item \textbf{Liver volumetry}---pre-operative volume estimation before hepatectomy; interpretation depends on liver quality, function, planned resection, and center-specific criteria, not a universal 25\% cutoff
     \item \textbf{Cardiac function}---automated ejection fraction, wall motion analysis, and myocardial mass quantification from cine MRI
     \item \textbf{Brain tumor delineation}---glioma segmentation for radiotherapy planning (BraTS challenge datasets)
-    \item \textbf{Kidney and tumor volume}---monitoring angiomyolipoma size to guide embolization thresholds
+    \item \textbf{Kidney and tumor volume}---measuring renal masses or angiomyolipomas; treatment decisions also depend on symptoms, aneurysms/bleeding risk, growth, renal function, and patient factors
     \item \textbf{Radiotherapy contouring}---organ-at-risk delineation to reduce inter-observer variability in planning
 \end{itemize}
 
@@ -75,7 +75,7 @@ Sensitivity & 0--1 & Fraction of true voxels detected \\
 \end{tabular}
 \end{table}
 
-A Dice score $>0.90$ is often considered acceptable for large organs, but performance drops for small structures (e.g., adrenal nodules, lymph nodes). Always examine failure cases, not just aggregate scores.
+There is no universal acceptable Dice threshold. Scores depend on structure size, boundary definition, prevalence, and reference-label variability; overlap metrics can obscure clinically important local errors. Review task-relevant examples and failure cases, and report uncertainty and subgroup performance where appropriate.
 
 \section{Challenges and Limitations}
 \begin{enumerate}
@@ -87,24 +87,24 @@ A Dice score $>0.90$ is often considered acceptable for large organs, but perfor
 \end{enumerate}
 
 \begin{pearlbox}[Never trust blindly]
-Always visually verify automated segmentation overlays against the source images before acting on volume measurements. An incorrectly included portal vein branch can falsely elevate liver volume by 10--15\%.
+Review automated overlays against the source images before using measurements in care. Errors such as inclusion of vessels or exclusion of tumor can materially change a volume, but the magnitude is case-specific rather than a fixed percentage.
 \end{pearlbox}
 
 \section{When to Trust Automated Measurements}
 Use automated segmentation when:
 \begin{itemize}
     \item The structure is large, well-defined, and within the model's validated range
-    \item The output has been visually reviewed and is anatomically plausible
+    \item The output has been reviewed against source images and is suitable for the specific measurement task
     \item The model version and preprocessing pipeline are documented
 \end{itemize}
 Seek manual or semi-automatic segmentation when:
 \begin{itemize}
     \item The anatomy is distorted by pathology or prior surgery
     \item The structure is small ($<1$ cm) or has indistinct borders
-    \item The measurement directly changes management (e.g., surgical volume threshold)
+    \item The measurement could change management (e.g., estimated future liver remnant); verify the segmentation and use the clinical method and threshold appropriate to that patient
 \end{itemize}
 
 \section{Summary}
-Automated segmentation transforms radiology from qualitative description to quantitative measurement. It accelerates workflows, reduces variability, and enables radiomics. However, it requires rigorous validation, visual oversight, and awareness of failure modes. The clinician---not the algorithm---remains responsible for every measurement that influences patient care.
+Automated segmentation can support quantitative imaging, but it may fail or vary across populations and protocols. Validate it for the intended task, review consequential outputs, and document corrections when needed. Responsibility for clinical use remains with the care team.
 
 \clearpage

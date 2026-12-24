@@ -295,25 +295,25 @@ Static projection radiography captures instantaneous anatomical snapshots; howev
 \begin{itemize}[leftmargin=*]
     \item \textbf{1896 (Thomas Edison's Commercial Fluoroscope):} Shortly after Wilhelm Röntgen's discovery of X-rays in November 1895, Thomas Alva Edison evaluated thousands of phosphorescent chemicals, identifying calcium tungstate ($\text{CaWO}_4$) as superior to barium platinocyanide. Edison engineered the first portable commercial hand-held fluoroscope, consisting of a light-tight conical viewing box with a fluorescent screen.
     \item \textbf{The Dark-Adaptation Era (Scotopic Vision Limitations):} Early fluoroscopy required physicians to view faint, dim optical screens in pitch-black rooms following $20\text{--}30\,\text{minutes}$ of dark adaptation using red-tinted adaptation goggles. Because screen luminance was extraordinarily low ($0.001\text{ to }0.01\,\text{cd/m}^2$), radiologists relied on retinal rod cells (scotopic vision), which possess poor visual acuity, high temporal lag, and zero color perception. Early practitioners absorbed massive radiation doses, tragically demonstrated by the fatal radiation-induced cutaneous necrosis and malignancies suffered by Edison's chief glassblower, Clarence Dally.
-    \item \textbf{1948 (Coltman's Image Intensifier Revolution):} John W. Coltman at the Westinghouse Electric Corporation invented the vacuum electronic X-ray Image Intensifier (XRII). By converting X-ray photons into photoelectrons, accelerating them across a high-voltage electrostatic field, and focusing them onto a small output phosphor, the XRII amplified image brightness by a factor of $1,000\text{ to }10,000$. This brightness boost shifted viewing into the photopic (cone vision) regime, enabling operation in ambient room light and dramatically reducing patient radiation exposure.
+    \item \textbf{Mid-20th century (Image Intensifiers):} Electronic X-ray image intensifiers converted X-rays to light, then to accelerated and focused photoelectrons, producing a brighter output image for remote viewing. This replaced direct viewing of dim fluorescent screens and supported lower-dose, more practical fluoroscopy; the dose for a given examination still depends on equipment and technique.
     \item \textbf{1970s--1980s (Video and Digital Fluoroscopy):} Integration of analog video camera tubes (Vidicon, Plumbicon) and charge-coupled devices (CCD) allowed remote monitor viewing and the development of digital fluoroscopy with real-time frame averaging and digital subtraction algorithms.
-    \item \textbf{2000s--Present (Flat-Panel Detectors):} Solid-state dynamic flat-panel detectors (FPDs) with amorphous silicon and cesium iodide scintillators replaced vacuum tubes, eliminating geometric distortion while delivering superior dynamic range, uniform resolution, and lower patient dose.
+    \item \textbf{2000s--Present (Flat-Panel Detectors):} Solid-state dynamic flat-panel detectors have become common in modern systems. They avoid image-intensifier geometric distortion and can improve workflow, but image quality and dose depend on detector design, system settings, and technique.
 \end{itemize}
 
 \subsection{Physical Principles: Continuous versus Pulsed Fluoroscopy}
 
-Unlike diagnostic radiography, which utilizes high tube currents ($100\text{--}1000\,\text{mA}$) delivered over short exposure times ($1\text{--}100\,\text{ms}$), fluoroscopy requires continuous or quasi-continuous operation over minutes to hours.
+Unlike diagnostic radiography, fluoroscopy uses continuous or pulsed exposures over time. Tube current, voltage, pulse width, and frame rate vary with equipment, patient size, anatomy, and the task; modern systems adjust output automatically.
 
 \subsubsection{Thermal Loading Constraints}
-If an X-ray tube operated continuously at diagnostic radiographic currents ($200\,\text{mA}$ at $100\,\text{kVp}$), the power delivered to the anode would be:
+For illustration, electrical input power is approximately tube voltage multiplied by tube current. Diagnostic radiographic settings cannot simply be extrapolated to prolonged fluoroscopy because generator limits, pulsing, and heat management differ. Fluoroscopy systems monitor tube loading and may limit output or require cooling.
 \begin{equation}
-    P = V \cdot I = 100{,}000\,\text{V} \times 0.200\,\text{A} = 20{,}000\,\text{Watts} = 20\,\text{kW}
+    P \approx V \cdot I
 \end{equation}
-The focal track of the rotating tungsten anode would melt within seconds. To prevent catastrophic thermal destruction, fluoroscopy historically operated at continuous low tube currents:
+Fluoroscopy commonly uses lower average tube current than radiographic acquisition, especially in pulsed modes. Actual values vary substantially by system and clinical task; no single current range describes modern practice.
 \begin{equation}
-    I_{\text{continuous}} = 0.5\text{ to }5.0\,\text{mA} \quad (\text{typically }1.0\text{--}3.0\,\text{mA})
+    I_{\text{average}} = \text{system- and task-dependent}
 \end{equation}
-At $2\,\text{mA}$ and $80\,\text{kVp}$, the thermal loading is approximately $160\,\text{W}$, which is within the passive cooling capacity of modern X-ray tube housings.
+Tube heat loading depends on the complete exposure sequence and cooling characteristics, not a universal passive-cooling threshold.
 
 \subsubsection{Continuous Fluoroscopy and Motion Blur}
 In continuous mode, X-rays are emitted uninterrupted. When coupled to video capture running at $30\,\text{frames/s}$ ($33\,\text{ms/frame}$), an anatomical structure moving at velocity $v = 100\,\text{mm/s}$ (e.g., cardiac borders, vascular catheters, or peristaltic boluses) travels:
@@ -323,19 +323,15 @@ In continuous mode, X-rays are emitted uninterrupted. When coupled to video capt
 This displacement across a single video frame causes significant motion unsharpness (temporal blurring).
 
 \subsubsection{Pulsed Fluoroscopy Mechanics}
-Modern fluoroscopic systems employ \textbf{grid-controlled or high-voltage generator pulsing} to deliver discrete bursts of radiation:
+Modern fluoroscopic systems can deliver discrete radiation pulses. Pulse characteristics and available rates are device-dependent:
 \begin{itemize}[leftmargin=*]
-    \item Instead of continuous emission, the X-ray beam is fired in short pulses with pulse widths of \textbf{$2\text{ to }10\,\text{ms}$}.
-    \item \textbf{Motion Freezing:} A $5\,\text{ms}$ pulse reduces temporal motion displacement from $3.3\,\text{mm}$ to $0.5\,\text{mm}$, freezing fast catheter and cardiac movement.
-    \item \textbf{Pulse Rate Optimization:} Modern systems offer selectable pulse rates: $30$, $15$, $7.5$, $3.75$, and $2\,\text{pulses/s}$.
+    \item Shorter pulse widths can reduce motion blur, while frame or pulse rate must remain sufficient for the clinical task.
+    \item Available pulse rates and pulse widths vary by system; cardiac and other rapidly moving anatomy may require higher temporal resolution than routine static or slow-motion tasks.
 \end{itemize}
 
 \begin{notebox}[Dose Reduction via Pulse Rate Throttling]
-Radiation dose in pulsed fluoroscopy is directly proportional to pulse rate:
-\begin{equation}
-    \text{Dose Rate} \propto \text{Pulse Width} \times \text{Pulse Frequency}
-\end{equation}
-Decreasing the pulse rate from the standard $30\,\text{pulses/s}$ down to \textbf{$15\,\text{pulses/s}$ reduces patient and operator dose by approximately $50\%$}, while lowering it to \textbf{$7.5\,\text{pulses/s}$ achieves a $\approx 65\text{--}75\%$ dose reduction}. For routine gastrointestinal studies, catheter maintenance, and orthopedic manipulations, $7.5\,\text{pulses/s}$ provides sufficient temporal resolution while dramatically lowering cumulative radiation dose.
+Reducing pulse rate can reduce dose when other settings remain comparable, but the effect is not fixed. Automatic exposure control, pulse width, acquisition runs, patient size, and image processing also affect dose and image quality:
+Choose the lowest pulse rate that preserves the temporal information needed for the procedure. Confirm image quality and dose on the specific system; avoid prescribing one rate as adequate for all examinations.
 \end{notebox}
 
 \section{System Architectures: Image Intensifiers versus Flat-Panel Detectors}
@@ -407,18 +403,12 @@ Most XRII systems offer multi-field viewing modes (e.g., $30\,\text{cm} \rightar
     \item The peripheral photoelectrons are deflected outside the output phosphor boundary and discarded.
 \end{itemize}
 
-\begin{pearlbox}[The Magnification Dose Escalation Law]
-When switching from a large field of view ($d_1$) to a magnified field of view ($d_2$), the minification gain decreases by $(d_2 / d_1)^2$. Because fewer photoelectrons strike the output screen, output brightness drops. 
-
-To maintain diagnostic brightness, the \textbf{Automatic Brightness Control (ABC) automatically increases the X-ray tube output (mA and/or kVp)}:
+\begin{pearlbox}[Magnification and dose]
+On image-intensifier systems, selecting a smaller field of view reduces minification gain. Automatic brightness or exposure-rate control may increase output to maintain image brightness. The magnitude varies by system and settings; digital zoom does not necessarily change radiation output.
 \begin{equation}
-    \text{Patient Dose Increase Factor} = \left( \frac{d_1}{d_2} \right)^2
+    \text{change in exposure rate} = \text{system- and setting-dependent}
 \end{equation}
-Magnifying from a $30\,\text{cm}$ field down to a $15\,\text{cm}$ field increases the patient entrance exposure rate by:
-\begin{equation}
-    \left( \frac{30\,\text{cm}}{15\,\text{cm}} \right)^2 = (2)^2 = 4\times \quad (400\%\text{ of baseline})
-\end{equation}
-Clinicians must utilize electronic magnification sparingly and only when microstructural detail is required.
+Use magnification when it helps answer the clinical question, while monitoring image quality and dose.
 \end{pearlbox}
 
 \subsection{Dynamic Flat-Panel Detectors (FPD): Technical Superiority}
@@ -433,15 +423,15 @@ Modern fluoroscopy and interventional C-arm systems replace bulky vacuum XRII tu
 \midrule
 \textbf{Detector Geometry} & Bulky, curved vacuum tube; circular field of view. & Slim, compact rectangular flat array; optimizes sterile surgical field access. \\
 \addlinespace
-\textbf{DQE at Low Dose} & High at high doses, drops at low fluoroscopic levels. & Consistently high Detective Quantum Efficiency ($\text{DQE} \approx 65\text{--}75\%$), enabling dose reduction. \\
+\textbf{DQE} & Depends on detector design and operating conditions. & Depends on detector design and operating conditions; no single value describes all systems. \\
 \addlinespace
-\textbf{Geometric Distortion} & Pronounced pincushion and S-distortion (susceptible to ambient geomagnetic fields). & \textbf{Zero geometric distortion}; uniform Cartesian coordinate linearity across entire active area. \\
+\textbf{Geometric Distortion} & May show pincushion or S-distortion. & Usually less geometric distortion; calibration and system-specific artifacts remain possible. \\
 \addlinespace
-\textbf{Veiling Glare (Halation)} & High ($10\text{--}20\%$); light scatters inside glass optics, degrading contrast near dense bone/metal. & Minimal ($< 1\text{--}2\%$); sharp contrast edges adjacent to surgical screws, clips, and barium. \\
+\textbf{Veiling glare} & Optical scatter can reduce contrast. & Detector and system design affect scatter and contrast; metal and other high-contrast edges can still produce artifacts. \\
 \addlinespace
-\textbf{Dynamic Range} & Moderate ($10\text{--}12\text{ bits}$, $1024\text{--}4096$ gray levels); prone to saturation blooming. & High ($14\text{--}16\text{ bits}$, $> 65{,}000$ gray levels); simultaneous soft tissue and bone visualization. \\
+\textbf{Dynamic range} & Depends on detector, processing, and display. & Depends on detector, processing, and display; wider detector range does not guarantee diagnostic visibility of all tissues. \\
 \addlinespace
-\textbf{Vignetting} & Significant ($20\text{--}40\%$ light falloff at image periphery due to curved input phosphor). & \textbf{Zero vignetting}; perfectly uniform illumination from center to extreme corner. \\
+\textbf{Field uniformity} & Brightness can vary across the field. & Flat-panel systems can still show nonuniformity and other artifacts; calibration is required. \\
 \bottomrule
 \end{tabular}
 \caption{System performance comparison between X-ray Image Intensifiers and Dynamic Flat-Panel Detectors.}
@@ -450,12 +440,12 @@ Modern fluoroscopy and interventional C-arm systems replace bulky vacuum XRII tu
 
 \subsection{Automatic Brightness Control (ABC / AERC)}
 
-Automatic Brightness Control (ABC), also termed Automatic Exposure Rate Control (AERC), is a real-time electronic feedback loop that continuously modulates X-ray tube potential (kVp) and current (mA) or pulse width to maintain constant detector exposure ($10\text{ to }40\,\text{nGy/s}$) regardless of patient thickness, tissue composition, or C-arm angulation.
+Automatic Brightness Control (ABC), also termed Automatic Exposure Rate Control (AERC), is a feedback system that adjusts technique to maintain a target image receptor signal or image brightness. It cannot maintain a constant signal under all conditions; patient thickness, anatomy, angulation, collimation, and system limits affect output.
 
 Modern ABC systems implement predefined curves optimizing radiation dose:
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Low Dose / Pediatric Curve:} Favors high kVp and low mA to minimize entrance skin dose at the expense of slight subject contrast reduction.
-    \item \textbf{High-Contrast / Iodine Curve:} Clamps kVp near $70\text{--}80\,\text{kVp}$ to maximize photoelectric absorption near the iodine $K$-edge ($33.2\,\text{keV}$), allowing mA to increase as needed for high-detail vascular imaging.
+    \item \textbf{Task-specific curves:} Some systems offer protocol-specific exposure curves. Tube voltage is not universally clamped near a fixed value; protocol selection balances iodine contrast, penetration, noise, and dose.
 \end{enumerate}
 
 \section{Contrast Media Dynamics in Fluoroscopy}
@@ -475,14 +465,14 @@ Barium sulfate is an insoluble, inert crystalline powder that coats the mucosal 
     \end{enumerate}
     \item \textbf{Absolute Contraindications:}
     \begin{itemize}
-        \item \textbf{Suspected Gastrointestinal Perforation:} Extravasation of barium sulfate into the mediastinum or peritoneal cavity induces severe, irreversible chemical mediastinitis, granulomatous peritonitis, dense fibrous adhesions, and septic shock.
-        \item \textbf{Impending Bowel Obstruction:} Water reabsorption in the colon can inspissate barium into an obstructive barium stone (barolith).
+        \item \textbf{Suspected perforation or leak:} Barium is generally avoided when extraluminal escape is suspected because it can cause serious complications. Contrast choice depends on site, clinical question, and aspiration risk; water-soluble agents also have important risks.
+        \item \textbf{Severe obstruction or impaired transit:} Barium may worsen impaction or obstruction. Select the agent and protocol with the radiologist and treating team.
     \end{itemize}
 \end{itemize}
 
 \subsection{Water-Soluble Iodinated Contrast Media}
 
-When gastrointestinal perforation, bowel ischemia, or postoperative anastomotic leaks are suspected, water-soluble iodinated contrast agents are mandated:
+When a gastrointestinal perforation or postoperative leak is suspected, water-soluble iodinated contrast may be selected. The choice of agent and route depends on the clinical question and aspiration risk. Contrast does not by itself diagnose bowel ischemia.
 
 \begin{figure}[htbp]
 \centering
@@ -491,9 +481,9 @@ When gastrointestinal perforation, bowel ischemia, or postoperative anastomotic 
 \toprule
 \textbf{Contrast Category} & \textbf{Pharmacological Agent} & \textbf{Clinical Advantages \& Critical Hazards} \\
 \midrule
-\textbf{High-Osmolar (HOCM)} & Diatrizoate Meglumine / Sodium (Gastrografin, Hypaque) & Rapidly absorbed by peritoneum if leak is present; safe in perforation.\newline \textbf{Hazard:} Highly hyperosmolar ($1900\,\text{mOsm/kg}$, $6\times$ plasma). Aspiration into lungs causes catastrophic pulmonary edema; draws fluid into bowel, precipitating dehydration in infants. \\
+\textbf{High-Osmolar (HOCM)} & Diatrizoate meglumine / sodium (e.g., Gastrografin) & May be used in selected leak evaluations. Marked hyperosmolality can cause severe pulmonary injury if aspirated and fluid shifts or dehydration, particularly in children. Consider aspiration risk and alternatives. \\
 \addlinespace
-\textbf{Low-Osmolar (LOCM) / Iso-Osmolar (IOCM)} & Iohexol (Omnipaque), Iodixanol (Visipaque) & Iso-osmolar to human plasma ($290\,\text{mOsm/kg}$); completely safe if inadvertently aspirated into tracheobronchial tree; safe for systemic peritoneal absorption. \\
+\textbf{Low-Osmolar (LOCM) / Iso-Osmolar (IOCM)} & Iohexol and other nonionic iodinated agents & Often considered when aspiration is a concern, but aspiration can still cause serious pulmonary complications. Osmolality varies by agent and concentration; select according to local protocol and patient factors. \\
 \bottomrule
 \end{tabular}
 \caption{Comparison of water-soluble iodinated contrast agents in dynamic fluoroscopy.}
@@ -502,7 +492,7 @@ When gastrointestinal perforation, bowel ischemia, or postoperative anastomotic 
 
 \subsection{Negative Contrast Agents (Air and Carbon Dioxide)}
 
-Double-contrast techniques combine positive barium or iodine coating with luminal distension using negative contrast agents (air or $\text{CO}_2$ gas). Carbon dioxide is preferred in endovascular procedures in patients with severe iodinated contrast allergy or advanced renal failure ($\text{CO}_2$ angiography), as it dissolves rapidly in blood without nephrotoxicity.
+Double-contrast techniques combine a positive contrast coating with luminal distension using air or carbon dioxide. Intravascular carbon dioxide angiography can be useful in selected patients when iodinated contrast is undesirable, but it has important technical and anatomic limitations and is not appropriate for every vascular territory or patient. It requires trained operators and local protocols.
 
 \section{Diagnostic Gastrointestinal Fluoroscopic Procedures}
 
@@ -612,16 +602,13 @@ After prolonged, complex fluoroscopic procedures, sufficiently high localized sk
 \toprule
 \textbf{Clinical Cutaneous Reaction} & \textbf{Dose Threshold (Gy)} & \textbf{Onset Latency} & \textbf{Pathophysiological Mechanism} \\
 \midrule
-\textbf{Dermal Necrosis / Chronic Ulcer} & $> 18\text{--}20.0\,\text{Gy}$ & $> 6\text{--}10\,\text{weeks}$ & Ischemic microvascular necrosis; non-healing ulcer. \\
-\textbf{Dry Desquamation} & $10.0\,\text{Gy}$ & $3\text{--}6\,\text{weeks}$ & Depletion of basal epidermal cell layer; flaking. \\
-\textbf{Early Transient Erythema} & $2.0\,\text{Gy}$ & $2\text{--}24\,\text{hours}$ & Localized capillary dilation and histamine release. \\
-\textbf{Main Prolonged Erythema} & $6.0\,\text{Gy}$ & $1\text{--}3\,\text{weeks}$ & Epidermal inflammatory microvascular reaction. \\
-\textbf{Moist Desquamation} & $15.0\,\text{Gy}$ & $4\text{--}6\,\text{weeks}$ & Total loss of epidermis; serous weeping and blistering. \\
-\textbf{Permanent Epilation} & $7.0\,\text{Gy}$ & $> 3\,\text{weeks}$ & Complete destruction of hair follicle matrix. \\
-\textbf{Temporary Epilation (Hair Loss)} & $3.0\,\text{Gy}$ & $2\text{--}3\,\text{weeks}$ & Mitotic arrest of hair follicle stem cells. \\
+\textbf{Transient erythema} & Around $2\,\text{Gy}$ & Hours to a day & Approximate single-exposure reference; individual response varies. \\
+\textbf{Temporary epilation} & Around $3\,\text{Gy}$ & Weeks & Hair loss may be temporary; dose and timing vary. \\
+\textbf{Dry desquamation} & Several Gy, often around $5\text{--}10\,\text{Gy}$ & Weeks & Scaling or peeling may occur after substantial localized exposure. \\
+\textbf{Moist desquamation / ulceration} & Higher doses, often above $10\,\text{Gy}$ & Weeks or longer & Severe tissue injury is possible; thresholds and course vary. \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Radiation dose thresholds and biological latency of cutaneous deterministic injuries.}
+\captionof{table}{Approximate reference ranges for localized skin reactions after radiation exposure. These are not patient-specific thresholds or a substitute for dose assessment.}
 \label{tab:radiation_injuries}
 \end{center}
 
@@ -651,7 +638,7 @@ The intensity of scattered radiation ($I$) decreases with the square of the dist
 \begin{equation}
     I \propto \frac{1}{d^2}
 \end{equation}
-Doubling the distance from the patient reduces the scatter dose rate by \textbf{$75\%$ ($1/4$ baseline)}, while tripling the distance reduces exposure to \textbf{$11\%$ ($1/9$ baseline)}. Stepping back just one or two paces during high-dose digital acquisition runs is the most effective operational dose-reduction strategy.
+For a point source in free space, intensity falls approximately with the inverse square of distance. Patient scatter geometry is more complex, but increasing distance when feasible generally reduces staff exposure. Use distance together with shielding, positioning, and appropriate dosimetry.
 
 \subsection{Personal and Facility Radiation Shielding}
 
@@ -664,13 +651,13 @@ Doubling the distance from the patient reduces the scatter dose rate by \textbf{
 \midrule
 \textbf{Ceiling-Suspended Lead Acrylic Screen} & $0.50\,\text{mm Pb}$ equivalent & Transparent contoured barrier positioned between patient entrance port and physician's head/torso. \\
 \addlinespace
-\textbf{Lead Apron (Wrap-Around)} & $0.35\text{ or }0.50\,\text{mm Pb}$ & A $0.5\,\text{mm Pb}$ apron attenuates $> 95\text{--}98\%$ of scattered photons at $80\,\text{kVp}$. Wrap-around design protects spine when turning. \\
+\textbf{Lead Apron} & Commonly available in several lead-equivalent thicknesses & Attenuation depends on beam energy, garment fit, and lead equivalence. Select and inspect garments under the facility radiation-protection program. \\
 \addlinespace
-\textbf{Lead Eyeglasses (with Side Shields)} & $0.75\,\text{mm Pb}$ & Protects ocular lens against radiation-induced cataractogenesis. ICRP occupational eye limit is $20\,\text{mSv/year}$. \\
+\textbf{Protective eyewear} & Lead-equivalent lenses, often with side protection & Can reduce lens exposure when appropriately fitted. Occupational dose limits depend on jurisdiction; monitoring and protection should follow local rules. \\
 \addlinespace
 \textbf{Table-Side Lead Drape / Curtain} & $0.50\,\text{mm Pb}$ & Suspended from table rail; intercepts downward backscatter before reaching operator's lower extremities. \\
 \addlinespace
-\textbf{Thyroid Shield} & $0.50\,\text{mm Pb}$ & Protects radiosensitive thyroid tissue; reduces thyroid cancer risk in interventionalists. \\
+\textbf{Thyroid collar} & Lead-equivalent protective garment & Reduces thyroid exposure when it does not interfere with the procedure; use according to local occupational-protection practice. \\
 \bottomrule
 \end{tabular}
 \caption{Occupational radiation protection shielding devices in fluoroscopy.}
@@ -681,10 +668,10 @@ Doubling the distance from the patient reduces the scatter dose rate by \textbf{
 
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Tight Collimation:} Confinements of the X-ray beam to the immediate anatomy of interest linearly reduces the irradiated volume, suppresses Compton scatter, improves image contrast, and reduces both patient KAP and operator scatter exposure.
-    \item \textbf{Last Image Hold (LIH):} Modern fluoroscopy units automatically store and continuously display the final active frame on the monitor after releasing the footswitch. Clinicians must study the static LIH image rather than keeping the beam active while thinking.
-    \item \textbf{Positioning Geometry:} Keep the X-ray source-to-skin distance ($\text{SSD}$) as large as possible (regulatory minimum: $\text{SSD} \ge 38\,\text{cm}$ on stationary systems; $\ge 30\,\text{cm}$ on mobile C-arms). Place the flat-panel detector as close to the patient's anterior skin as possible to maximize spatial resolution and lower ABC output.
+    \item \textbf{Last image hold:} Use stored fluoroscopic images when available to review anatomy without additional beam-on time.
+    \item \textbf{Positioning Geometry:} Avoid unnecessarily short source-to-skin distance and keep the detector close to the patient when practical. Follow equipment instructions and applicable local requirements; minimum distances differ by system and jurisdiction.
     \item \textbf{Pulse Rate Minimization:} Select the lowest clinically acceptable pulse rate (e.g., $7.5$ or $15\,\text{pulses/s}$ instead of $30\,\text{pulses/s}$).
-    \item \textbf{Remove Anti-Scatter Grid in Pediatric Patients:} In infants and small children ($< 10\text{--}15\,\text{cm}$ thick), Compton scattering is minimal. Removing the anti-scatter grid reduces radiation dose by a factor of two to three ($50\text{--}65\%$) without visible loss of diagnostic contrast.
+    \item \textbf{Pediatric grid use:} Grid use should be matched to patient size, anatomy, and equipment. Removing a grid can reduce dose in small patients but may reduce image contrast; use pediatric protocols and follow local guidance rather than a fixed thickness cutoff or dose-reduction estimate.
 \end{enumerate}
 
 \section{Artifacts, System Pitfalls, and Image Quality Optimization}

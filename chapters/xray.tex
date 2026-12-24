@@ -345,14 +345,14 @@ Interpretation rests on recognizing the \textbf{Five Fundamental Radiographic De
 \end{table}
 
 \begin{pearlbox}[The Soft Tissue vs. Water Equality Principle]
-On a plain radiograph, \textbf{all fluids and non-fatty soft tissues share identical radiographic density}. Blood, transudate, pus, urine, bile, myocardium, liver, and fibrous tumors appear as the exact same shade of mid-gray. A radiologist cannot distinguish a lobar pneumonia (pus filling alveoli) from a pulmonary infarct (blood in alveoli) or pulmonary edema (serous fluid in alveoli) by attenuation alone; differentiation relies on anatomical distribution, clinical context, and ancillary signs.
+On a plain radiograph, many fluids and soft tissues have similar attenuation and cannot be reliably distinguished by density alone. Their appearance also depends on thickness, composition, and superimposed anatomy. An air-space opacity is not specific for pneumonia; distribution, volume change, clinical context, and other imaging findings help narrow the cause.
 \end{pearlbox}
 
 % =========================================================================
 \section{Why Doctors Order X-rays: Clinical Indications Across Body Systems}
 % =========================================================================
 
-Projection radiography remains the universal first-line diagnostic investigation across pulmonary, musculoskeletal, and emergency medicine. Table~\ref{tab:clinical_indications} outlines primary indications.
+Projection radiography is a common first-line test for selected pulmonary, musculoskeletal, and emergency questions, but the appropriate initial modality depends on the clinical scenario and current pathway. Table~\ref{tab:clinical_indications} outlines examples.
 
 \begin{longtable}{p{3.2cm}p{6cm}p{6cm}}
 \toprule
@@ -527,8 +527,8 @@ Radiation exposure in projection imaging is quantified using three parameters:
     \begin{equation}
         \text{DAP} = K_a \times \text{Beam Area}
     \end{equation}
-    DAP is invariant to distance from the X-ray tube (as beam area increases with distance squared, air kerma decreases by the inverse square law), providing a robust surrogate for total radiation energy deposited in the patient. Modern digital radiography systems log DAP values directly into DICOM headers.
-    \item \textbf{Effective Dose ($E$, in Sieverts or mSv)}: Quantifies the overall stochastic cancer risk to the entire human organism by weighting equivalent organ doses ($H_T$) with tissue radiosensitivity weighting factors ($w_T$, established by ICRP Publication 103):
+    DAP/KAP is approximately invariant to distance in an idealized beam geometry and is useful as an output indicator related to irradiated area and dose. It is not the total energy absorbed by the patient; actual organ doses depend on anatomy and beam geometry. Availability and recording in DICOM vary by system.
+    \item \textbf{Effective Dose ($E$, in Sieverts or mSv)}: A radiation-protection quantity calculated by weighting organ equivalent doses ($H_T$) with tissue weighting factors ($w_T$, established by ICRP Publication 103). It supports broad comparisons across populations and procedures, but is not a direct measure of an individual's cancer risk:
     \begin{equation}
         E = \sum_T w_T \cdot H_T
     \end{equation}
@@ -562,12 +562,12 @@ Table~\ref{tab:dose_comparison} presents standard effective doses associated wit
 Personnel and patient radiation protection operates under the \textbf{ALARA} (\textbf{A}s \textbf{L}ow \textbf{A}s \textbf{R}easonably \textbf{A}chievable) principle, governed by three rules:
 \begin{enumerate}
     \item \textbf{Time}: Minimize beam-on exposure time.
-    \item \textbf{Distance (The Inverse Square Law)}: Radiation intensity ($I$) decreases with the square of the distance ($d$) from the X-ray source:
+    \item \textbf{Distance}: For a point source in free space, intensity approximately follows the inverse-square relation; room geometry and scatter affect actual occupational exposure:
     \begin{equation}
         I_1 \cdot d_1^2 = I_2 \cdot d_2^2 \quad \iff \quad I \propto \frac{1}{d^2}
     \end{equation}
-    Doubling the distance from the patient reduces scatter dose rate by a factor of four; tripling distance reduces dose rate by a factor of nine. Healthcare workers should step back at least 2 meters (6 feet) during mobile bedside exposures.
-    \item \textbf{Shielding}: Use structural lead shielding, mobile lead barriers, and personal protective apparel (lead aprons with $\ge 0.5\text{ mm}$ lead equivalence, thyroid collars, and leaded glass eyewear) to attenuate scatter radiation.
+    Increasing distance from the patient generally reduces scatter exposure. Staff should follow local mobile-radiography procedures and remain outside the primary beam; required distance depends on room and exposure geometry.
+    \item \textbf{Shielding}: Use structural barriers and personal protective equipment where indicated by the procedure and local radiation-protection policy. Requirements depend on workload and exposure conditions; do not imply every staff member needs the same apparel for every radiograph.
 \end{enumerate}
 
 \subsection{X-ray Imaging in Pregnancy}

@@ -36,7 +36,7 @@ CT scanners acquire thousands of projection profiles (shadowgrams) at multiple a
 
 \subsection*{Reconstruction Algorithms}
 \begin{itemize}
-    \item \textbf{Filtered Backprojection (FBP)}: The classical algorithm. Attenuation values are smeared back across the image matrix. A mathematical filter is applied to remove blurring. While FBP is fast, it generates significant image noise at low radiation doses.
+    \item \textbf{Filtered backprojection (FBP)}: A classical algorithm that backprojects measured data after filtering to reduce blur. It is computationally fast; image noise generally increases as radiation dose decreases.
     \item \textbf{Iterative Reconstruction (IR)}: A family of methods that repeatedly compares measured projection data with predicted data from the current image estimate. These methods can reduce noise and may support dose optimization, but the achievable dose change depends on the scanner, reconstruction method, anatomy, protocol, and diagnostic task. There is no universal dose-reduction percentage, and image texture or spatial resolution may change.
 \end{itemize}
 
@@ -58,9 +58,11 @@ MRI image formation combines physical signal encoding with mathematical reconstr
 
 \subsection*{Spatial Encoding Gradients}
 Three gradient coils allow spatial encoding along different directions. In a conventional two-dimensional Cartesian acquisition, the following roles may be assigned:
-1. \textbf{Slice Selection Gradient ($G_z$)}: Modifies the magnetic field along the $z$-axis. When an RF pulse matching the Larmor frequency at a specific position is applied, protons within a selected range of positions are preferentially excited.
-2. \textbf{Phase Encoding Gradient ($G_y$)}: Temporarily applied along the $y$-axis, causing protons to precess at different speeds. When the gradient is turned off, the gradient-induced frequency differences cease but retain different \textbf{phase angles}.
-3. \textbf{Frequency (Readout) Encoding Gradient ($G_x$)}: Applied along the $x$-axis during signal readout, causing protons to precess at different \textbf{frequencies} depending on their position.
+\begin{enumerate}
+\item \textbf{Slice selection gradient ($G_z$)}: Modifies the magnetic field along the $z$-axis. An RF pulse with a suitable frequency range excites spins within a selected slice.
+\item \textbf{Phase encoding gradient ($G_y$)}: Temporarily applied along the $y$-axis, causing protons to precess at different rates. When the gradient is turned off, the frequency differences cease but the spins retain different \textbf{phase angles}.
+\item \textbf{Frequency (readout) encoding gradient ($G_x$)}: Applied along the $x$-axis during signal readout, causing protons to precess at different \textbf{frequencies} depending on their position.
+\end{enumerate}
 
 \subsection*{K-Space and the Fourier Transform}
 \begin{itemize}

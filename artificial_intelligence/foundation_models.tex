@@ -1,14 +1,14 @@
 \chapter{Foundation Models in Radiology}
 
 \section*{Patient focus}
-You may have heard about ``AI'' that can read X-rays or write reports. Some of the newest AI systems are called foundation models---large programs trained on enormous collections of images and text, learning general patterns before being applied to a specific medical task. Think of them as a student who has studied broadly and can then be quickly trained for a specialty. Foundation models may speed up reporting, help match images with clinical histories, or flag abnormalities, but they are still being tested and are not yet replacements for your radiologist.
+Some AI systems called foundation models are pretrained on broad data and adapted for specific tasks. Research explores uses such as image-text search and drafting report text. A system's authorization and evidence apply to its specific intended use; broad pretraining does not establish that it can safely interpret your scan.
 
 \section*{Imaging focus}
-Foundation models are large-scale pre-trained models that learn transferable representations from broad data distributions and are subsequently adapted to specific downstream tasks. In radiology, they offer potential for report generation, image--text retrieval, few-shot classification, and multimodal reasoning. Understanding their training paradigms, capabilities, and limitations is critical for responsible clinical translation.
+Foundation models are models pretrained on broad data and adapted or prompted for downstream tasks. They may support report drafting, image--text retrieval, classification, or multimodal tasks, but capabilities vary and transfer to clinical settings is not assured.
 \label{ch:ch87_foundation_models}
 
 \section{What Is a Foundation Model?}
-A foundation model is a neural network trained on a very large and diverse dataset---often millions of images and/or text documents---in a self-supervised or weakly supervised manner. The key idea is that by learning general features from vast data, the model can be efficiently adapted (fine-tuned) to many specific tasks with relatively little task-specific labeled data.
+A foundation model is pretrained on a broad dataset using one or more objectives, which may include self-supervision, weak supervision, or labeled data. Dataset size and diversity vary. Adaptation may use fine-tuning, prompting, or other methods and can require substantial task-specific data; useful transfer is an empirical question.
 
 \begin{table}[h]
 \centering
@@ -19,13 +19,13 @@ A foundation model is a neural network trained on a very large and diverse datas
 \hline
 Adaptation & Fine-tuned or prompted for specific tasks \\
 \hline
-Data efficiency & Can learn from few labeled examples \\
+Data efficiency & May reduce labels needed for some tasks; must be evaluated \\
 \hline
 Scope & Multiple tasks from one model \\
 \hline
-Supervision & Self-supervised (no manual labels needed initially) \\
+Supervision & Self-supervised, weakly supervised, supervised, or mixed \\
 \hline
-Training data & Millions of diverse examples \\
+Training data & Scale and diversity vary by model \\
 \hline
 \end{tabular}
 \end{table}
@@ -34,25 +34,25 @@ Training data & Millions of diverse examples \\
 Foundation models learn through self-supervised objectives that do not require human annotation:
 
 \begin{itemize}
-    \item \textbf{Masked image modelling}---portions of an image are hidden, and the model learns to reconstruct them. This forces the network to understand anatomy, texture, and spatial relationships.
-    \item \textbf{Contrastive learning}---the model learns to pull representations of related image--text pairs closer together while pushing unrelated pairs apart (e.g., matching a chest X-ray to its report).
+    \item \textbf{Masked image modelling}---portions of an image are hidden and the model predicts them or their representation. This objective does not ensure clinically useful understanding.
+    \item \textbf{Contrastive learning}---the model learns to associate paired inputs, such as images and reports, relative to other examples. Pairing errors and report omissions can be learned as well.
     \item \textbf{Next-token prediction} (for text components)---predicting the next word in a radiology report teaches the model structured medical language.
 \end{itemize}
 
-After pre-training, the model's weights encode general visual and linguistic features. A small amount of task-specific labeled data is then used to fine-tune the model for a clinical application.
+Pretraining produces parameters useful for some downstream tasks. Fine-tuning may be useful, but the amount of labeled data and performance gain cannot be assumed in advance.
 
 \section{Transfer Learning in Practice}
-Transfer learning is the process of taking a pre-trained foundation model and adapting it to a new, specific task. The lower layers of the network, which capture general features (edges, textures, anatomy), are typically kept frozen, while the upper layers are retrained on the target task.
+Transfer learning adapts pretrained parameters to a new task. Adaptation may update all parameters, selected layers, or a small added module; freezing lower layers is one option, not a general rule.
 
 \begin{pearlbox}[Data efficiency]
-A foundation model fine-tuned with 500 labeled chest X-rays can match the performance of a model trained from scratch on 10{,}000 images. This dramatically lowers the barrier to developing new AI tools for rare conditions.
+Label-efficiency claims are task- and dataset-specific. Compare adapted and from-scratch models on independent data using clinically relevant outcomes before concluding that fewer labels achieve equivalent performance.
 \end{pearlbox}
 
 \section{Potential Applications in Radiology}
 \begin{enumerate}
     \item \textbf{Report generation}---foundation models can draft preliminary structured reports from images and clinical context, reducing radiologist keystroke burden.
     \item \textbf{Image--text retrieval}---find past studies with similar appearances or matching reports to aid diagnosis.
-    \item \textbf{Few-shot classification}---classify rare findings (e.g., rare interstitial lung disease patterns) from as few as 10--20 labeled examples.
+    \item \textbf{Few-shot classification}---adapt a classifier using a small number of examples in some research settings; performance on rare disease requires careful validation and adequate representation of mimics.
     \item \textbf{Multimodal reasoning}---combine imaging, laboratory values, and clinical notes to suggest differential diagnoses.
     \item \textbf{Quality assurance}---detect modality mismatches, protocol errors, or corrupted images before radiologist review.
 \end{enumerate}
@@ -64,20 +64,20 @@ A foundation model fine-tuned with 500 labeled chest X-rays can match the perfor
     \item \textbf{Prompt sensitivity}---small changes in input phrasing can alter outputs significantly.
     \item \textbf{Opacity}---it is often difficult to explain why a model produced a particular output.
     \item \textbf{Data governance}---clinical images used for pre-training must comply with privacy regulations and institutional policies.
-    \item \textbf{Regulatory status}---most foundation models lack FDA clearance for specific clinical uses.
+    \item \textbf{Regulatory status}---authorization is jurisdiction- and intended-use-specific. Verify the current status and conditions for the exact product and workflow; a research model or general-purpose model is not automatically authorized for diagnosis.
 \end{itemize}
 
 \section{Current Research Directions}
 Active areas of investigation include:
 \begin{itemize}
-    \item Domain-specific pre-training on curated radiology corpora (e.g., CheXagent, RadFM)
+    \item Domain-specific pretraining and evaluation on curated medical imaging data
     \item Instruction-tuned radiology assistants that follow structured prompts
     \item Federated pre-training across institutions without sharing raw data
     \item Benchmarking on clinically meaningful tasks rather than general accuracy metrics
 \end{itemize}
 
 \begin{pearlbox}[General capability $\neq$ clinical validity]
-A foundation model that can describe a chest X-ray in fluent prose is not automatically safe for clinical use. Clinical validity must be demonstrated through prospective validation, external testing, and regulatory review---not by the impressiveness of its language.
+A fluent description does not establish clinical validity. Evaluate the specific task, population, workflow, failure modes, and appropriate regulatory requirements; prospective and external evaluation may be needed before clinical use.
 \end{pearlbox}
 
 \section{Governance Requirements}
@@ -95,7 +95,7 @@ Data privacy & No identifiable data sent to unapproved services \\
 \hline
 Drift monitoring & Track performance over time and across populations \\
 \hline
-Human review & All outputs reviewed before clinical action \\
+Human review & Oversight and verification defined for intended use and risk \\
 \hline
 Incident response & Process for reporting and investigating failures \\
 \hline
@@ -105,6 +105,6 @@ Versioning & Track model version, training data, fine-tuning data \\
 \end{table}
 
 \section{Summary}
-Foundation models represent a paradigm shift from task-specific AI to general-purpose medical intelligence. Their ability to learn from vast data with minimal annotation makes them powerful tools for radiology. However, fluent output is not a substitute for diagnostic accuracy, and every clinical deployment must be validated, governed, and supervised by a qualified radiologist.
+Foundation models may support multiple imaging tasks, but performance, data governance, and risk are task-specific. Validate and govern each clinical use, define accountability and oversight, and do not treat fluent output as evidence of diagnostic accuracy.
 
 \clearpage

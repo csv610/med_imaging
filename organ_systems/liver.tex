@@ -7,7 +7,7 @@ The liver is the largest internal organ and performs over 500 functions. Imaging
 \begin{itemize}
   \item \textbf{Ultrasound}: Often the first test; quick, safe, no radiation. Good for detecting fatty liver, large masses, bile duct dilation, and assessing blood flow with Doppler. Limited by body habitus and operator skill.
   \item \textbf{CT with contrast}: Excellent for detecting and characterising liver lesions. A multiphasic protocol (arterial, portal venous, and delayed phases) is essential because different liver lesions show characteristic enhancement patterns at different time points.
-  \item \textbf{MRI}: Provides the most detailed characterisation of liver lesions. Certain sequences (T2-weighted, diffusion-weighted, hepatobiliary phase after liver-specific contrast) can diagnose benign lesions such as haemangiomas and focal nodular hyperplasia (FNH) with near-100\% confidence, often avoiding the need for biopsy.
+  \item \textbf{MRI}: Provides multiparametric lesion characterisation. T2-weighted, diffusion-weighted, and dynamic contrast sequences, sometimes with a hepatobiliary phase, can establish a characteristic benign pattern in many cases; atypical or indeterminate findings may need follow-up or multidisciplinary review.
 \end{itemize}
 
 Your doctor will choose the right test based on the clinical question, your liver function, and whether you are at risk for liver cancer (e.g., due to cirrhosis or hepatitis).
@@ -23,9 +23,9 @@ Ultrasound is often a first study for liver and biliary symptoms; multiphasic CT
 \hline
 \textbf{Phase} & \textbf{Timing post-injection} & \textbf{What it evaluates} \\
 \hline
-Arterial (late arterial / hepatic arterial) & 20--35 s & HCC arterial enhancement, FNH (intense enhancement), hypervascular metastases \\
-Equilibrium / delayed & 3--5 min & Hemangioma (peripheral nodular enhancement with centripetal fill-in); washout of HCC; capsular enhancement \\
-Hepatobiliary phase (MRI only) & 15--20 min (gadoxetate) & FNH retention, well-differentiated HCC retention, metastases (hypointense) \\
+Arterial (late arterial / hepatic arterial) & Bolus-timed; timing varies by scanner and protocol & HCC arterial phase hyperenhancement, FNH, hypervascular metastases \\
+Equilibrium / delayed & Protocol-dependent, often several minutes & Hemangioma blood-pool matching and progressive fill-in; delayed capsule assessment with extracellular agents \\
+Hepatobiliary phase (MRI only) & Agent- and protocol-dependent & FNH often retains contrast; many metastases are hypointense; HCC signal is variable \\
 Non-contrast & Pre-injection & Calcification, fat, acute hemorrhage \\
 Portal venous & 60--70 s & Standard phase; most liver lesions appear hypoattenuating \\
 \hline
@@ -33,7 +33,7 @@ Portal venous & 60--70 s & Standard phase; most liver lesions appear hypoattenua
 \end{table}
 
 \begin{pearlbox}[Multiphase protocol is essential]
-A single-phase CT or MRI is insufficient to characterize liver lesions. The arterial phase detects hypervascular lesions; the portal venous phase detects hypovascular lesions and provides the best parenchymal assessment; the delayed phase evaluates washout and enhancement patterns. Always request multiphase imaging for liver lesion characterisation.
+For a suspected HCC or an indeterminate focal lesion requiring characterization, use a dedicated multiphasic CT or MRI protocol when appropriate. Not every liver examination or clearly benign incidental lesion requires multiphase imaging. The late arterial and portal venous phases assess enhancement patterns; delayed or hepatobiliary phases are selected according to the question and contrast agent.
 \end{pearlbox}
 
 
@@ -48,10 +48,10 @@ A single-phase CT or MRI is insufficient to characterize liver lesions. The arte
 \hline
 \textbf{Lesion} & \textbf{CT} & \textbf{MRI} & \textbf{Key feature} \\
 \hline
-FNH & Intense arterial enhancement; iso/hypoattenuating on portal venous; central scar (hyperdense on delayed) & Isointense to liver on T1/T2; enhancement in hepatobiliary phase (contains hepatocytes); central scar T2 bright & Usually in young women; no treatment needed \\
-Hemangioma & Peripheral nodular enhancement with centripetal fill-in; remains hyperattenuating on delayed phases & T2 very bright (``light bulb sign''); same enhancement pattern as CT & Most common benign liver tumor \\
+FNH & Intense, often homogeneous arterial enhancement; central scar may enhance on delayed images & Often iso- or mildly hyperintense on hepatobiliary phase; central scar may be T2 bright & Typical imaging can establish diagnosis; management depends on symptoms and certainty \\
+Hemangioma & Discontinuous peripheral nodular enhancement with progressive fill-in, matching blood pool when typical & Markedly T2 hyperintense; characteristic enhancement pattern & Typical features support diagnosis; small or atypical lesions can be indeterminate \\
 Hepatic adenoma & Homogeneous arterial enhancement; may contain fat & T1 hyperintense (fat); no hepatobiliary phase uptake & Risk of hemorrhage and malignant transformation; associated with OCP use \\
-Simple cyst & Water density ($-10$ HU); no enhancement & T1 very dark, T2 very bright; no enhancement & No treatment needed \\
+Simple cyst & Homogeneous fluid attenuation, usually near water, without enhancement & T1 low and T2 high signal; no enhancement & Typical simple cyst needs no further work-up \\
 \hline
 \end{tabular}
 \end{table}
@@ -73,7 +73,7 @@ Metastases & Typically hypovascular (hypoattenuating on portal venous); rim enha
 \end{table}
 
 \begin{pearlbox}[Hemangioma vs metastasis]
-Both can appear as round enhancing liver lesions. Haemangiomas show \textbf{peripheral nodular enhancement that fills in centrally over time} and are very bright on T2. Metastases typically show \textbf{rim enhancement} and do NOT fill in. If uncertain, MRI with hepatobiliary phase (gadoxetate) can confirm hemangioma with near-100\% confidence.
+Both can appear as round enhancing liver lesions. Typical haemangiomas show \textbf{discontinuous peripheral nodular enhancement with progressive fill-in} and marked T2 hyperintensity. Metastases may show \textbf{rim enhancement}, but appearances overlap. If the pattern is indeterminate, further imaging and clinical context are needed; hepatobiliary contrast alone does not confirm a hemangioma.
 \end{pearlbox}
 
 
@@ -88,27 +88,27 @@ LI-RADS (Liver Imaging Reporting and Data System) standardises the reporting of 
 \textbf{Category} & \textbf{Description} & \textbf{Major features} & \textbf{Management} \\
 \hline
 LR-1 & Definitely benign & Cyst, hemangioma, etc. & No further action \\
-LR-2 & Probably benign & Small, non-specific & Short-term follow-up \\
-LR-3 & Intermediate probability & Some HCC features but not all & Follow-up \\
-LR-4 & Probably HCC & Arterial hyperenhancement + one major feature & Treat or biopsy \\
-LR-5 & Definitely HCC & Arterial hyperenhancement + $\geq 2$ major features & Treat without biopsy \\
-LR-M & Probably malignant, not HCC & Non-HCC features (e.g., mass-forming, rim enhancement) & Biopsy \\
-LR-TIV & Tumor in vein & Enhancing tumor in portal/hepatic vein & Treat \\
+LR-2 & Probably benign & Probably benign observation & Routine surveillance or context-specific follow-up \\
+LR-3 & Intermediate probability & Indeterminate observation & Multidisciplinary review or short-interval imaging, often about 3--6 months \\
+LR-4 & Probably HCC & Features suspicious but insufficient for LR-5 & Multidisciplinary discussion; consider repeat imaging or biopsy if it affects management \\
+LR-5 & Definitely HCC & Meets size- and modality-specific criteria & HCC can generally be diagnosed without biopsy in an eligible at-risk patient \\
+LR-M & Probably or definitely malignant, not specific for HCC & Features suggesting malignancy but not HCC-specific & Multidisciplinary review; biopsy is often appropriate to establish type \\
+LR-TIV & Tumor in vein & Definite enhancing soft tissue in a vein & Multidisciplinary evaluation; consider tumor type and extent \\
 \hline
 \end{tabular}
 \end{table}
 
-\textbf{LI-RADS major features for HCC}:
+\textbf{LI-RADS major features for HCC} (their combination is interpreted with observation size and the modality-specific algorithm; the list is not a simple point score):
 \begin{enumerate}
   \item Arterial phase hyperenhancement (APHE)
-  \item Size $\geq 10$ mm
+  \item Observation size (used to determine which combinations qualify)
   \item Washout (portal venous or delayed phase)
   \item Enhancing capsule (delayed phase)
   \item Threshold growth ($\geq 50\%$ size increase in $\leq 6$ months)
 \end{enumerate}
 
 \begin{pearlbox}[LI-RADS 5 = HCC, no biopsy needed]
-In a patient with cirrhosis, an LI-RADS 5 lesion (arterial hyperenhancement + washout + capsule + size $\geq 10$ mm, or threshold growth) can be diagnosed as HCC and treated without histological confirmation. This is an exception to the general rule that tumors require biopsy for diagnosis.
+In an eligible at-risk patient, an LR-5 observation that meets the size- and modality-specific criteria has a sufficiently high probability of HCC that biopsy is usually unnecessary for diagnosis. LR-5 criteria are not simply arterial hyperenhancement plus two other features. LR-4 and LR-M findings need individualized multidisciplinary management.
 \end{pearlbox}
 
 
@@ -116,7 +116,7 @@ In a patient with cirrhosis, an LI-RADS 5 lesion (arterial hyperenhancement + wa
 
 \subsection{Fatty Liver (Hepatic Steatosis)}
 \begin{itemize}
-  \item \textbf{CT}: Liver parenchyma is less dense than the spleen (liver attenuation $<$ splenic attenuation on unenhanced CT; $< 40$ HU suggests significant steatosis).
+  \item \textbf{CT}: On unenhanced CT, liver attenuation lower than spleen supports steatosis; absolute attenuation cutoffs vary with technique and are not a stand-alone measure of severity.
   \item \textbf{MRI}: Proton density fat fraction (PDFF) quantifies steatosis non-invasively; $> 5\%$ is abnormal.
   \item \textbf{Focal sparing}: Typically in the posterior segments of the right lobe and around the falciform ligament; can mimic a mass.
 \end{itemize}
@@ -126,7 +126,7 @@ Imaging features of cirrhosis:
 \begin{itemize}
   \item \textbf{Morphology}: Nodular liver surface, caudate lobe hypertrophy, atrophy of right and left lobes
   \item \textbf{Parenchyma}: Heterogeneous enhancement, regenerative and dysplastic nodules
-  \item \textbf{Portal hypertension}: Splenomegaly ($> 13$ cm), portosystemic varices, ascites, recanalised umbilical vein
+  \item \textbf{Portal hypertension}: Portosystemic collaterals, ascites, splenic enlargement, and altered portal flow may support the diagnosis; no single size threshold is diagnostic.
   \item \textbf{Complications}: HCC surveillance required (LI-RADS), variceal bleeding, hepatic encephalopathy
 \end{itemize}
 
@@ -141,10 +141,10 @@ Imaging features of cirrhosis:
 \hline
 Ascites & May indicate decompensated cirrhosis \\
 Hepatofugal flow (reversed portal flow) & Severe portal hypertension \\
-Portal vein diameter $> 13$ mm & Suggests portal hypertension \\
+Portal vein diameter & Interpret with flow, collaterals, and other signs; diameter alone is not diagnostic \\
 Portosystemic varices & Oesophageal, gastric, splenorenal, umbilical \\
 Recanalised paraumbilical vein & Persistent portal hypertension \\
-Splenomegaly $> 13$ cm & Chronic portal hypertension \\
+Splenic enlargement & May support portal hypertension in the appropriate clinical context \\
 \hline
 \end{tabular}
 \end{table}
@@ -154,7 +154,7 @@ Splenomegaly $> 13$ cm & Chronic portal hypertension \\
 Pre-transplant evaluation includes:
 \begin{itemize}
   \item \textbf{Vascular anatomy}: Hepatic artery variant anatomy (replaced right or left hepatic artery in 20--40\% of the population) is critical for surgical planning---document on CTA or MRA.
-  \item \textbf{Tumor burden}: Milan criteria (single tumor $\leq 5$ cm or $\leq 3$ tumors each $\leq 3$ cm, no vascular invasion, no extrahepatic disease) determines transplant eligibility.
+  \item \textbf{Tumor burden}: Milan criteria (single tumor $\leq 5$ cm or up to 3 tumors each $\leq 3$ cm, without macrovascular invasion or extrahepatic spread) are one commonly used selection benchmark; eligibility depends on transplant policy and may include downstaging pathways.
   \item \textbf{Portal vein patency}: Thrombosis may alter surgical approach.
 \end{itemize}
 
@@ -162,7 +162,7 @@ Post-transplant complications assessed by imaging:
 \begin{itemize}
   \item \textbf{Hepatic artery thrombosis}: Most common vascular complication; graft ischemia
   \item \textbf{Portal vein stenosis}: Narrowing at the anastomosis
-  \item \textbf{Biliary complications}: Stricture, leak (``ischaic cholangiopathy'' in arterial thrombosis)
+  \item \textbf{Biliary complications}: Stricture, leak, or ischemic cholangiopathy, which may accompany hepatic arterial compromise
 \end{itemize}
 
 
@@ -171,5 +171,12 @@ Assess liver contour, background parenchyma, portal and hepatic veins, biliary d
 
 \section{Safety}
 Contrast selection, kidney function, pregnancy, and prior reaction require individualized review. Report suspected abscess, acute vascular complication, biliary obstruction, or tumor thrombus promptly.
+
+\section{Further Reading}
+\begin{itemize}
+  \item \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/} --- AASLD practice guidance on prevention, diagnosis, and treatment of hepatocellular carcinoma.
+  \item \url{https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS} --- ACR LI-RADS resources and current manuals.
+  \item \url{https://www.journal-of-hepatology.eu/article/S0168-8278(16)30101-5/fulltext} --- EASL guidance on benign liver tumours and imaging diagnosis.
+\end{itemize}
 
 \clearpage

@@ -1,14 +1,14 @@
 \chapter{Future of Radiology}
 
 \section*{Patient focus}
-Radiology is changing rapidly. In the future, your scans may be read faster, with AI helping to prioritise urgent cases and provide more precise measurements. New techniques may allow your doctor to predict how a disease will progress, or to create a virtual model of your body to plan surgery. Some of these advances are already in use; others are still being developed. What will not change is that a trained doctor will always be involved in interpreting your results and discussing them with you. Technology improves the tools, but the human connection in healthcare remains essential.
+Radiology is changing, with research and clinical tools in areas such as worklist support, measurement, and report drafting. Whether these improve care depends on the system and setting. Some uses may be automated under specific authorization; others remain investigational. Your care team can explain how a tool is used in your case.
 
 \section*{Imaging focus}
-The future of radiology encompasses AI-augmented workflows, autonomous AI, radiomics, radiogenomics, digital twins, federated learning, and generative AI for synthetic data. Understanding these emerging paradigms prepares the next generation of radiologists to evaluate, adopt, and critically appraise new technologies.
+Emerging and established areas include AI-supported workflows, radiomics, federated learning, and generative models. Their evidence and maturity vary by application; a research concept is not necessarily a clinical capability.
 \label{ch:ch90_future_radiology}
 
 \section{AI-Augmented Workflows}
-The near-term future of radiology is not replacement but augmentation. AI will integrate into existing workflows to:
+AI systems are being evaluated or used for specific workflow tasks, including:
 \begin{itemize}
     \item \textbf{Triage and prioritisation}---automatically flagging critical findings (intracranial hemorrhage, pulmonary embolism, pneumothorax) for immediate review
     \item \textbf{Measurement automation}---providing volumetric quantification of tumors, organs, and vessels without manual calipers
@@ -36,20 +36,19 @@ Triage & Pilot studies & Real-time ED integration \\
 \end{table}
 
 \section{Autonomous AI}
-Autonomous AI refers to systems that can render a clinical decision without requiring a radiologist to review the images. The FDA has cleared a small number of autonomous AI devices, notably for diabetic retinopathy screening.
+Autonomous AI refers to a system performing a defined task without case-by-case clinician image review. Regulatory status and evidence are specific to the product, task, and jurisdiction; autonomous diabetic retinopathy screening is one established example outside radiology.
 
 Key considerations:
 \begin{itemize}
-    \item Appropriate for well-defined, narrow tasks with high consequence of delay
-    \item Requires extremely high sensitivity and specificity
+    \item Appropriate evidence and safeguards for the task and potential harm
     \item Must include mechanisms for uncertain cases to be escalated to a human
     \item Raises profound questions about liability and the definition of ``practice of medicine''
 \end{itemize}
 
-Most experts predict autonomous AI will remain limited to specific screening tasks (e.g., retinal screening, bone age assessment) while the majority of diagnostic imaging will continue to require human--AI collaboration.
+The future extent of autonomous imaging interpretation is uncertain. Any autonomous use should remain within evidence, authorization, and governance for its intended task.
 
 \section{Radiomics}
-Radiomics extracts high-throughput quantitative features from medical images---texture, shape, intensity histograms, wavelet coefficients---that are not perceptible to the human eye. These features can be correlated with:
+Radiomics extracts quantitative image features, including texture, shape, intensity, and filtered-image measures. Some may not be readily perceived visually. Associations reported in research include:
 \begin{itemize}
     \item \textbf{Pathological grade}---differentiating low-grade from high-grade gliomas
     \item \textbf{Treatment response}---predicting chemoradiotherapy response in rectal cancer
@@ -64,14 +63,14 @@ Radiomic features are statistical descriptors of voxel distributions. They do no
 \section{Radiogenomics}
 Radiogenomics combines radiomic features with genomic data to discover imaging biomarkers of underlying molecular biology. Applications include:
 \begin{enumerate}
-    \item \textbf{Non-invasive genotyping}---predicting EGFR mutation status in lung cancer from CT features
+    \item \textbf{Genotype association}---studying whether CT features correlate with EGFR status in lung cancer
     \item \textbf{Tumor heterogeneity}---linking imaging heterogeneity to intratumoral genetic diversity
-    \item \textbf{Immunotherapy response}---predicting PD-L1 expression from pre-treatment imaging
-    \item \textbf{Pharmacogenomics}---tailoring treatment based on imaging-derived genomic surrogates
+    \item \textbf{Biomarker association}---studying whether imaging features correlate with PD-L1 expression
+    \item These methods are investigational and do not replace tissue-based testing or validated clinical assays.
 \end{enumerate}
 
 \section{Digital Twins}
-A digital twin is a virtual computational model of a patient's anatomy or physiology, constructed from imaging data, clinical parameters, and biological models. In radiology, digital twins may enable:
+A digital twin is a computational model linked to a real system and updated with relevant data; definitions and maturity vary. Patient-specific anatomy models are not automatically predictive digital twins. Potential research uses include:
 \begin{itemize}
     \item \textbf{Surgical simulation}---testing different operative approaches on a virtual liver before hepatectomy
     \item \textbf{Radiation planning}---simulating dose distribution across tumor and organs at risk
@@ -80,7 +79,7 @@ A digital twin is a virtual computational model of a patient's anatomy or physio
 \end{itemize}
 
 \section{Federated Learning}
-Federated learning allows AI models to be trained across multiple institutions without sharing raw patient data. Each hospital trains the model locally and shares only model weight updates, which are aggregated centrally.
+Federated learning allows participating sites to train a shared model while keeping raw data local. Model updates or gradients may still leak information; privacy protections, governance, and secure aggregation remain necessary.
 
 \begin{table}[h]
 \centering
@@ -102,13 +101,13 @@ Regulatory & Single data governance & Multi-institutional agreements \\
 \end{tabular}
 \end{table}
 
-Federated learning is particularly relevant for rare diseases and pediatric imaging, where no single institution has sufficient cases for robust model training.
+Federated learning may help multi-site research for rare diseases or pediatric imaging, but it does not by itself solve limited case numbers, label quality, or representativeness.
 
 \section{Generative AI and Synthetic Data}
-Generative models (GANs, diffusion models) can create synthetic medical images that mimic real scans. Potential uses:
+Generative models can create synthetic images. Potential research uses include:
 \begin{itemize}
     \item \textbf{Data augmentation}---supplementing small training datasets for rare pathologies
-    \item \textbf{Privacy preservation}---training AI on synthetic data that contains no real patient information
+    \item \textbf{Privacy research}---testing whether generated data retain or reveal information from source records; synthetic data are not automatically anonymous
     \item \textbf{Education}---generating realistic teaching cases with known ground truth
     \item \textbf{Protocol optimisation}---simulating image quality under different acquisition parameters
 \end{itemize}
@@ -136,7 +135,7 @@ Despite technological advances, several core elements of radiology practice will
 \end{itemize}
 
 \begin{pearlbox}[Technology changes; responsibility does not]
-AI will make radiology faster, more quantitative, and more efficient. But the obligation to act in the patient's best interest, to communicate honestly, and to take responsibility for decisions---these remain firmly human.
+AI may change radiology workflows, but the effects on speed, quality, and efficiency must be demonstrated. Care teams and organizations retain duties to patients under applicable professional and regulatory frameworks.
 \end{pearlbox}
 
 \section{Summary}
